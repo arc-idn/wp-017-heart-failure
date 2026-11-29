@@ -1,0 +1,60 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+Claims record a person with heart failure only after the person reaches a hospital or hospital clinic that bills JKN and the diagnosis is coded (@fig-framework). Claims therefore reflect four factors: how many people with heart failure reach a hospital, the services patients use, how hospitals code and bill services, and what lies outside claims altogether. The hypotheses describe the patterns expected in claims if the care pathway in @sec-intro-disease plausibly describes care and identify where the paper assesses each pattern (@tbl-hypotheses). The hypotheses organise the eight research questions and were written after the authors saw earlier results from the same data. The paper gives the timing to distinguish the hypotheses from statements made in advance. Each hypothesis describes an association in claims and makes no claim about cause.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**Conceptual framework: the care pathway of a person with heart failure in JKN, what claims record at each step and what lies outside claims.** The diagram is conceptual and no arrow was estimated. The upper row is the care pathway, the dashed lines lead to what claims record at the step, and the hypotheses H1 to H7 above each step are stated in @tbl-hypotheses. Source: framework developed for this paper from the literature cited in @sec-introduction."
+#| fig-width: 8
+#| fig-height: 5
+# Conceptual diagram of the care pathway and of what claims record at each step. Reads nothing from the data; writes outputs/tables/framework_fig1.csv.
+f_framework()
+```
+
+**The number served moves with access to hospital care and with disruption of services (H1).** A patient appears in claims only after reaching a hospital as a JKN member and receiving a diagnosis. The number of patients should therefore rise faster than membership as access to care expands and should fall when services are disrupted. A fall is expected in 2020 and 2021: acute cardiovascular hospitalisations fell by `r N$bhatt_fall$text` in a United States hospital system in March 2020, and cardiovascular claims fell in Indonesia [@bhatt2020; @nugraheni2023].
+
+**Heart failure is managed mostly as a chronic condition, so outpatient contacts outnumber admissions and primary care records few cases (H2).** Hospital outpatient clinics should account for most of the weighted claims, a large share of patients should appear in outpatient care only, and primary care should record far fewer contacts for heart failure than for hypertension or ischaemic heart disease.
+
+**Hospital stays are short, death in hospital rises with age and severity, and readmission and death after discharge are frequent (H3).** Older patients and patients with a severe package should die more often. Readmission is common after a hospital stay for heart failure: `r N$dh_readm$text` of Medicare patients were readmitted within 30 days [@dharmarajan2013]. The survival after a first admission should be poor, in line with the registries cited above [@levy1996; @macdonald2020].
+
+**The first month after discharge is the period in which care could reduce readmission, and claims show whether patients return (H4).** In an observational analysis of United States patients aged 65 and older, patients discharged from hospitals with higher rates of early outpatient follow-up had a lower risk of readmission within 30 days [@hernandez2010]. Transitional care services, such as nurse home visits and disease management clinics, lowered readmission in randomised trials [@vanspall2017]. Most patients should be seen at a hospital clinic within 30 days, and few should be seen in primary care alone.
+
+**Spending concentrates in inpatient care and in few patients (H5).** Despite a small share of claims, inpatient episodes should account for most of the verified amount of hospital claims. A small share of patients should account for a large share of the amount. A systematic review of cost-of-illness studies reports that heart failure takes 1% to 2% of the health care budget [@lesyuk2018].
+
+**Care is unequal by membership segment and by place (H6).** Access to care depends on approachability, availability, affordability and people's ability to seek and reach care [@levesque2013]. Members of the subsidised segments should therefore be served and admitted less often than other members, and the island groups with few hospitals should show lower served rates. A lower rate may also reflect lower need or later arrival, and claims cannot separate need from access [@hart1971].
+
+**Patients carry the conditions that lead to heart failure (H7).** Hypertension is the most frequent antecedent of heart failure in cohort studies [@levy1996]. Most patients should therefore have a recorded diagnosis of hypertension and of ischaemic heart disease, and a large share should have three or more other conditions.
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, expected patterns in claims, where each pattern is read in the paper, and the data that would show the pattern more directly"
+# Table of the seven hypotheses: expected pattern, where it is read in the paper, and the data not yet available. Reads nothing from the data.
+tab(data.frame(
+  Hypothesis = c("H1. The number served moves with access to hospital care and with disruption of services",
+                 "H2. Heart failure is managed mostly as outpatient care, and primary care records few cases",
+                 "H3. Stays are short, death rises with age and severity, and readmission and death after discharge are frequent",
+                 "H4. The first month after discharge shows whether patients return to care",
+                 "H5. Spending concentrates in inpatient care and in few patients",
+                 "H6. Care is unequal by membership segment and by place",
+                 "H7. Patients carry the conditions that lead to heart failure"),
+  `Expected pattern in claims` = c(
+    "The number of patients rises faster than membership, with a fall in 2020 and 2021 and a recovery afterwards",
+    "Outpatient claims are most of the weighted claims; many patients appear in outpatient care only; primary care codes few contacts",
+    "Short stays; higher death rates with age and severity; readmission within 30 days and one year in a large share of patients; survival that falls year after year",
+    "Most patients have a hospital clinic visit within 30 days; few are seen in primary care alone",
+    "Inpatient episodes carry most of the amount; a small share of patients carries a large share",
+    "Lower served rates and admission rates in the subsidised segments and in the island groups with few hospitals",
+    "Most patients with a recorded diagnosis of hypertension and of ischaemic heart disease; a large share with three or more other conditions"),
+  `Where the pattern is read` = c("@sec-rq1", "@sec-rq3 and @sec-rq4", "@sec-rq5", "@sec-rq5", "@sec-rq6", "@sec-rq7", "@sec-rq4"),
+  `Data not yet available that would show the pattern` = c(
+    "Admissions that JKN did not pay, and the number of people with heart failure in the community",
+    "Ejection fraction, drug doses and the share of patients managed by a doctor in primary care",
+    "Ejection fraction, the cause of death and the date and place of death",
+    "Drug dispensing after discharge, and the date of death",
+    "Spending outside hospital claims, including medicines under capitation",
+    "Household wealth of each patient and the distance to the nearest hospital",
+    "Laboratory values, blood pressure and the time of the first diagnosis"),
+  check.names = FALSE))
+```
+
+*Note.* H1 to H7 follow the order of the care pathway in @fig-framework. *Source:* this study.

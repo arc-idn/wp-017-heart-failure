@@ -1,0 +1,1189 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion exhibits {#sec-appendix-tables .unnumbered}
+
+**Exhibits cited in the Results and exhibits with the numbers behind a figure are grouped by pillar.** The title, unit, limit and source appear in each exhibit's caption.
+
+### Foundation: cohort, definitions and context {.unnumbered}
+
+```{r}
+#| label: tbl-f-cardiac-tab
+#| tbl-cap: !expr 'cap_tbl("**Table F.0b: Cardiometabolic Chain (I10-I52)** · _Unit: Claims_", NULL)'
+# Table F.0b | Numbers behind the cardiac-context figure above.
+ict <- A$cardiac_context |>
+  filter(nchar(icd3) == 3) |>
+  select(`ICD-10` = icd3, `Disease / condition` = disease, `Claims (sample)` = raw, `Claims (weighted)` = wt) |>
+  wcsv("F0_cardiac_context_tab")
+gt_en(ict) |>
+  gt::fmt_number(columns = 3:4, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| report focus = I50/I11/I13 (heart failure)"))) |>
+  gfmt()
+```
+
+### Pillar A: burden, demographics and geography {.unnumbered}
+
+```{r}
+#| label: tbl-a-year-tab
+#| tbl-cap: !expr 'cap_tbl("**Table A.1: Heart Failure Patients Served per Year** · _Unit: Unique patients (weighted)_", NULL)'
+# Table A.1 | Numbers behind Figure A.1, plus sample counts and ever-hospitalised patients.
+yttab <- A$year |>
+  transmute(
+    Year = yr, `Patients (sample)` = raw, `Patients (weighted)` = wt,
+    `Systolic HF/I50.0 (weighted)` = wt_systolic, `Ever hospitalised (weighted)` = wt_inp
+  ) |>
+  wcsv("A1_year_total")
+gt_en(yttab) |>
+  gt::fmt_number(columns = 2:5, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 3, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| patient-based analysis 2017-2024 (member-link)"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-a-rate-tab
+#| tbl-cap: !expr 'cap_tbl("**Table A.2: Rate of Heart Failure Served per 100k JKN Members** · _Unit: Patients per 100k_", NULL)'
+# Table A.2 | Numbers behind the served-rate figure.
+prt <- A$prev_rate |>
+  filter(!is.na(per100k)) |>
+  transmute(
+    Year = yr, `Patients (weighted)` = wt,
+    `JKN members (DJSN)` = round(jkn), `Rate per 100k` = per100k
+  ) |>
+  wcsv("A2_prev_rate_tab")
+gt_en(prt) |>
+  gt::fmt_number(columns = 2:3, decimals = 0, use_seps = TRUE) |>
+  gt::fmt_number(columns = 4, decimals = 2) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| national JKN member denominator per year (DJSN); 2020-21 affected by COVID-19"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-a-subtype-tab
+#| tbl-cap: !expr 'cap_tbl("**Table A.3: Heart Failure Subtypes** · _Unit: Unique patients_", NULL)'
+# Table A.3 | Numbers behind the subtype figure.
+stt <- A$subtype_split |>
+  select(`Subtipe` = type, `Patients (sample)` = raw, `Patients (weighted)` = wt, `%` = pct) |>
+  wcsv("A3b_subtype_tab")
+gt_en(stt) |>
+  gt::fmt_number(columns = 2:3, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| I50.0 systolic (HFrEF), I50.1 diastolic (HFpEF), I50.9 unspecified"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: fig-a-cum
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure A.2b | Annual patient-years vs their running total across years.
+# Reads A$year. The cumulative line counts a patient again in every year served,
+# so it is NOT a count of unique patients.
+cum_annual <- A$year |>
+  filter(!is.na(yr)) |>
+  arrange(yr) |>
+  transmute(yr, wt_annual = wt, wt_cumulative = cumsum(wt))
+ca2 <- cum_annual |>
+  tidyr::pivot_longer(c(wt_annual, wt_cumulative), names_to = "ukuran", values_to = "wt") |>
+  mutate(ukuran = recode(ukuran,
+    wt_annual = "Annual (patient-years)",
+    wt_cumulative = "Cumulative (accumulated across years)"
+  )) |>
+  wcsv("A2_cum_annual")
+ggplot(ca2, aes(yr, wt, color = ukuran, group = ukuran)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_color_manual(values = c("Annual (patient-years)" = NAVY, "Cumulative (accumulated across years)" = AMBER), name = NULL) +
+  scale_x_continuous(breaks = 2015:2024, labels = function(x) paste0("'", substr(x, 3, 4))) +
+  scale_y_continuous(labels = label_number(scale_cut = cut_short_scale()), limits = c(0, NA), expand = expansion(mult = c(0, .12))) +
+  labs(
+    title = "Burden of Heart Failure Served: Annual vs Cumulative (A2) · Unit: weighted patient-years",
+    subtitle = "Annual view (patient-years served each year) vs cumulative across years. The cumulative figure is NOT unique patients: patients served in multiple years are counted repeatedly, so it is only useful for the annual burden trend, not as a headline population figure.",
+    x = NULL, y = "Patient-years served (weighted)", caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: tbl-a-cum-tab
+#| tbl-cap: !expr 'cap_tbl("**Table A.2: Burden per Year vs Cumulative** · _Unit: patient-years (weighted)_", NULL)'
+# Table A.2b | Numbers behind the annual vs cumulative figure (cum_annual is built in the chunk above).
+gt_en(cum_annual) |>
+  gt::cols_label(yr = "Year", wt_annual = "Per year", wt_cumulative = "Kumulatif") |>
+  gt::fmt_number(columns = c(wt_annual, wt_cumulative), decimals = 0, use_seps = TRUE) |>
+  tab_source_note(gt::md(paste(CAP, "| cumulative = patient overlap across years, not unique patients"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-a-year-age-tab
+#| tbl-cap: !expr 'cap_tbl("**Table A.4: Heart Failure Patients by Year x Age Group** · _Unit: Unique patients (weighted)_", NULL)'
+# Table A.4 | Same data as Figure A.4, one column per age band, weighted counts.
+yaw <- A$year_age |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  tidyr::pivot_wider(names_from = ageband, values_from = wt, values_fill = 0) |>
+  arrange(yr) |>
+  rename(Year = yr) |>
+  wcsv("A4_year_age_wide")
+gt_en(yaw) |>
+  gt::fmt_number(columns = -1, decimals = 0, use_seps = TRUE) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-a-agesex-tab
+#| tbl-cap: !expr 'cap_tbl("**Table A.5: Heart Failure Patients by Age x Sex** · _Unit: Unique patients (weighted)_", NULL)'
+# Table A.5 | Age x sex, weighted patients (A$age_sex).
+asx <- A$age_sex |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  arrange(ageband) |>
+  wcsv("A5_age_sex")
+gt_en(asx) |>
+  gt::cols_label(ageband = "Age group") |>
+  gt::fmt_number(columns = -1, decimals = 0, use_seps = TRUE) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: fig-a-sex
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 10
+#| fig-height: 4
+# Figure A.6 | Male vs female share of patients (A$sex_split); the subtitle computes the M:F ratio.
+sx <- A$sex_split |> wcsv("A6_sex")
+ggplot(sx, aes(x = pct, y = "", fill = sex_lab)) +
+  geom_col(width = .5) +
+  geom_text(aes(label = paste0(sex_lab, ": ", pc1(pct))), position = position_stack(vjust = .5), color = "white", size = 3.6, fontface = "bold") +
+  scale_fill_manual(values = c("Laki-laki" = NAVY, "Perempuan" = AMBER), guide = "none") +
+  scale_x_continuous(labels = percent_format(scale = 1), expand = c(0, 0)) +
+  labs(
+    title = "Sex Composition of Heart Failure Patients Served · Unit: unique patients",
+    subtitle = sprintf("Male:female ratio is approximately %.2f : 1 among heart failure patients served.", sx$pct[sx$sex_lab == "Laki-laki"] / sx$pct[sx$sex_lab == "Perempuan"]),
+    x = "Proportion", y = NULL, caption = CAP
+  ) +
+  th() +
+  theme(axis.text.y = element_blank())
+```
+
+```{r}
+#| label: tbl-a-geo-prov
+#| tbl-cap: !expr 'cap_tbl("**Table A.7: Top 15 Provinces by Heart Failure Patients** · _Unit: Unique patients (weighted)_", NULL)'
+# Table A.7 | Top 15 provinces by weighted patients (A$geo_prov).
+gp <- A$geo_prov |>
+  filter(!is.na(prov_name)) |>
+  select(Province = prov_name, Island = island, raw, wt, `%` = pct) |>
+  head(15) |>
+  wcsv("A7_geo_prov")
+gt_en(gp) |>
+  gt::cols_label(raw = "Sample", wt = "Weighted") |>
+  gt::fmt_number(columns = c(raw, wt), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = wt, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+### Pillar B: primary care {.unnumbered}
+
+```{r}
+#| label: tbl-b-fktp-tab
+#| tbl-cap: !expr 'cap_tbl("**Table B.1: Heart Failure Contacts at FKTP per Year** · _Unit: Contacts (sample)_", NULL)'
+# Table B.1 | Numbers behind Figure B.1.
+fyt <- A$fktp_year |>
+  select(Year = yr, `FKTP heart failure contacts (sample)` = n) |>
+  wcsv("B1_fktp_year_tab")
+gt_en(fyt) |>
+  gt::fmt_number(columns = 2, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 2, colors = scales::col_numeric(c("#eaf6ee", "#16a34a"), domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| FKTP: FKP15 (2015-2016) / FKP14A (2017+)"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-b-cov
+#| tbl-cap: !expr 'cap_tbl("**Table B.2: FKRTL Care Pattern of Heart Failure Patients** · _Unit: Unique patients_", NULL)'
+# Table B.2 | Care pattern: patients seen only as outpatients vs ever admitted (A$coverage).
+cv <- A$coverage |> wcsv("B2_coverage")
+gt_en(cv |> select(`Care pattern` = grpc, `Patients (sample)` = raw, `Patients (weighted)` = wt, `%` = pct)) |>
+  gt::fmt_number(columns = 2:3, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| outpatient = GDMT control/titration; inpatient = acute decompensation"))) |>
+  gfmt()
+```
+
+### Pillar C: severity, length of stay and hospital setting {.unnumbered}
+
+```{r}
+#| label: tbl-c-care
+#| tbl-cap: !expr 'cap_tbl("**Table C.1: FKRTL Level of Care for Heart Failure** · _Unit: Visits_", NULL)'
+# Table C.1 | Claims by level of care, outpatient (RJ) vs inpatient (RI) (A$care_level). Unit: claims.
+cl <- A$care_level |>
+  mutate(level = ifelse(lvl == "RI", "Rawat Inap", "Rawat Jalan"), pct = round(100 * wt / sum(wt), 1)) |>
+  wcsv("C1_care_level")
+gt_en(cl |> select(level, raw, wt, pct)) |>
+  gt::cols_label(level = "Level of care", raw = "Visits (sample)", wt = "Visits (weighted)", pct = "%") |>
+  gt::fmt_number(columns = c(raw, wt), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = pct, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-c-sev-age
+#| tbl-cap: !expr 'cap_tbl("**Table C.3: Inpatient Severity (FKL23) by Age** · _Unit: Episodes, %% per row_", NULL)'
+# Table C.3 | Severity mix within each age band (row percentages, weighted), from A$sev_age.
+sa <- A$sev_age |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  filter(!is.na(ageband)) |>
+  group_by(ageband) |>
+  mutate(pct = round(100 * wt / sum(wt), 1)) |>
+  ungroup() |>
+  wcsv("C3_sev_age")
+saw <- sa |>
+  select(ageband, severity, pct) |>
+  tidyr::pivot_wider(names_from = severity, values_from = pct, values_fill = 0) |>
+  arrange(ageband)
+gt_en(saw) |>
+  gt::cols_label(ageband = "Age group") |>
+  gt::fmt_number(columns = -1, decimals = 1) |>
+  gt::sub_missing(missing_text = "-") |>
+  tab_source_note(gt::md(paste(CAP, "| FKL23: 2=Mild, 3=Moderate, 4=Severe"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-c-los-tab
+#| tbl-cap: !expr 'cap_tbl("**Table C.4: Trend in Heart Failure Length of Stay by Year** · _Unit: Inpatient episodes_", NULL)'
+# Tables C.4 and C.4b | Length of stay by year and by HF subtype (A$los_year, A$los_type).
+ly <- A$los_year |>
+  select(Year = yr, `Episodes (sample)` = n_inp, `Average LOS` = mean_los, `LOS median` = median_los) |>
+  wcsv("C4_los_year")
+gt_en(ly) |>
+  gt::fmt_number(columns = 2, decimals = 0, use_seps = TRUE) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+lt <- A$los_type |>
+  select(Subtipe = type, `Episodes (sample)` = n_inp, `Average LOS` = mean_los, `LOS median` = median_los) |>
+  wcsv("C4_los_type")
+gt_en(lt) |>
+  gt::tab_header(title = gt::md("**Table C.4b: Length of Stay by Heart Failure Subtype** · _Unit: Inpatient episodes_")) |>
+  gt::fmt_number(columns = 2, decimals = 0, use_seps = TRUE) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-c-own
+#| tbl-cap: !expr 'cap_tbl("**Table C.5b: Hospital Ownership in Heart Failure Inpatient Care** · _Unit: Episodes_", NULL)'
+# Table C.5b | Inpatient episodes by hospital ownership, public vs private (A$ownership; FKL07).
+ow <- A$ownership |>
+  mutate(pct = round(100 * wt / sum(wt), 1)) |>
+  wcsv("C5_ownership")
+gt_en(ow |> select(owner, raw, wt, pct)) |>
+  gt::cols_label(owner = "Kepemilikan RS", raw = "Episodes (sample)", wt = "Episodes (weighted)", pct = "%") |>
+  gt::fmt_number(columns = c(raw, wt), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = pct, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-c-dx
+#| tbl-cap: !expr 'cap_tbl("**Table C.6: 15 Most Common Admission Diagnoses in Heart Failure Claims (code + name)** · _Unit: Claims_", NULL)'
+# Table C.6 | The 15 most frequent admission diagnoses (FKL15A, 3 characters) on HF claims.
+# Reads A$dx_top; icdname() adds the disease name from data/icd3_label.csv. A code other than I50 means
+# the claim entered the cohort through a secondary diagnosis (SDX).
+dx <- A$dx_top |>
+  filter(nchar(icd3) == 3) |>
+  mutate(disease = icdname(icd3)) |>
+  head(15) |>
+  wcsv("C6_dx_top")
+gt_en(dx |> select(icd3, disease, raw, wt)) |>
+  gt::cols_label(icd3 = "ICD-10", disease = "Disease / condition", raw = "Claims (sample)", wt = "Claims (weighted)") |>
+  gt::fmt_number(columns = c(raw, wt), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = wt, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| admission diagnosis FKL15A; I50 = heart failure, others = primary condition with heart failure as a comorbidity"))) |>
+  gfmt()
+```
+
+### Pillar D: referral and connectivity {.unnumbered}
+
+```{r}
+#| label: tbl-d-geo
+#| tbl-cap: !expr 'cap_tbl("**Table D.2: Geography of Heart Failure Inpatient Referral** · _Unit: Inpatient episodes_", NULL)'
+# Table D.2 | Where the referral came from: same district, another district in the province, or another province.
+# Reads A$referral_geo: treating facility location (FKL05/06) vs referring facility location (FKL25/26).
+rg <- A$referral_geo |>
+  mutate(pct_same = round(100 * same_kab / tot, 1), pct_cross_kab = round(100 * cross_kab / tot, 1), pct_cross_prov = round(100 * cross_prov / tot, 1)) |>
+  wcsv("D2_referral_geo")
+rgl <- data.frame(
+  Category = c("Within the same district/city", "Across districts/cities (within province)", "Across provinces"),
+  `Episodes (sample)` = c(rg$same_kab, rg$cross_kab, rg$cross_prov),
+  `%` = c(rg$pct_same, rg$pct_cross_kab, rg$pct_cross_prov), check.names = FALSE
+) |> wcsv("D2_referral_geo_tab")
+gt_en(rgl) |>
+  gt::fmt_number(columns = 2, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 3, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| comparison of province/district of the serving health facility (FKL05/06) vs the referring facility (FKL25/26)"))) |>
+  gfmt()
+```
+
+### Pillar E: member and facility geography {.unnumbered}
+
+```{r}
+#| label: tbl-e-mf
+#| tbl-cap: !expr 'cap_tbl("**Table E.1: Geographic Match Between Members and Registered Health Facility** · _Unit: Members_", NULL)'
+# Table E.1 | Share of ALL JKN members registered at a facility in their own province / district (A$mf_geo).
+mf <- A$mf_geo |> wcsv("E1_mf_geo")
+mfl <- data.frame(
+  Indicator = c("Members with a registered health facility in their province of domicile", "Members with a registered health facility in their district/city of domicile"),
+  `%` = c(mf$same_prov, mf$same_kab), check.names = FALSE
+) |> wcsv("E1_mf_geo_tab")
+gt_en(mfl) |>
+  gt::data_color(columns = 2, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, sprintf("| based on %s members with complete PSTV09/13 data", fmt(mf$tot))))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-e-desert-tab
+#| tbl-cap: !expr 'cap_tbl("**Table E.3: Heart Failure Service Deserts (12 Lowest Provinces)** · _Unit: patients / provincial JKN members_", NULL)'
+# Table E.3 | Numbers behind the service-desert figure (desert_all is built in the chunk above).
+gt_en(desert_all |> arrange(per_1000) |> head(12) |> select(prov_name, island, served_wt, wt, per_1000, ratio_vs_best)) |>
+  gt::cols_label(
+    prov_name = "Province", island = "Island", served_wt = "Served (weighted)",
+    wt = "JKN members (weighted)", per_1000 = "per 1.000", ratio_vs_best = "Rasio vs terbaik"
+  ) |>
+  gt::fmt_number(columns = c(served_wt, wt), decimals = 0, use_seps = TRUE) |>
+  gt::fmt_number(columns = c(per_1000, ratio_vs_best), decimals = 1) |>
+  tab_source_note(gt::md(paste(CAP, "| denominator = provincial general JKN members (genm); ratio = best-performing province / this province"))) |>
+  gfmt()
+```
+
+### Pillar F: process and outcomes of the stay {.unnumbered}
+
+```{r}
+#| label: tbl-f-cfr-age-tab
+#| tbl-cap: !expr 'cap_tbl("**Table F.1: CFR for Heart Failure Inpatient Care by Age** · _Unit: Inpatient episodes_", NULL)'
+# Table F.1 | Numbers behind Figure F.1 (ca comes from the chunk above).
+cat2 <- ca |>
+  select(`Age group` = ageband, `Inpatient episodes` = n_inp, `Deaths` = deaths, `CFR (%)` = cfr_pct) |>
+  wcsv("F1_cfr_age_tab")
+gt_en(cat2) |>
+  gt::fmt_number(columns = 2:3, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ_R, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| in-hospital deaths only (FKL14=3), undercounts post-discharge deaths"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-f-cfr-sex
+#| tbl-cap: !expr 'cap_tbl("**Table F.1b: CFR by Sex** · _Unit: Inpatient episodes_", NULL)'
+# Tables F.1b and F.1c | CFR by sex (A$cfr_sex) and by HF subtype of the claim (A$cfr_type).
+cs <- A$cfr_sex |> wcsv("F1_cfr_sex")
+gt_en(cs) |>
+  gt::cols_label(sex_lab = "Sex", n_inp = "Inpatient episodes", deaths = "Deaths", cfr_pct = "CFR (%)") |>
+  gt::fmt_number(columns = c(n_inp, deaths), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = cfr_pct, colors = scales::col_numeric(SEQ_R, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+ct <- A$cfr_type |> wcsv("F1_cfr_type")
+gt_en(ct) |>
+  gt::cols_label(type = "Subtipe", n_inp = "Inpatient episodes", deaths = "Deaths", cfr_pct = "CFR (%)") |>
+  gt::tab_header(title = gt::md("**Table F.1c: CFR by Heart Failure Subtype** · _Unit: Inpatient episodes_")) |>
+  gt::fmt_number(columns = c(n_inp, deaths), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = cfr_pct, colors = scales::col_numeric(SEQ_R, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-f-m30-tab
+#| tbl-cap: !expr 'cap_tbl("**Table F.3: 30-Day In-Hospital Heart Failure Mortality by Age** · _Unit: Inpatient episodes_", NULL)'
+# Tables F.3 and F.3b | 30-day in-hospital mortality by age (ma, from the chunk above) and by sex (A$mort30_sex).
+mat <- ma |>
+  select(`Age group` = ageband, `Inpatient episodes` = n_inp, `Deaths within <=30 days` = d30, `30-day mortality (%)` = m30_pct) |>
+  wcsv("F3_mort30_age_tab")
+gt_en(mat) |>
+  gt::fmt_number(columns = 2:3, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ_R, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| OECD proxy: FKL14=3 & LOS<=30 days; lower bound (excludes post-discharge deaths)"))) |>
+  gfmt()
+ms_sex <- A$mort30_sex |>
+  select(`Sex` = sex_lab, `Inpatient episodes` = n_inp, `Deaths within <=30 days` = d30, `30-day mortality (%)` = m30_pct) |>
+  wcsv("F3_mort30_sex")
+gt_en(ms_sex) |>
+  gt::tab_header(title = gt::md("**Table F.3b: 30-Day Mortality by Sex** · _Unit: Inpatient episodes_")) |>
+  gt::fmt_number(columns = 2:3, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ_R, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-f-readmit
+#| tbl-cap: !expr 'cap_tbl("**Table F.5: Heart Failure Inpatient Readmission (ACSC indicator)** · _Unit: Episodes/patients_", NULL)'
+# Tables F.5, F.5b, F.5c | Readmission overall and by year (A$readmit, A$readmit_year), and
+# recorded deaths from the member file (A$mort_overall; PSTV18 death year, an undercount).
+rd <- A$readmit |> wcsv("F5_readmit")
+rdl <- data.frame(
+  Indicator = c("30-day inpatient readmission", "90-day inpatient readmission"),
+  `%` = c(rd$readmit30_pct, rd$readmit90_pct), check.names = FALSE
+) |> wcsv("F5_readmit_tab")
+gt_en(rdl) |>
+  gt::data_color(columns = 2, colors = scales::col_numeric(SEQ_R, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, sprintf("| based on %s inpatient discharges; all-cause inpatient readmission", fmt(rd$n_disc))))) |>
+  gfmt()
+rdy <- A$readmit_year |>
+  filter(yr >= 2017) |>
+  select(Year = yr, `Discharges (sample)` = n_disc, `30-day readmission (%)` = readmit30_pct) |>
+  wcsv("F5_readmit_year")
+gt_en(rdy) |>
+  gt::tab_header(title = gt::md("**Table F.5b: Trend in 30-Day Readmission by Year** · _Unit: Inpatient episodes_")) |>
+  gt::fmt_number(columns = 2, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 3, colors = scales::col_numeric(SEQ_R, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+mo <- A$mort_overall
+mol <- data.frame(
+  Indicator = c("Heart failure patients (sample)", "Recorded deaths (PSTV18, sample)", "Deaths (weighted)", "Recorded crude mortality (%)"),
+  Value = c(fmt(mo$n_pts), fmt(mo$deaths_pstv18), fmt(mo$deaths_pstv18_wt), pc1(mo$crude_pct))
+) |> wcsv("F5_mort_overall")
+gt_en(mol) |>
+  gt::tab_header(title = gt::md("**Table F.5c: All-Cause Mortality Among Heart Failure Patients (PSTV18)** · _Unit: Patients_")) |>
+  tab_source_note(gt::md(paste(CAP, "| PSTV18 is only populated for the snapshot year; an undercount"))) |>
+  gfmt()
+```
+
+### Pillar G: comorbidity {.unnumbered}
+
+```{r}
+#| label: tbl-g-comorb-tab
+#| tbl-cap: !expr 'cap_tbl("**Table G.1: Comorbidity Among Heart Failure Patients** · _Unit: Unique patients_", NULL)'
+# Table G.1 | Numbers behind Figure G.1.
+gt_en(A$comorbid |> select(komorbid, n_pts, pct)) |>
+  gt::cols_label(komorbid = "Comorbidity", n_pts = "Patients (sample)", pct = "% of heart failure patients") |>
+  gt::fmt_number(columns = n_pts, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = pct, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| scan of FKL15A + SDX across all patient claims; any-claim scope"))) |>
+  gfmt()
+```
+
+### Pillar H: spending {.unnumbered}
+
+```{r}
+#| label: tbl-h-cost-year-tab
+#| tbl-cap: !expr 'cap_tbl("**Table H.1: FKRTL Heart Failure Spending by Year** · _Unit: Claims (weighted cost)_", NULL)'
+# Table H.1 | Spending per year: in-sample (unweighted) and national projection, mean and median per claim.
+cyt <- A$cost_year |>
+  filter(yr >= 2017) |>
+  transmute(
+    Year = yr, `Claims (sample)` = n_claims,
+    `In-sample (IDR billion)` = insample_bil_idr, `National projection (IDR trillion)` = round(total_bil_idr / 1000, 3),
+    `Average cost/claim (IDR)` = mean_cost, `Median (Rp)` = median_cost
+  ) |>
+  wcsv("H1_cost_year_tab")
+gt_en(cyt) |>
+  gt::fmt_number(columns = c(2, 5, 6), decimals = 0, use_seps = TRUE) |>
+  gt::fmt_number(columns = 3, decimals = 1) |>
+  gt::fmt_number(columns = 4, decimals = 3) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| cost = FKL48 (verified/paid cost)"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-h-cost-age-tab
+#| tbl-cap: !expr 'cap_tbl("**Table H.2: Heart Failure Cost by Age Group** · _Unit: Claims_", NULL)'
+# Table H.2 | Numbers behind Figure H.2 plus total weighted spending (billion rupiah).
+ct3_cost <- A$cost_age |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  filter(!is.na(ageband)) |>
+  arrange(ageband) |>
+  select(`Age group` = ageband, `Claims (sample)` = n_claims, `Average cost (IDR)` = mean_cost, `Total (billion Rp)` = total_bil) |>
+  wcsv("H2_cost_age_tab")
+gt_en(ct3_cost) |>
+  gt::fmt_number(columns = 2:4, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-h-cost-setting
+#| tbl-cap: !expr 'cap_tbl("**Table H.3: Heart Failure Cost by Setting** · _Unit: Claims_", NULL)'
+# Tables H.3 and H.3b | Cost by setting (outpatient vs inpatient, A$cost_setting) and for
+# inpatient episodes with vs without intensive care (A$cost_icu; ICU read from the INA-CBG text).
+cse <- A$cost_setting |> wcsv("H3_cost_setting")
+gt_en(cse) |>
+  gt::cols_label(setting = "Service setting", n_claims = "Claims (sample)", mean_cost = "Average cost (IDR)", total_bil = "Total (billion Rp)") |>
+  gt::fmt_number(columns = c(n_claims, mean_cost, total_bil), decimals = 0, use_seps = TRUE) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+cr <- A$cost_icu |> wcsv("H3_cost_icu")
+gt_en(cr) |>
+  gt::cols_label(grp = "Group", n_claims = "Episodes (sample)", mean_cost = "Average cost (IDR)", total_bil = "Total (billion Rp)") |>
+  gt::tab_header(title = gt::md("**Table H.3b: Heart Failure Inpatient Cost with vs without Intensive Care** · _Unit: Episodes_")) |>
+  gt::fmt_number(columns = c(n_claims, mean_cost, total_bil), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = mean_cost, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| intensive care via INA-CBG description (proxy, lower bound)"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-h-cbg-tab
+#| tbl-cap: !expr 'cap_tbl("**Table H.4: 12 INA-CBG Codes with the Most Heart Failure Claims** · _Unit: Claims_", NULL)'
+# Table H.4 | Numbers behind Figure H.4 with mean cost and total spending.
+gt_en(A$cbg_top |> head(12) |> mutate(cbg = stringr::str_to_title(tolower(cbg)))) |>
+  gt::cols_label(cbg = "INA-CBG", n = "Claims (sample)", mean_cost = "Average cost (IDR)", total_bil = "Total (billion Rp)") |>
+  gt::fmt_number(columns = c(n, mean_cost, total_bil), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = total_bil, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-h-vhc
+#| tbl-cap: !expr 'cap_tbl("**Table H.5: Very High-Cost Heart Failure Claim Thresholds** · _Unit: Claims_", NULL)'
+# Table H.5 | Cost thresholds for high-cost claims: 95th and 99th percentile and the maximum (A$vhc).
+vh <- A$vhc |> wcsv("H5_vhc")
+vhl <- data.frame(
+  Indicator = c("High-cost claim threshold (95th percentile)", "Very high-cost claim threshold (99th percentile)", "Most costly heart failure claim (maximum)"),
+  `Cost (Rp)` = c(vh$p95, vh$p99, vh$maxc), check.names = FALSE
+) |> wcsv("H5_vhc_tab")
+gt_en(vhl) |>
+  gt::fmt_number(columns = 2, decimals = 0, use_seps = TRUE) |>
+  tab_source_note(gt::md(paste(CAP, "| costly claims generally involve intensive care and repeated hospitalisation"))) |>
+  gfmt()
+```
+
+### Pillar I: equity compared with all members {.unnumbered}
+
+```{r}
+#| label: tbl-i-seg-tab
+#| tbl-cap: !expr 'cap_tbl("**Table I.1: Served Heart Failure Rate by Segment** · _Unit: Patients per 100k members_", NULL)'
+# Table I.1 | Numbers behind Figure I.1.
+eqt <- A$equity_seg |>
+  select(segmen, pbi, served_wt, wt, per100k) |>
+  wcsv("I1_equity_seg_tab")
+gt_en(eqt) |>
+  gt::cols_label(segmen = "Segment", pbi = "Group", served_wt = "Served (weighted)", wt = "Segment members (weighted)", per100k = "per 100k members") |>
+  gt::fmt_number(columns = c(served_wt, wt, per100k), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = per100k, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| PBI vs non-PBI = SES gradient"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-i-age
+#| tbl-cap: !expr 'cap_tbl("**Table I.4: Served Heart Failure Rate by Age Group** · _Unit: Patients per 100k age-group members_", NULL)'
+# Tables I.4 and I.4b | Served rate by age band (A$served_age; population age taken at 2019, mid-period)
+# and patients by ward class, a socioeconomic proxy (A$kelas_pt).
+sage <- A$served_age |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  arrange(ageband) |>
+  select(`Age group` = ageband, `Served (weighted)` = wt, `Age-group members (weighted)` = memb, `per 100k` = per100k) |>
+  wcsv("I4_served_age")
+gt_en(sage) |>
+  gt::fmt_number(columns = 2:4, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| age denominator anchored to the midpoint of the period (2019)"))) |>
+  gfmt()
+kp <- A$kelas_pt |> wcsv("I4_kelas_pt")
+gt_en(kp) |>
+  gt::cols_label(kelas_lab = "Ward class (member entitlement, PSTV07)", wt = "Patients (weighted)", pct = "%") |>
+  gt::tab_header(title = gt::md("**Table I.4b: Heart Failure Patients by Ward Class (SES proxy)** · _Unit: Unique patients_")) |>
+  gt::fmt_number(columns = wt, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = pct, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-i-repr
+#| tbl-cap: !expr 'cap_tbl("**Table I.5: Sex Representation Index (Heart Failure vs General Population)** · _Unit: Patients_", NULL)'
+# Table I.5 | Representation index = share among HF patients / share in the general population, by sex
+# (A$repr_sex). Above 1 = over-represented.
+rs <- A$repr_sex |> wcsv("I5_repr_sex")
+gt_en(rs) |>
+  gt::cols_label(sex_lab = "Sex", served_pct = "% of heart failure patients", genpop_pct = "% general population", repr = "Representation index") |>
+  gt::fmt_number(columns = 2:4, decimals = 2) |>
+  gt::data_color(columns = repr, colors = scales::col_numeric(c("#dbeafe", "#1e3a5f"), domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| index >1 = overrepresented relative to its population proportion"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-i-seg-rate-tab
+#| tbl-cap: !expr 'cap_tbl("**Table I.4: Served Rate by Segment (I3)** · _Unit: patients / JKN segment members_", NULL)'
+# Table I.4 | Numbers behind the per-1,000 segment figure.
+gt_en(ES |> filter(!is.na(per_1000)) |> arrange(desc(per_1000)) |> select(segmen, served_wt, wt, per_1000)) |>
+  gt::cols_label(segmen = "Segment", served_wt = "Served (weighted)", wt = "JKN members (weighted)", per_1000 = "per 1.000") |>
+  gt::fmt_number(columns = c(served_wt, wt), decimals = 0, use_seps = TRUE) |>
+  gt::fmt_number(columns = per_1000, decimals = 2) |>
+  tab_source_note(gt::md(paste(CAP, "| denominator = general JKN members of the same segment (genm)"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-i-ses-grad-tab
+#| tbl-cap: !expr 'cap_tbl("**Table I.5: SES Gradient (chi-square + Cramer V)** · _Unit: patients_", NULL)'
+# Table I.5 | Numbers and test behind Figure I.5.
+gt_en(ses_tab) |>
+  gt::cols_label(seg = "Segment", n = "Sample", pct_pos = "% ever hospitalised") |>
+  gt::fmt_number(columns = n, decimals = 0, use_seps = TRUE) |>
+  gt::fmt_number(columns = pct_pos, decimals = 1) |>
+  tab_source_note(gt::md(paste(CAP, "| unweighted test; weighted % shown. Small Cramer V = weak gradient among those already diagnosed"))) |>
+  gfmt()
+```
+
+### Heart failure section: management cascade, decompensation and intensive care {.unnumbered}
+
+```{r}
+#| label: tbl-star-casc-tab
+#| tbl-cap: !expr 'cap_tbl("**Table X.1: Heart Failure Management Cascade** · _Unit: Unique patients_", NULL)'
+# Table X.1 | Numbers behind the cascade figure.
+cat3 <- A$cascade |>
+  select(`Tahap kaskade` = step, `Patients (sample)` = n_pts, `Patients (weighted)` = wt, `% of served` = pct) |>
+  wcsv("X1_cascade_tab")
+gt_en(cat3) |>
+  gt::fmt_number(columns = 2:3, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 4, colors = scales::col_numeric(SEQ, domain = NULL)) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-star-cfr-icu
+#| tbl-cap: !expr 'cap_tbl("**Table X.3: Heart Failure Inpatient CFR by Intensive Care** · _Unit: Inpatient episodes_", NULL)'
+# Table X.3 | In-hospital CFR for episodes with vs without intensive care (A$cfr_icu).
+ci2 <- A$cfr_icu |> wcsv("X3b_cfr_icu")
+gt_en(ci2) |>
+  gt::cols_label(grp = "Group", n_inp = "Inpatient episodes", deaths = "Deaths", cfr_pct = "CFR (%)") |>
+  gt::fmt_number(columns = c(n_inp, deaths), decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = cfr_pct, colors = scales::col_numeric(SEQ_R, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| episodes with intensive care = most severe decompensation, much higher CFR"))) |>
+  gfmt()
+```
+
+```{r}
+#| label: fig-star-icu-year
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure X.4 | Share of inpatient episodes with intensive care per year (A$icu_year; INA-CBG text proxy).
+iy <- A$icu_year |>
+  filter(yr >= 2017) |>
+  wcsv("X4_icu_year")
+ggplot(iy, aes(yr, icu_pct)) +
+  geom_line(linewidth = 1, color = PURPLE) +
+  geom_point(size = 2.2, color = PURPLE) +
+  geom_text(aes(label = pc1(icu_pct)), vjust = -0.9, size = 2.9, color = NAVY2, fontface = "bold") +
+  yrx() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .18))) +
+  labs(
+    title = "Heart Failure Inpatient Episodes with Intensive Care (INA-CBG proxy) per Year · Unit: inpatient episodes",
+    subtitle = "Description-based package proxy (lower bound). The trend may reflect changes in coding as well as ICCU capacity.",
+    x = NULL, y = "% of episodes with intensive care", caption = CAP
+  ) +
+  th()
+```
+
+### Pillar J: after the admission {.unnumbered}
+
+```{r}
+#| label: tbl-j-km-tab
+#| tbl-cap: !expr 'cap_tbl("**Table J.1: Survival after a first heart-failure admission** · _Unit: patients_", NULL)'
+# Table J.1 | Numbers behind Figure J.1.
+gt_en(km |> transmute(`Years after the discharge year` = time, `Patients at risk (sampled)` = at_risk,
+                       `Deaths so far (sampled)` = events, `Alive, %` = S, `95% CI, low` = lo, `95% CI, high` = hi)) |>
+  gt::fmt_number(columns = 2:3, decimals = 0) |> gt::fmt_number(columns = 4:6, decimals = 1) |>
+  gt::cols_align("right", columns = 2:6) |>
+  tab_source_note(gt::md("Weighted Kaplan-Meier estimate; 95% confidence interval from weighted survfit (log-log, robust variance for the weights); follow-up stops at the first year without an active membership edition. Source as Figure J.1.")) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-j-km-year-tab
+#| tbl-cap: !expr 'cap_tbl("**Table J.1b: Survival after a first heart-failure admission by year of discharge** · _Unit: patients; value (95% confidence interval)_", NULL)'
+# Table J.1b | Numbers behind Figure J.1b: survival at each year of follow-up, by discharge year, and the completeness
+# of the death record for the same cohorts.
+gt_en(kmy |> filter(time %in% c(0, 1, 3, 5)) |>
+         transmute(year, t = paste0("y", time), v = cit(S, lo, hi)) |>
+         tidyr::pivot_wider(names_from = t, values_from = v) |>
+         left_join(one_y |> select(year, n_c = n), by = "year") |>
+         left_join(drec_y |> transmute(year, rec = p1(pct)), by = "year") |>
+         transmute(`Discharge year` = year, `Patients (sampled)` = n_c,
+                   `End of discharge year, %` = y0, `One year on, %` = y1,
+                   `Three years on, %` = y3, `Five years on, %` = y5,
+                   `In-hospital deaths with a death year in the file` = rec) |>
+         mutate(across(everything(), ~ ifelse(is.na(.x), "", as.character(.x)))) |>
+         wcsv("J1b_km_year_tab")) |>
+  gt::cols_align("right", columns = 2:7) |>
+  tab_source_note(gt::md("Weighted Kaplan-Meier estimate with its 95% confidence interval (weighted survfit, log-log); blank: the cohort has not been followed that long by the end of 2024. Last column: share of in-hospital deaths at the first admission whose membership record carries a death year in the discharge year or the next. Source as Figure J.1b.")) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-j-hr-tab
+#| tbl-cap: !expr 'cap_tbl("**Table J.1c: Hazard ratios for death after a first heart-failure admission** · _Unit: patients; discrete-time survival model, survey-weighted_", NULL)'
+# Table J.1c | Numbers behind Figure J.1c.
+gt_en(hr |> transmute(Model = model, Variable = variable, Group = group, `Hazard ratio` = hr, `95% CI, low` = lo, `95% CI, high` = hi, p,
+                       Patients = patients, Deaths = deaths)) |>
+  gt::fmt_number(columns = 4:7, decimals = 3) |> gt::fmt_number(columns = 8:9, decimals = 0) |>
+  gt::cols_align("right", columns = 4:9) |>
+  tab_source_note(gt::md("Complementary log-log model on one row per patient and year of follow-up (interval 0 = the discharge year), one intercept per interval, mutually adjusted for age band, sex, membership segment, island group (Maluku and Papua combined) and year of discharge (linear). References: 18 to 39, men, formal-sector employees, Java. Source as Figure J.1c.")) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-j-readmit-year-tab
+#| tbl-cap: !expr 'cap_tbl("**Table J.4b: Readmission within 30 days and one year of a live heart-failure discharge, every group** · _Unit: patients discharged alive; value (95% confidence interval)_", NULL)'
+# Table J.4b | Readmission within 30 days and one year, every group and every year, with 95% confidence intervals.
+rt <- FU$ra_strata |> filter(year == "all" | dimension == "all") |>
+  mutate(Dimension = ifelse(dimension == "all", ifelse(year == "all", "All patients", "Year of discharge"), BLK[dimension]),
+         Group = ifelse(dimension == "all", ifelse(year == "all", "All patients", year), glab(dimension, group)), v = cit(pct, lo, hi)) |>
+  select(Dimension, Group, n, measure, v) |> tidyr::pivot_wider(names_from = measure, values_from = v)
+gt_en(rt |> transmute(Dimension, Group, `Patients (sampled)` = fmt(n), `Readmitted within 30 days, %` = re30,
+                       `Readmitted within one year, %` = re365) |> wcsv("J4b_readmit_tab"), groupname_col = "Dimension") |>
+  gt::cols_align("right", columns = -Group) |>
+  tab_source_note(gt::md(paste(CIN, "A readmission is any later inpatient episode, any cause; a death before it counts as not readmitted. Segment, age band and island group pool the discharge years 2016 to 2023."))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-j-fu-tab
+#| tbl-cap: !expr 'cap_tbl("**Table J.5: Outpatient follow-up within 30 days of a live heart-failure discharge, total and by place** · _Unit: patients alive and still members 30 days after discharge; value (95% confidence interval)_", NULL)'
+# Table J.5 | Outpatient follow-up within 30 days, the total and its parts, every group and every year, with 95%
+# confidence intervals.
+ft <- FU$fu_strata |> filter(year == "all" | dimension == "all", measure %in% c("op_any", names(PART), "none")) |>
+  mutate(Dimension = ifelse(dimension == "all", ifelse(year == "all", "All patients", "Year of discharge"), BLK[dimension]),
+         Group = ifelse(dimension == "all", ifelse(year == "all", "All patients", year), glab(dimension, group)), v = cit(pct, lo, hi)) |>
+  select(Dimension, Group, n, measure, v) |> tidyr::pivot_wider(names_from = measure, values_from = v)
+gt_en(ft |> transmute(Dimension, Group, `Patients (sampled)` = fmt(n), `Any outpatient visit, %` = op_any, `Both places, %` = both,
+                       `Hospital clinic only, %` = hosp_only, `Primary care only, %` = fktp_only, `No outpatient visit, %` = none) |>
+         wcsv("J5_followup_tab"), groupname_col = "Dimension") |>
+  gt::cols_align("right", columns = -Group) |>
+  tab_source_note(gt::md(paste(CIN, "Both places, hospital clinic only and primary care only add up to any outpatient visit."))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-j-back-tab
+#| tbl-cap: !expr 'cap_tbl(sprintf("**Table J.5b: First contact after a live discharge, by place of care** · _Unit: patients (%s discharged alive, sampled)_", fmt(O$back$n_discharges[1])), NULL)'
+# Table J.5b | Numbers behind Figure J.5b.
+gt_en(bk0 |> filter(time %in% c(7, 30, 90, 180)) |> mutate(place = bkl[outcome]) |>
+         select(place, time, cum, cum_lo, cum_hi) |>
+         pivot_wider(names_from = time, values_from = c(cum, cum_lo, cum_hi)) |>
+         transmute(`Place of care` = place, `7 days, %` = cum_7, `30 days, %` = cum_30, `90 days, %` = cum_90,
+                   `180 days, %` = cum_180, `180 days, 95% interval` = sprintf("%.1f to %.1f", cum_lo_180, cum_hi_180)) |>
+         wcsv("J5b_back_to_care_tab")) |>
+  gt::fmt_number(columns = 2:5, decimals = 1) |>
+  gt::cols_align("right", columns = 2:6) |>
+  tab_source_note(gt::md("Source as Figure J.5b.")) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-j-trend-tab
+#| tbl-cap: !expr 'cap_tbl("**Table J.6: Outcomes after a first heart-failure admission by year of discharge** · _Unit: patients; value (95% confidence interval)_", NULL)'
+# Tables J.6 and J.6b | Numbers behind Figure J.6, and the linear trend test over 2017-2023.
+gt_en(yr_ci |> transmute(Year = year, `Patients (sampled)` = n,
+                          `Died within 30 days, %` = cit(mort30, mort30_lo, mort30_hi),
+                          `Readmitted within 30 days, %` = cit(re30, re30_lo, re30_hi),
+                          `Alive one year on, %` = cit(surv1, surv1_lo, surv1_hi),
+                          `Mean stay, days` = sprintf("%.1f", los_mean)) |> wcsv("J6_outcome_trend_tab")) |>
+  gt::cols_align("right", columns = 2:6) |>
+  tab_source_note(gt::md(paste("2016 includes prevalent patients (look-back starts in 2015).", CIN, "Source as Figure J.6."))) |>
+  gfmt()
+gt_en(tt |> transmute(Outcome = c(mort30 = "Died in hospital within 30 days", re30 = "Readmitted within 30 days, any cause",
+                                   re90_same = "Readmitted within 90 days for heart failure")[outcome],
+                       `Odds ratio per year` = or_per_year, `95% CI, low` = lo, `95% CI, high` = hi, `p` = p,
+                       `Patients (sampled)` = n) |> wcsv("J6b_trend_test")) |>
+  gt::tab_header(title = gt::md("**Table J.6b: Linear trend over 2017-2023** · _design-based logistic regression of the outcome on year of discharge (svyglm, weighted)_")) |>
+  gt::fmt_number(columns = 2:4, decimals = 3) |> gt::fmt_number(columns = 5, decimals = 2) |> gt::fmt_number(columns = 6, decimals = 0) |>
+  gt::cols_align("right", columns = 2:6) |>
+  tab_source_note(gt::md("An odds ratio above 1 means the outcome became more common each year; an interval that includes 1 is not distinguishable from no change. 2016 is left out because it includes prevalent patients; the pandemic years stay in.")) |>
+  gfmt()
+```
+
+```{r}
+#| label: fig-j-adm
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure J.6c | Death within a stay of 30 days and readmission within 30 days per heart-failure admission, first and
+# repeat admissions and all admissions, by year of discharge, weighted, with 95% confidence bands (R/03_outcomes.R
+# section 9i; PI, 10 October 2026: the deck's two death series must rest on one weighted basis).
+adm_y <- O$adm_year |> filter(year >= 2017) |> wcsv("J6c_admissions_year")
+adm_l <- bind_rows(
+  adm_y |> transmute(year, type, measure = "Died in hospital, stay of 30 days or less", v = died30, lo = died30_lo, hi = died30_hi),
+  adm_y |> filter(year <= 2023) |> transmute(year, type, measure = "Readmitted within 30 days of a live discharge", v = re30, lo = re30_lo, hi = re30_hi)) |>
+  mutate(measure = factor(measure, levels = unique(measure)),
+         type = factor(type, levels = c("First admission", "Repeat admission", "All admissions")))
+adm_end <- adm_l |> group_by(measure, type) |> filter(year == max(year)) |> ungroup() |>
+  mutate(lab = sprintf("%s\n%s", type, cit(v, lo, hi)))
+ggplot(adm_l, aes(year, v, color = type, fill = type)) +
+  geom_ribbon(data = adm_l |> filter(type != "All admissions"), aes(ymin = lo, ymax = hi), alpha = .14, color = NA) +
+  geom_line(aes(linetype = type), linewidth = .9) +
+  geom_point(data = adm_l |> filter(type != "All admissions"), size = 1.8) +
+  ggrepel::geom_text_repel(data = adm_end, aes(label = lab), direction = "y", hjust = 0, nudge_x = .6, size = 2.9, box.padding = .4,
+                           lineheight = .9, segment.color = "grey70", min.segment.length = 0, xlim = c(NA, 2028.5)) +
+  facet_wrap(~measure, scales = "free_y", nrow = 1) +
+  scale_color_manual(values = c("First admission" = NAVY, "Repeat admission" = RED, "All admissions" = GREY), guide = "none") +
+  scale_fill_manual(values = c("First admission" = NAVY, "Repeat admission" = RED, "All admissions" = GREY), guide = "none") +
+  scale_linetype_manual(values = c("First admission" = "solid", "Repeat admission" = "solid", "All admissions" = "22"), guide = "none") +
+  scale_x_continuous(breaks = 2017:2024, labels = function(x) paste0("'", substr(x, 3, 4)), limits = c(2017, 2028.5)) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .12))) +
+  labs(title = sprintf("Deaths per heart-failure admission were %s in 2017 and %s in 2024; only repeat admissions show a fall beyond sampling variation, Indonesia JKN",
+                       pc1(adm_y$died30[adm_y$year == 2017 & adm_y$type == "All admissions"]),
+                       pc1(adm_y$died30[adm_y$year == 2024 & adm_y$type == "All admissions"])),
+       subtitle = "Per cent of admissions, by year of discharge, with 95% confidence bands; dashed = all admissions.",
+       x = "Year of discharge", y = "Per cent of admissions",
+       caption = paste0("Source: BPJS Kesehatan Sample Data 2015-2024, regular sample (~1% of households), claims and membership file | adult heart-failure admissions (admission diagnosis I50, I11.0, I13.0 or I13.2) discharged 2017-2024 | weighted by PSTV15. ",
+                        "Note: first admission = the patient's first heart-failure admission since 2015; repeat = any later one. Deaths recorded in hospital with a stay of 30 days or less; readmission = any inpatient stay within 30 days of a live discharge, discharges to 2023. ", CIN)) +
+  th()
+```
+
+```{r}
+#| label: tbl-j-adm-tab
+#| tbl-cap: !expr 'cap_tbl("**Table J.6c: Heart-failure admissions by year of discharge, first and repeat** · _Unit: admissions; value (95% confidence interval)_", NULL)'
+# Tables J.6c and J.6d | Numbers behind Figure J.6c, and the trend test per year clustered on the patient.
+gt_en(O$adm_year |> left_join(O$adm_repeat_share |> select(year, repeat_pct, repeat_lo, repeat_hi), by = "year") |>
+         transmute(Year = year, Admissions = type, `Sampled` = n,
+                   `Died in hospital, stay of 30 days or less, %` = cit(died30, died30_lo, died30_hi),
+                   `Died in hospital, any stay, %` = cit(died, died_lo, died_hi),
+                   `Readmitted within 30 days, %` = ifelse(is.na(re30), "", cit(re30, re30_lo, re30_hi)),
+                   `Repeat admissions, % of all` = ifelse(type == "All admissions", cit(repeat_pct, repeat_lo, repeat_hi), "")) |>
+         wcsv("J6c_admissions_year_tab")) |>
+  gt::cols_align("right", columns = 3:7) |>
+  tab_source_note(gt::md(paste("Adults; admission diagnosis I50, I11.0, I13.0 or I13.2; weighted by the membership weight of the discharge year. Readmission is blank for 2024, which has no complete 30 days of follow-up.", CIN, "Source as Figure J.6c."))) |>
+  gfmt()
+gt_en(O$adm_trend |> transmute(Outcome = c(died30 = "Died in hospital, stay of 30 days or less, 2017-2024", re30 = "Readmitted within 30 days, 2017-2023")[outcome],
+                                Admissions = type, `Odds ratio per year` = or_per_year, `95% CI, low` = lo, `95% CI, high` = hi,
+                                p = p, `Admissions (sampled)` = n) |> wcsv("J6d_admissions_trend")) |>
+  gt::tab_header(title = gt::md("**Table J.6d: Linear trend per admission, first and repeat** · _design-based logistic regression of the outcome on year of discharge, clustered on the patient (svyglm, ids = ~pid, weighted)_")) |>
+  gt::fmt_number(columns = 3:5, decimals = 3) |> gt::fmt_number(columns = 6, decimals = 3) |> gt::fmt_number(columns = 7, decimals = 0) |>
+  gt::cols_align("right", columns = 3:7) |>
+  tab_source_note(gt::md("An odds ratio below 1 means the outcome became less common each year; an interval that includes 1 is not distinguishable from no change. A patient can contribute several admissions, so the variance is clustered on the patient.")) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-j-def
+#| tbl-cap: !expr 'cap_tbl("**Table J.7: Outcomes after a first heart-failure admission under two definitions** · _Unit: patients; value (95% confidence interval)_", NULL)'
+# Table J.7 | The headline outcomes under the two definitions, with 95% confidence intervals (R/03_outcomes.R section 9).
+gt_en(O$def |> transmute(Definition = definition, `Patients (sampled)` = n, `Weighted` = weighted,
+                          `Died within 30 days, %` = cit(mort30, mort30_lo, mort30_hi),
+                          `Alive one year on, %` = cit(surv1, surv1_lo, surv1_hi),
+                          `Readmitted 30 days, %` = cit(re30, re30_lo, re30_hi),
+                          `Readmitted for HF 90 days, %` = cit(re90_same, re90_same_lo, re90_same_hi),
+                          `Mean stay, days` = sprintf("%.1f", los_mean)) |> wcsv("J7_definitions")) |>
+  gt::fmt_number(columns = 2:3, decimals = 0) |>
+  gt::cols_align("right", columns = 2:8) |>
+  tab_source_note(gt::md(sprintf("%s Pillar F reports a different quantity: in-hospital death and readmission over EVERY heart-failure episode (%s case fatality in 2024), not the outcome of a first admission.", CIN, pc2(A$y2024_inp$cfr_pct)))) |>
+  gfmt()
+```
+
+### Pillar K: referral and patient flow {.unnumbered}
+
+```{r}
+#| label: tbl-k-before-tab
+#| tbl-cap: !expr 'cap_tbl("**Table K.3: Primary care before the first heart-failure admission** · _Unit: patients; value (95% confidence interval)_", NULL)'
+# Table K.3 | Primary care before the first admission, by year and by membership segment, with 95% confidence intervals.
+gt_en(bf |> transmute(Year = ifelse(year == "all", "2016-2023", year), Group = group, `Patients (sampled)` = n,
+                       `Any visit, 365 days, %` = cit(any365, any365_lo, any365_hi), `Any visit, 30 days, %` = cit(any30, any30_lo, any30_hi),
+                       `Cardiometabolic visit, 30 days, %` = cit(cm30, cm30_lo, cm30_hi),
+                       `Referred onward, 7 days, %` = cit(ref7, ref7_lo, ref7_hi)) |> wcsv("K3_primary_care_before_tab")) |>
+  gt::fmt_number(columns = 3, decimals = 0) |>
+  gt::cols_align("right", columns = 3:7) |>
+  tab_source_note(gt::md(paste(CIN, "Source as Figure K.3."))) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-k-path-table
+#| tbl-cap: !expr 'cap_tbl("**Table K.5: Primary care in the year before the first heart-failure admission: pathways, patients and outcomes** · _Unit: first admissions; value (95% confidence interval)_", NULL)'
+# Table K.5 | The pathways, their size and what each looks like, with the outcomes that follow (associations).
+po <- P$path_outcome
+tk5 <- po |> mutate(Pathway = ifelse(code == "All", "All patients", PLAB[code]),
+  `Patients (sampled)` = fmt(n), `Mean age` = sprintf("%.1f", mean_age), `High blood pressure recorded, %` = sprintf("%.1f", htn_pct),
+  `Last related visit heart failure, %` = sprintf("%.1f", cond_last_pct),
+  `Death within 30 days, %` = cit(mort30, mort30_lo, mort30_hi),
+  `Alive one year after the discharge year, %` = cit(surv1, surv1_lo, surv1_hi),
+  `Readmitted within 30 days, %` = cit(re30, re30_lo, re30_hi)) |>
+  left_join(P$path_dist |> filter(dimension == "all") |> transmute(code, `Share, %` = cit(pct, lo, hi)), by = "code") |>
+  mutate(`Share, %` = ifelse(code == "All", "100.0", `Share, %`)) |>
+  select(Pathway, `Patients (sampled)`, `Share, %`, `Mean age`, `High blood pressure recorded, %`, `Last related visit heart failure, %`,
+         `Death within 30 days, %`, `Alive one year after the discharge year, %`, `Readmitted within 30 days, %`) |> wcsv("K5_pathway_table")
+gt_en(tk5) |>
+  gt::cols_align("right", columns = -Pathway) |>
+  tab_source_note(gt::md(paste(CIN, "Outcomes by pathway are associations; they do not show the effect of primary care."))) |> gfmt()
+```
+
+```{r}
+#| label: tbl-k-path-year
+#| tbl-cap: !expr 'cap_tbl("**Table K.6: Pathways by year of the first heart-failure admission** · _Unit: first admissions; per cent (95% confidence interval)_", NULL)'
+# Tables K.6 and K.7 | Pathway shares by year of admission, and how regular the related visits were.
+ty <- P$path_dist |> filter(dimension == "year", code %in% LETTERS[1:6]) |>
+  transmute(Year = group, code, v = cit(pct, lo, hi)) |> tidyr::pivot_wider(names_from = code, values_from = v)
+names(ty)[-1] <- PLAB[names(ty)[-1]]
+gt_en(ty |> wcsv("K6_pathway_year")) |>
+  tab_source_note(gt::md(paste(CIN, "Primary-care recording grew over the period, which by itself lowers pathway A."))) |> gfmt()
+rgk <- P$path_regular |> mutate(Pathway = PLAB[code]) |>
+  transmute(Pathway, `Quarters with a related visit` = q_rel, `Patients (sampled)` = fmt(n), `Per cent of the pathway` = sprintf("%.1f", pct))
+gt_en(rgk |> wcsv("K7_pathway_regularity")) |>
+  gt::tab_header(title = gt::md("**Table K.7: Quarters of the year before the first heart-failure admission with a related primary-care visit, by pathway** · _Unit: first admissions_")) |>
+  tab_source_note(gt::md("Routine control: a related visit in three or four of the four quarters. Source as Figure K.5.")) |> gfmt()
+```
+
+```{r}
+#| label: fig-k-sankey
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 7
+# Figure K.4 | Patient flow of adults first recorded with heart failure in 2021-2022, over 24 months
+# (R/03_outcomes.R section 8; identical to the NCD-E-20 heart-failure panel, Table J.8b).
+fn <- O$flow_nodes |> wcsv("K4_flow_nodes")
+leaf <- fn |> filter(grepl("\\.", node)) |>
+  mutate(second = sub("\\..*$", "", node), first = ifelse(grepl("^pc", second), "pc", "h"),
+         L1 = c(pc = "First seen in primary care", h = "First seen in hospital")[first],
+         L2 = fn$label[match(second, fn$node)], L3 = label)
+leaf$L3 <- factor(leaf$L3, levels = c("Died", "Back in primary care", "Hospital care only", "No further contact", "No hospital claim",
+                                      "Seen routinely", "Seen occasionally", "Not seen again"))
+leaf$L2 <- factor(leaf$L2, levels = c("Referred at the first visit", "Reached hospital later", "Stayed in primary care", "Admitted", "Hospital clinic"))
+lab_stratum <- function(d) d |> group_by(stratum = as.character(after_stat(stratum))) |> summarise()
+ggplot(leaf, aes(y = weighted / 1000, axis1 = L1, axis2 = L2, axis3 = L3)) +
+  ggalluvial::geom_alluvium(aes(fill = L1), width = 1 / 3.6, alpha = .55, knot.pos = .35) +
+  ggalluvial::geom_stratum(width = 1 / 3.6, fill = "white", color = NAVY) +
+  geom_text(stat = ggalluvial::StatStratum, aes(label = ifelse(after_stat(prop) >= 0.05,
+            sprintf("%s\n%s", after_stat(stratum), pc1(100 * after_stat(prop))), "")), size = 2.7, lineheight = .9) +
+  scale_x_discrete(limits = c("First seen in", "Path", "Within 24 months"), expand = c(.12, .05)) +
+  scale_fill_manual(values = c("First seen in primary care" = NAVY, "First seen in hospital" = ORANGE), guide = "none") +
+  labs(title = sprintf("Of %s thousand adults first recorded with heart failure, %s were first seen in hospital and %s of those reaching hospital came back to primary care within 24 months, Indonesia JKN, 2021-2022",
+                       fmt(fsum$weighted / 1000), pc1(100 - fsum$pc_first), pc1(fsum$back_of_hosp)),
+       subtitle = "Band height = people (thousands, weighted); the flow is one way. Unit: adults whose first cardiometabolic record (2021 or 2022) records heart failure.",
+       x = NULL, y = "People, thousands",
+       caption = oc("Note: back in primary care = a cardiometabolic primary-care visit after the first hospital contact; routinely = such a visit in at least 6 of 8 three-month periods. ",
+                    "Died: a hospital death or a death year in the entry year or the next, so deaths outside hospital are undercounted. Strata under 5% are not labelled; Table K.4 gives every node with its sampled count.")) +
+  th()
+```
+
+```{r}
+#| label: tbl-k-sankey-tab
+#| tbl-cap: !expr 'cap_tbl(sprintf("**Table K.4: Patient flow after a first heart-failure record, 2021-2022** · _Unit: people (%s sampled)_", fmt(fsum$n_raw)), NULL)'
+# Table K.4 | Every node of the flow with its sampled and weighted count.
+# rule of 10: a node under 10 sampled people is shown as <10 (n<10 for its weighted count and share); where it is the only
+# hidden child of its parent, the smallest other child is withheld too, because the parent minus the visible children
+# would reveal it
+fd <- fn |> transmute(Node = label, Parent = ifelse(is.na(parent), "", fn$label[match(parent, fn$node)]), `People (sampled)` = n_raw,
+                      `People (weighted)` = weighted, `Per cent of all` = pct, `Fewer than 30 sampled` = ifelse(suppressed, "yes", ""))
+small <- fd$`People (sampled)` > 0 & fd$`People (sampled)` < 10
+wh <- rep(FALSE, nrow(fd))
+for (pp in unique(fn$parent[!is.na(fn$parent)])) {
+  kids <- which(fn$parent %in% pp)
+  if (sum(small[kids]) == 1) { cand <- kids[!small[kids]]; if (length(cand)) wh[cand[which.min(fd$`People (sampled)`[cand])]] <- TRUE }
+}
+fd$`People (sampled)` <- formatC(fd$`People (sampled)`, format = "d", big.mark = ",")
+fd$`People (weighted)` <- formatC(fd$`People (weighted)`, format = "f", digits = 0, big.mark = ",")
+fd$`Per cent of all` <- formatC(fd$`Per cent of all`, format = "f", digits = 1)
+fd[small, 3:5] <- list("<10", "n<10", "n<10"); fd[wh, 3:5] <- list("withheld", "withheld", "withheld")
+gt_en(fd) |>
+  gt::cols_align("right", columns = 3:5) |>
+  tab_source_note(gt::md("Nodes with fewer than 30 sampled people are shown for completeness and should not be read on their own. Cohort steps: R/03_outcomes.R section 8.")) |>
+  gfmt()
+```
+
+### Pillar L: equity on admission, service and outcome {.unnumbered}
+
+```{r}
+#| label: tbl-l-inc-tab
+#| tbl-cap: !expr 'cap_tbl("**Table L.1: First heart-failure admissions per 100,000 adult members, 2017-2023 pooled** · _Unit: patients over member-years; value (95% confidence interval)_", NULL)'
+# Table L.1 | Admission rates by every group, crude and age-standardised, with 95% confidence intervals.
+gt_en(ip |> transmute(Dimension = dimension, Group = group, `Patients (sampled)` = n, `Patients (weighted)` = patients,
+                       `Adult member-years (weighted)` = member_years, `Crude, per 100,000` = cit(per100k, per100k_lo, per100k_hi),
+                       `Age-standardised, per 100,000` = ifelse(is.na(per100k_agestd), "", cit(per100k_agestd, per100k_agestd_lo, per100k_agestd_hi))) |>
+         wcsv("L1_inc_all_groups")) |>
+  gt::fmt_number(columns = 3:5, decimals = 0) |>
+  gt::cols_align("right", columns = 3:7) |>
+  tab_source_note(gt::md("Crude rates, then directly standardised to the age structure of all adult members 2017-2023. 95% confidence intervals from the survey design, weighted (svyratio linearisation). Source as Figure L.1.")) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-l-service-tab
+#| tbl-cap: !expr 'cap_tbl("**Table L.3: Service after a first heart-failure admission by group, 2016-2023** · _Unit: patients; value (95% confidence interval)_", NULL)'
+# Table L.3 | Service after discharge by every group, with 95% confidence intervals.
+gt_en(OS |> filter(dimension != "all", year == "all") |>
+         left_join(O$back_group, by = c("dimension", "group")) |>
+         transmute(Dimension = dimension, Group = group, `Patients (sampled)` = n, `Readmitted 30 days, %` = cit(re30, re30_lo, re30_hi),
+                   `Readmitted for HF 90 days, %` = cit(re90_same, re90_same_lo, re90_same_hi), `Mean stay, days` = sprintf("%.1f", los_mean),
+                   `Primary care 30 days, any, %` = cit(fktp_any_30, fktp_any_30_lo, fktp_any_30_hi),
+                   `Primary care 30 days, cardiometabolic, %` = cit(fktp_cm_30, fktp_cm_30_lo, fktp_cm_30_hi),
+                   `Hospital clinic 30 days, %` = cit(hosp_op_30, hosp_op_30_lo, hosp_op_30_hi)) |>
+         wcsv("L3_service_all_groups")) |>
+  gt::fmt_number(columns = 3, decimals = 0) |>
+  gt::cols_align("right", columns = 3:9) |>
+  tab_source_note(gt::md(paste(CIN, "Source as Figures J.4 and J.5b."))) |>
+  gfmt()
+```
+
+```{r}
+#| label: fig-l-path-groups
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5.4
+# Figure L.6 | No primary care in the year (pathway A) and risk managed in primary care (C to F), by membership segment and
+# island group, with 95% confidence intervals (R/11_pathway.R).
+pg <- P$path_dist |> filter(dimension %in% c("segment", "island"), code %in% c("A", "CF")) |>
+  mutate(gname = glab(dimension, group), panel = c(segment = "Membership segment", island = "Island group")[dimension],
+         what = c(A = "No primary care in the year (A)", CF = "Risk managed in primary care (C to F)")[code]) |>
+  group_by(dimension) |> mutate(o = rank(-ifelse(code == "A", pct, NA), na.last = "keep")) |> ungroup() |> wcsv("L6_pathway_groups")
+ordr <- pg |> filter(code == "A") |> arrange(dimension, desc(pct)) |> pull(gname)
+pg$gname <- factor(pg$gname, levels = rev(unique(ordr)))
+ggplot(pg, aes(pct, gname, fill = what)) +
+  geom_col(position = position_dodge(.78, reverse = TRUE), width = .72) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), position = position_dodge(.78, reverse = TRUE), width = .25, orientation = "y", linewidth = .35) +
+  geom_text(aes(x = hi + 1, label = cit(pct, lo, hi)), position = position_dodge(.78, reverse = TRUE), hjust = 0, size = 2.6) +
+  facet_wrap(~panel, scales = "free_y") +
+  scale_fill_manual(values = c("No primary care in the year (A)" = "#94A3B8", "Risk managed in primary care (C to F)" = NAVY), name = NULL) +
+  scale_x_continuous(limits = c(0, 100), breaks = c(0, 25, 50, 75)) +
+  labs(title = "No primary care in the year before the first heart-failure admission, and risk managed in primary care, by membership segment and island group, Indonesia JKN, 2018-2023",
+       subtitle = "Per cent of first heart-failure admissions, with 95% confidence intervals. Unit: patients, weighted.",
+       x = "Per cent of first admissions", y = NULL, caption = paste0(CAPPW, ". Membership segment at the discharge year. ", CIN)) +
+  th() + theme(legend.position = "top", legend.justification = "left")
+```
+
+```{r}
+#| label: tbl-l-path-groups-tab
+#| tbl-cap: !expr 'cap_tbl("**Table L.8: Primary care in the year before the first heart-failure admission, by group** · _Unit: first admissions; per cent (95% confidence interval)_", NULL)'
+# Table L.8 | The six pathways by membership segment, island group, age band and sex, with 95% confidence intervals.
+tl8 <- P$path_dist |> filter(dimension %in% c("segment", "island", "age_band", "sex"), code %in% LETTERS[1:6]) |>
+  transmute(Dimension = c(segment = "Membership segment", island = "Island group", age_band = "Age band", sex = "Sex")[dimension],
+            Group = glab(ifelse(dimension == "segment", "segment", dimension), group), n_group, code, v = cit(pct, lo, hi)) |>
+  tidyr::pivot_wider(names_from = code, values_from = v)
+names(tl8)[names(tl8) %in% LETTERS[1:6]] <- PLAB[names(tl8)[names(tl8) %in% LETTERS[1:6]]]
+gt_en(tl8 |> rename(`Patients (sampled)` = n_group) |> wcsv("L8_pathway_groups_tab"), groupname_col = "Dimension") |>
+  gt::cols_align("right", columns = -Group) |>
+  tab_source_note(gt::md(paste(CIN, "Source as Figure K.5."))) |> gfmt()
+```
+
+```{r}
+#| label: tbl-l-outcome-tab
+#| tbl-cap: !expr 'cap_tbl("**Table L.4: Outcomes after a first heart-failure admission by group, 2016-2023** · _Unit: patients; value (95% confidence interval)_", NULL)'
+# Tables L.4, L.6 and L.7 | Outcomes by every group with 95% confidence intervals, the age mix behind the groups, and
+# the completeness of the death record and membership lapse by group.
+gt_en(OS |> filter(dimension != "all", year == "all") |>
+         left_join(ms |> select(dimension, group, mort30_agestd, mort30_agestd_lo, mort30_agestd_hi), by = c("dimension", "group")) |>
+         transmute(Dimension = dimension, Group = group, `Patients (sampled)` = n, `Patients (weighted)` = weighted,
+                   `Died within 30 days, %` = cit(mort30, mort30_lo, mort30_hi),
+                   `Died within 30 days, age-standardised, %` = ifelse(is.na(mort30_agestd), "", cit(mort30_agestd, mort30_agestd_lo, mort30_agestd_hi)),
+                   `Died at the first admission, %` = cit(died_year0, died_year0_lo, died_year0_hi),
+                   `Alive one year on, %` = cit(surv1, surv1_lo, surv1_hi)) |> wcsv("L4_outcome_all_groups")) |>
+  gt::fmt_number(columns = 3:4, decimals = 0) |>
+  gt::cols_align("right", columns = 3:8) |>
+  tab_source_note(gt::md(paste("Groups of fewer than 30 sampled patients are not reported.", CIN, "Source as Figure L.4."))) |>
+  gfmt()
+gt_en(amx |> transmute(Dimension = dimension, Group = group, `Patients (sampled)` = n, `Mean age at admission` = mean_age,
+                        `Aged 65 or older, %` = pct_65plus) |> wcsv("L6_age_mix")) |>
+  gt::tab_header(title = gt::md("**Table L.6: Age of patients at a first heart-failure admission, by group** · _Unit: patients, weighted_")) |>
+  gt::fmt_number(columns = 3, decimals = 0) |> gt::fmt_number(columns = 4:5, decimals = 1) |>
+  gt::cols_align("right", columns = 3:5) |>
+  gfmt()
+gt_en(O$death_record_group |> transmute(Dimension = dimension, Group = group, `Patients (sampled)` = n,
+                                         `Died in hospital at the first admission (sampled)` = died_in_hospital,
+                                         `Of these, death year in the membership file, %` = death_year_recorded_pct,
+                                         `Membership lapsed by the end of the next year, %` = lapsed_by_next_year_pct) |> wcsv("L7_death_record_group")) |>
+  gt::tab_header(title = gt::md("**Table L.7: How completely deaths reach the membership file, and how often membership lapses, by group** · _Unit: patients_")) |>
+  gt::fmt_number(columns = 3:4, decimals = 0) |> gt::fmt_number(columns = 5:6, decimals = 1) |>
+  gt::cols_align("right", columns = 3:6) |>
+  tab_source_note(gt::md("A death year counts when it falls in the discharge year or the next. Survival after discharge depends on deaths reaching the membership file; where they reach it less often, survival is overstated. Lapse share weighted.")) |>
+  gfmt()
+```
+
+### Pillar M: equity year by year {.unnumbered}
+
+```{r}
+#| label: tbl-m-tab
+#| tbl-cap: !expr 'cap_tbl("**Table M.3: First heart-failure admissions and outcomes by segment and year** · _Unit: patients; value (95% confidence interval)_", NULL)'
+# Table M.3 | Segment by year: sampled patients, admission rate, 30-day death and one-year survival, with 95% intervals.
+gt_en(mm |> filter(dimension == "segment") |> left_join(ist |> select(year, group, per100k, per100k_lo, per100k_hi, per100k_agestd, per100k_agestd_lo, per100k_agestd_hi), by = c("year", "group")) |>
+         transmute(Year = year, Segment = group, `Patients (sampled)` = n,
+                   `Per 100,000, crude` = ifelse(is.na(per100k), "", cit(per100k, per100k_lo, per100k_hi, 0)),
+                   `Per 100,000, age-standardised` = ifelse(is.na(per100k_agestd), "", cit(per100k_agestd, per100k_agestd_lo, per100k_agestd_hi, 0)),
+                   `Died within 30 days, %` = cit(mort30, mort30_lo, mort30_hi), `Alive one year on, %` = cit(surv1, surv1_lo, surv1_hi)) |>
+         arrange(Segment, Year) |> wcsv("M3_segment_year_tab")) |>
+  gt::fmt_number(columns = 3, decimals = 0) |>
+  gt::cols_align("right", columns = 3:7) |>
+  tab_source_note(gt::md(paste("No admission-rate denominator exists for 2016 (membership status starts in 2017).", CIN))) |>
+  gfmt()
+```
+
+### Case-definition sensitivity (Pillar S) {.unnumbered}
+
+```{r}
+#| label: tbl-s-path
+#| tbl-cap: !expr 'cap_tbl("**Table S.1: Sensitivity of the Heart Failure Case Definition by Diagnosis Pathway** · _Unit: Claims/episodes_", NULL)'
+# Table S.1 | Sensitivity: how many claims each route of the case definition contributes, and their CFR
+# (A$sens_pathway). Z09 = administrative follow-up code, shown separately and excluded from the cohort.
+sp2 <- A$sens_pathway |>
+  mutate(cfr = round(100 * deaths_ri / ifelse(n_ri == 0, NA, n_ri), 2)) |>
+  select(`Jalur definisi` = jalur, `Inpatient claims (sample)` = n_ri, `All claims (sample)` = n_all, `Inpatient deaths` = deaths_ri, `Inpatient CFR (%)` = cfr) |>
+  wcsv("S1_sens_pathway")
+gt_en(sp2) |>
+  gt::fmt_number(columns = 2:4, decimals = 0, use_seps = TRUE) |>
+  gt::data_color(columns = 5, colors = scales::col_numeric(SEQ_R, domain = NULL)) |>
+  tab_source_note(gt::md(paste(CAP, "| primary pathway (FKL15A I50) = clean definition; SDX/hypertensive adds coverage; Z09 excluded"))) |>
+  gfmt()
+```
+
+
+## A.2 Data checks and choices of the analysis {.unnumbered #sec-app-checks}
+
+**The case rule excludes claims with an empty admission diagnosis when the secondary diagnoses do not name heart failure. A rule using the next filled diagnosis field when the admission diagnosis is empty would add patients in 2015 and 2016.** @tbl-case-rule gives annual counts of weighted patients under both rules. The paper keeps the first rule because the institute's other analyses of the same claims use the same case definition, so changing the rule would alter every number in the chapters on burden, care and spending.
+
+```{r}
+#| label: tbl-case-rule
+#| tbl-cap: "Weighted patients served by year under the rule of the paper and under a rule that reads the next filled diagnosis field when the admission diagnosis is empty"
+# Case-rule check: patients per year (weighted, one count per patient and year) when the first filled of FKL16, FKL17A and FKL18 stands in for an empty FKL15A. Reads data/fkrtl_hf_candidates.rds and data/member_cohort.rds with the
+# case-definition functions of R/01_clean.R; writes outputs/tables/case_rule_effect.csv.
+cr_cand <- readRDS("data/fkrtl_hf_candidates.rds")
+cr_pid <- unique(readRDS("data/member_cohort.rds") |> dplyr::filter(!is.na(PSTV03)) |> dplyr::pull(PSTV01))
+cr_alt <- cr_cand |> dplyr::mutate(FKL15A_alt = dplyr::coalesce(dplyr::na_if(trimws(FKL15A), ""), dplyr::na_if(trimws(FKL16), ""), dplyr::na_if(trimws(FKL17A), ""), dplyr::na_if(trimws(FKL18), "")))
+cr_n <- function(d, dx) {
+  keep <- d$year %in% 2015:2018 & is_hf_claim(dx, d$SDX) & d$PSTV01 %in% cr_pid
+  d[keep, ] |> dplyr::group_by(PSTV01, year) |> dplyr::summarise(w = max(PSTV15, na.rm = TRUE), .groups = "drop") |> dplyr::group_by(year) |>
+    dplyr::summarise(wt = round(sum(w)), raw = dplyr::n(), .groups = "drop")
+}
+cr_a <- cr_n(cr_cand, cr_cand$FKL15A)
+cr_b <- cr_n(cr_alt, cr_alt$FKL15A_alt)
+case_rule <- data.frame(Year = cr_a$year, `Rule of the paper, weighted` = cr_a$wt, `Rule of the paper, sampled` = cr_a$raw,
+                        `Next filled field read when the first is empty, weighted` = cr_b$wt[match(cr_a$year, cr_b$year)],
+                        `Next filled field read when the first is empty, sampled` = cr_b$raw[match(cr_a$year, cr_b$year)], check.names = FALSE) |>
+  wcsv("case_rule_effect")
+gt_en(case_rule) |> gt::fmt_number(columns = 2:5, decimals = 0, use_seps = TRUE) |> tab_source_note(gt::md("Source: BPJS Kesehatan Sample Data, regular sample, hospital claims 2015-2018, weighted by PSTV15; one count per patient and year.")) |> gfmt()
+```
+
+## A.3 Corrections to the text and the captions {#sec-appendix-corrections .unnumbered}
+
+**No number of an exhibit changed in this edition, and the corrections concern statements in the text and in the captions.** The earlier limitations text stated that patient-based analysis was limited to 2017 to 2024 because the claims of 2015 and 2016 had no match in the membership file. Patients in the claims of 2015 and 2016 are in the membership file, and the paper's figures count patients from 2015. The admission diagnosis is empty in 2015 and 2016 and in part of the claims of 2017 and 2018, which leaves only the secondary diagnoses to identify the cases, so the counts of those years are lower bounds. The earlier edition also described cumulative spending as the total for 2017 to 2024, and the amount of IDR `r N$cost_total$text` trillion covers the ten years from 2015 to 2024. The earlier context figure stated that the volume of upstream conditions is far greater than the volume of heart failure, and heart failure has the most hospital claims of the codes shown, so the caption now describes the counts. Several captions and summary boxes stated a cause or a recommendation, for example, that a rise reflects population ageing, that most readmissions are preventable through drug titration, or that stronger drug titration in primary care is a key lever. The claims cannot show such statements, so the captions now describe the data. The OECD benchmarks of about 10% for death and 20% to 25% for readmission had no source in the earlier text and were removed. Source lines for figures based on national cardiovascular analyses no longer include internal identifiers, and chart category labels are in English, while companion tables retain the labels of earlier editions.
+
+## A.4 Where the exhibits of the earlier edition went {#sec-appendix-map .unnumbered}
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and their place in this edition"
+# Map from the exhibits of the earlier edition to their number and section in this edition. Reads data/exhibit_map.csv.
+tab(read.csv("data/exhibit_map.csv", check.names = FALSE, stringsAsFactors = FALSE))
+```
+
+*Note.* The label of the earlier edition is the title of the exhibit there. *Source:* this study.

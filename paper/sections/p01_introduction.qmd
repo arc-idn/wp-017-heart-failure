@@ -1,0 +1,24 @@
+# Introduction {#sec-introduction}
+
+## Heart failure and the national health insurance scheme {#sec-intro-disease}
+
+**Heart failure is a chronic condition in which the heart cannot supply the body with enough blood. Heart failure causes repeated hospital admissions and early death.** Worldwide, more than `r N$savarese_m$text` million people have heart failure [@savarese2022]. The number of patients continues to rise as populations grow and age, although incidence has stabilised in some high-income populations [@groenewegen2020]. In a United States community cohort, hypertension preceded heart failure in `r N$levy_ht$text` of new cases. Only `r N$levy_m5$text` of the men and `r N$levy_f5$text` of the women survived five years after heart failure with hypertension began [@levy1996]. A registry of patients in secondary care across Asia, including Indonesia, reported one-year death of `r N$asian_sea$text` in Southeast Asia, compared with `r N$asian_ne$text` in Northeast Asia [@macdonald2020]. Guidelines combine drug therapy, dose titration and regular monitoring to prevent another admission [@mcdonagh2021; @heidenreich2022].
+
+**The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), is the world's largest single-payer scheme and the main payer of hospital care for heart failure in Indonesia.** JKN began in 2014. At the end of 2024, the Social Security Council (DJSN) recorded `r N$dsn_2024_m$text` million members [@agustina2019]. Each member registers at one primary-care facility (*fasilitas kesehatan tingkat pertama*, FKTP), such as a community health centre (*puskesmas*) or a clinic. Hospital care (*fasilitas kesehatan rujukan tingkat lanjut*, FKRTL) follows referral from the primary-care facility, except during an emergency. Heart failure care requires both levels because chronic care requires regular outpatient visits and decompensation requires a hospital bed.
+
+## What claims can show and what they cannot {#sec-intro-claims}
+
+**Claims describe patients served by the scheme in hospital, not everyone who lives with heart failure.** A hospital claim exists only when a member reaches a hospital and the hospital bills the scheme. People with early heart failure managed in primary care and people who are never diagnosed leave no hospital claim. The number of patients served is therefore a lower bound on the burden, and death in hospital is a lower bound on death after a diagnosis. The claims contain no record of ejection fraction, drug dose or adherence to drug therapy. Only the diagnosis code can distinguish systolic from diastolic heart failure, and the code is often unspecified. The analysis uses payment package descriptions to identify intensive care and devices, so unnamed care and devices go uncounted. A review of algorithms that identify heart failure in administrative data found that most positive predictive values exceeded 90% when heart failure was the primary hospital discharge diagnosis, and that sensitivity may suffer because many patients are managed as outpatients [@saczynski2012]. The JKN sample lacks a corresponding validation check.
+
+**The paper organises the analysis of the BPJS Kesehatan Sample Data, a one per cent sample of households, around eight research questions.**
+
+1. How many people did JKN serve for heart failure each year, and how did the number change?
+2. Who are the patients?
+3. How do patients reach hospital, and what care in primary care comes before the admission?
+4. What care do patients receive, and which other conditions do patients carry?
+5. What happens to patients after a first admission?
+6. How much does JKN spend on hospital claims for heart failure, and how is the spending distributed?
+7. Is care equal across membership segments, age groups, sexes and island groups?
+8. How do the heart failure figures compare with the figures for other cardiovascular conditions?
+
+**The paper answers each question with figures and tables from the same sample.** @sec-framework sets out the care pathway and seven hypotheses. @sec-data and @sec-methods describe the data and methods. @sec-results answers the questions in order. @sec-discussion compares the findings with the hypotheses and other studies. @sec-answers gives a short answer to each question.

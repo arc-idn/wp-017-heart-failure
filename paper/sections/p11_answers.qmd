@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1. JKN served `r N$y2024$text` patients in 2024, `r N$fold_24_17$text` times the number of 2017.** The rate per 100,000 members rose from `r N$rate2017$text` to `r N$rate2024$text`, despite falling in 2020 and 2021 (@sec-rq1).
+
+**RQ2. Patients are mostly aged 55 to 74, women and men are about equally represented, and two in three patients live in Java.** Of the patients, `r N$age_55_74$text` were aged 55 to 74, `r N$female_pct$text` were women, and `r N$isl_java$text` were in Java (@sec-rq2).
+
+**RQ3. Primary care records few cases, and a quarter of the first admissions followed a year with no primary care.** The regular sample contains `r N$n_fktp_hf$text` primary-care contacts coded I50 over ten years, and `r N$path_A$text` of the first admissions of 2018 to 2023 followed a year with no primary-care contact (@sec-rq3).
+
+**RQ4. Care is mostly outpatient, severe in `r N$sev_sev$text` of the inpatient episodes, and one in three patients carries three or more of five chain conditions.** Claims record hypertension for `r N$co_ht$text` of the patients (@sec-rq4).
+
+**RQ5. About one in twelve inpatient episodes ends in death in hospital, and recorded survival is `r N$km1$text` one year after the discharge year.** Readmission within a year is `r N$re365$text`, and the outcomes show no clear change across the years (@sec-rq5).
+
+**RQ6. Spending of the verified amount reached IDR `r N$cost24$text` trillion in 2024.** Inpatient claims account for `r N$cost_inp_share$text`, and the highest 5% of patients for `r N$par5$text` (@sec-rq6).
+
+**RQ7. Care is unequal by segment and island group.** The served rate per 100,000 members is `r N$seg_nonworker$text` in the non-worker segment and `r N$seg_apbd$text` in the regionally subsidised segment, and death within 30 days is highest in the centrally subsidised segment (@sec-rq7).
+
+**RQ8. Heart failure is the most frequent cardiovascular code in hospital claims and has the highest readmission within 30 days among five conditions.** Readmission within 30 days is `r N$re30_first$text`, and survival six years after a first admission is `r N$km6$text` (@sec-rq8).

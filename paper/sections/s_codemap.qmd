@@ -1,0 +1,61 @@
+## A.5 Code map {#sec-appendix-codemap .unnumbered}
+
+`r run_info()`
+
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+# Every script of the paper, what it does, what it reads and what it writes.
+tab(data.frame(
+  File = c("HF_JKN_Analysis.qmd, sections/p01 to p11", "R/00_extract.R", "R/00b_extract_outcomes.R", "R/01_clean.R", "R/02_tables.R", "R/arc_equity.R, R/arc_map.R",
+           "R/03_outcomes.R", "R/11_pathway.R", "R/12_followup.R", "R/05_outpatient.R to R/10_ci_panels.R", "R/20_setup.R", "R/21_load.R", "R/22_house.R", "R/23_outcome_helpers.R", "R/24_prep.R",
+           "R/25_text_helpers.R", "R/26_numbers.R", "R/27_framework.R", "R/28_workbook.R", "R/29_revisions.R", "R/arc_style.R, R/arc_report_quarto.css, R/_arc/arc-report.scss, R/mobile_toc.html, R/apa.csl",
+           "_quarto.yml, R/inline_css.R", "references.bib", "data/published_inputs/", "data/exhibit_map.csv, data/exhibit_numbers.csv"),
+  `What it does` = c(
+    "The paper: runs the steps below in order, draws its exhibits and writes its text",
+    "Copies the raw hospital claims, diagnoses, primary-care counts and membership rows out of the database into data/ once; no decision is taken here (database access needed, not part of the render)",
+    "Copies the raw rows for the chapters on outcomes (membership status, all claims and primary-care visits of the candidate patients) into data/ once (database access needed, not part of the render)",
+    "Case definition, demographics, age bands and the verified amount; builds the claims and patients tables",
+    "Builds list A: cohort, burden, care, referral, outcomes of the stay, comorbidity, spending, equity, sensitivity, context",
+    "Helpers of the equity measures and of the province map",
+    "Builds list O: first-admission cohort, survival, death within 30 days, readmission, return to care, route into care, admission rates, equity and trend by year",
+    "Classifies the primary care of the year before each first admission into six pathways (list P)",
+    "Reads outpatient follow-up within 30 days of a live discharge and readmission within 30 days and one year (list FU)",
+    "Scripts of the manuscript analysis (outpatient profile, typology, intervals of the yearly panels); they run beside the paper and the paper does not run them",
+    "Checks the packages, sets the options and the ARC style",
+    "Loads lists A, O, P and FU, the companion-table writer, chart colours and number formats",
+    "Charts without a title of their own, English labels of the categories, captions of the exhibits",
+    "Helpers of the outcome chapters: readers of the lists, interval formats and colour sets",
+    "Objects that several exhibits share",
+    "Number register, table helper, run information",
+    "Registers every number quoted in the text, with the external figures and their sources",
+    "The conceptual diagram",
+    "Companion workbook of the numbers behind the exhibits",
+    "Rows of the revision history",
+    "Page style, contents panel, phone layout and reference style",
+    "Quarto project: options of the page, and the step that inlines the theme stylesheets after rendering",
+    "The sources cited in the text",
+    "Published tables of the national cardiovascular analyses, used as comparison",
+    "Where each exhibit of the earlier edition is now, and its number in this edition"),
+  Reads = c("The files below", "The database (the analysis server only)", "The database (the analysis server only)", "data/*.rds", "Objects of R/01_clean.R", "Nothing",
+            "data/, data/published_inputs/", "List O, data/", "List O, data/", "Objects of R/01_clean.R", "Nothing", "R/01, R/02, R/03, R/11, R/12", "Nothing", "Lists O, P, FU", "Lists A, O, P, FU",
+            "Nothing", "Lists A, O, P, FU, data/", "Nothing", "outputs/tables/*.csv", "The register of numbers", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing"),
+  Writes = c("HF_JKN_Analysis.html", "data/*.rds", "data/*.rds", "Nothing", "outputs/BUNDLE_CONTENTS.md", "Nothing", "outputs/outcomes/*.csv", "outputs/pathway/*.csv", "outputs/followup/*.csv",
+             "outputs/tables/P*.csv", "Nothing", "outputs/tables/*.csv (through wcsv)", "Nothing", "Nothing", "Nothing", "outputs/\\_numbers.csv", "Nothing", "outputs/tables/framework\\_fig1.csv",
+             "outputs/HF\\_JKN\\_tables.xlsx", "Nothing", "Nothing", "The inlined html", "Nothing", "Nothing", "Nothing"),
+  check.names = FALSE))
+```
+
+*Note.* All paths are relative to the analysis folder. The render needs no database and no password, because the raw rows were copied to data/ beforehand. A full render takes about five minutes. *Source:* this study.
+
+```{r}
+#| label: code-listing
+#| results: asis
+#| echo: false
+# Code of the analysis, printed folded: every script of the flow, in the order it runs (reads the files in R/).
+cat("\n**The scripts that make the numbers follow, folded, in the order in which they run.**\n\n")
+for (f in c("R/00_extract.R", "R/00b_extract_outcomes.R", "R/01_clean.R", "R/02_tables.R", "R/arc_equity.R", "R/03_outcomes.R", "R/11_pathway.R", "R/12_followup.R",
+            "R/21_load.R", "R/22_house.R", "R/23_outcome_helpers.R", "R/24_prep.R", "R/26_numbers.R")) {
+  cat("<details><summary>", f, "</summary>\n\n```r\n", paste(readLines(f), collapse = "\n"), "\n```\n\n</details>\n\n", sep = "")
+}
+```

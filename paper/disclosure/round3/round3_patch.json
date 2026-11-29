@@ -1,0 +1,1786 @@
+{
+"paper": 17,
+"figures": 71,
+"figure_edits": {
+"36": [
+[
+"6' y='325.69' width='98.97' height='7.20' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #1E3A5F;' />\n<rect x='",
+"' y='372.16' width='149.36' height='7.20' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #64748B;' />\n<rect x='",
+"185.85",
+512
+],
+[
+"#64748B;' />\n<rect x='107.46' y='372.16' width='",
+"' height='7.20' style='stroke-width: 0.43; strok",
+"78.39",
+128
+],
+[
+"ke-linejoin: miter; fill: #1E3A5F;' />\n<rect x='",
+"' y='360.54' width='152.27' height='7.20' style=",
+"193.30",
+512
+],
+[
+"#64748B;' />\n<rect x='107.46' y='360.54' width='",
+"' height='7.20' style='stroke-width: 0.43; strok",
+"85.84",
+128
+],
+[
+"gthAdjust='spacingAndGlyphs'>28</text>\n<text x='",
+"' y='378.40' text-anchor='middle' style='font-si",
+"260.53",
+128
+],
+[
+"ze: 7.40px;fill: #FFFFFF; font-family: \"Arial\";'",
+"' y='378.40' text-anchor='middle' style='font-si",
+">42</text>\n<text x='146.66",
+256
+],
+[
+"ze: 7.40px;fill: #FFFFFF; font-family: \"Arial\";'",
+"' y='366.79' text-anchor='middle' style='font-si",
+">22</text>\n<text x='269.44",
+256
+],
+[
+"ze: 7.40px;fill: #FFFFFF; font-family: \"Arial\";'",
+"' y='366.79' text-anchor='middle' style='font-si",
+">43</text>\n<text x='150.38",
+256
+],
+[
+"ze: 7.40px;fill: #FFFFFF; font-family: \"Arial\";'",
+"</text>\n<text x='340.88' y='355.17' text-anchor=",
+">24",
+128
+]
+],
+"57": [
+[
+"ect x='112.28' y='79.29' width='20.04' height='15.19' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1E3A5F;' />\n",
+"<rect x='112.28' y='126.01' width='15.55' height='15.19' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1E3A5F;' ",
+"",
+1024
+],
+[
+"86.88 ' style='stroke-width: 0.97; stroke-linecap: butt;' />\n<polyline points='125.64,89.80 125.64,83.96 ' style='stroke-width: 0.97; stroke-linecap: butt;' />\n",
+"<polyline points='135.11,136.53 135.11,130.69 ' style='stroke-width: 0.97; stroke-linecap: butt;' />\n<polyline points='135.11,133.61 122.76,133.61 ' style='stro",
+"",
+2048
+],
+[
+"phs'>8.6 (5.7 to 12.7), n = 684</text>\n<text x='",
+"' y='159.72' style='font-size: 7.68px; font-fami",
+"114.30",
+128
+],
+[
+"style='font-size: 7.68px; font-family: \"Arial\";'",
+"' y='183.08' style='font-size: 7.68px; font-fami",
+">n&lt;10, n = 146</text>\n<text x='114.30",
+256
+],
+[
+"style='font-size: 7.68px; font-family: \"Arial\";'",
+" n = 100</text>\n<text x='139.90' y='136.35' styl",
+">n&lt;10,",
+256
+]
+],
+"67": [
+[
+"oke: none; fill: #FFFFFF;' />\n<polyline points='",
+"315.46,121.72 378.96,121.72 442.46,38.81 505.95,",
+"",
+128
+],
+[
+"idth: 0.64; stroke: #6B5B95; fill: #6B5B95;' />\n",
+"<circle cx='188.46' cy='138.30' r='2.67' style='",
+"",
+256
+],
+[
+"idth: 0.64; stroke: #6B5B95; fill: #6B5B95;' />\n",
+"<circle cx='315.46' cy='121.72' r='2.67' style='",
+"",
+256
+],
+[
+"px' lengthAdjust='spacingAndGlyphs'>0.6%</text>\n",
+"<text x='188.46' y='132.98' text-anchor='middle'",
+"",
+512
+],
+[
+"px' lengthAdjust='spacingAndGlyphs'>0.5%</text>\n",
+"<text x='315.46' y='116.40' text-anchor='middle'",
+"",
+512
+]
+],
+"70": [
+[
+"ect x='113.47' y='115.89' width='66.08' height='8.89' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1E3A5F;' />\n",
+"<rect x='113.47' y='155.65' width='35.92' height='8.89' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #94A3B8;' /",
+"",
+2048
+],
+[
+".33 ' style='stroke-width: 0.75; stroke-linecap: butt;' />\n<polyline points='167.76,121.88 167.76,118.79 ' style='stroke-width: 0.75; stroke-linecap: butt;' />\n",
+"<polyline points='160.71,161.64 160.71,158.55 ' style='stroke-width: 0.75; stroke-linecap: butt;' />\n<polyline points='160.71,160.10 140.04,160.10 ' style='stro",
+"",
+4096
+],
+[
+"t='spacingAndGlyphs'>46.1 (37.9 to 54.5)</text>\n",
+"<text x='162.14' y='162.74' style='font-size: 7.",
+"",
+2048
+],
+[
+"ngthAdjust='spacingAndGlyphs'>Kalimantan</text>\n",
+"<polyline points='103.81,214.31 106.30,214.31 ' ",
+"",
+1024
+],
+[
+".22 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n<polyline points='103.81,115.52 106.30,115.52 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n",
+"<text x='317.24' y='251.23' text-anchor='middle' style='font-size: 9.50px; font-family: \"Arial\";' textLength='114.02px' lengthAdjust='spacingAndGlyphs'>Per cent",
+"",
+512
+]
+]
+},
+"text_edits": [
+[
+"d>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Measure\">Died in hospital within 30 days, %</td>\n<td class=\"gt_row gt_right\" headers=\"This paper\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Published\">",
+"9.5",
+128
+],
+[
+"<td class=\"gt_row gt_right\" headers=\"Published\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Diffe",
+"9.5",
+128
+],
+[
+"td class=\"gt_row gt_right\" headers=\"Difference\">",
+"</td>\n<td class=\"gt_row gt_left\" headers=\"Source",
+"0.0",
+128
+],
+[
+"t_row gt_right gt_striped\" headers=\"This paper\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"9.5",
+128
+],
+[
+"gt_row gt_right gt_striped\" headers=\"Published\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"9.5",
+128
+],
+[
+"t_row gt_right gt_striped\" headers=\"Difference\">",
+"</td>\n<td class=\"gt_row gt_left gt_striped\" head",
+"0.0",
+128
+],
+[
+"class=\"gt_row gt_left gt_striped\" headers=\"Measure\">Flow: no further contact after hospital, %</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"This paper\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Published\">",
+"18 (rounded)",
+128
+],
+[
+"gt_row gt_right gt_striped\" headers=\"Published\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"18 (rounded)",
+128
+],
+[
+"t_row gt_right gt_striped\" headers=\"Difference\">",
+"</td>\n<td class=\"gt_row gt_left gt_striped\" head",
+"0",
+128
+],
+[
+"associations, not the effect of primary care.\"><",
+"></a>\n</div>\n<figcaption class=\"quarto-float-cap",
+"p class=\"figure-withheld\"><em>Figure withheld: several of its flows hold fewer than 10 patients; Table 56 gives the pathways and outcomes that can be shown.</em></p",
+256
+],
+[
+"rdiometabolic condition within 24 months, while ",
+"% had no further cardiometabolic contact (<a hre",
+"about 18",
+128
+],
+[
+"a>). Of inpatient episodes, 55.0% are in public ",
+" (<a href=\"#tbl-c-own\" class=\"quarto-xref\">Table",
+"hospitals and 45.0% in private hospitals or hospitals of other ownership",
+128
+],
+[
+"\n<a href=\"HF_JKN_Analysis_files/figure-html/fig-f-m30-age-1.svg\" class=\"lightbox\" data-gallery=\"quarto-lightbox-gallery-28\" title=\"Figure 28. In-Hospital Deaths Within 30 Days of Heart Failure Admission by Age (proxy, not OECD age-sex-standardized). Unit: inpatient episodes. Overall 8.04% (2,086 deaths within 30 days in 25,938 episodes); deaths in hospital only, not standardised for age and sex. Source: BPJS Kesehatan Sample Data 2015-2024 | regular sample (~1% of households) | heart failure I50 (+I11.0/I13 hypertensive) in FKL15A or SDX | weighted by PSTV15 (national JKN member projection)\"><",
+"></a>\n</div>\n<figcaption class=\"quarto-float-caption-bottom quarto-float-caption quarto-float-fig\" id=\"fig-f-m30-age-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\nFigure 28. <strong>In-Hospital Deaths Within 30 Days of Heart Failure Admission by Age (proxy, not OECD age-sex-standardized).</strong> Unit: inpatient episodes. Overall 8.04% (2,086 deaths within 30 days in 25,938 episodes); deaths in hospital only, not standardised for age and sex. Source: BPJS Kesehatan Sample Data 2015-2024 | regular sample (~1% of households) | heart failure I50 (+I11.0/I13 hypertensive) in FKL15A or SDX | weig",
+"p class=\"figure-withheld\"><em>Figure withheld: by five age groups the 30-day death rate, read against Figure 27, would show deaths after a stay over 30 days that number fewer than 10; Table 31 gives the rate for two age groups.</em></p",
+256
+],
+[
+"harge day; the three parts add up to the total. ",
+"Parts under 7% are not labelled; Table 50 gives ",
+"For Maluku and Papua the darkest part includes primary care only, which rests on fewer than 10 patients there. ",
+128
+],
+[
+"harge day; the three parts add up to the total. ",
+"Parts under 7% are not labelled; <a href=\"#tbl-j",
+"For Maluku and Papua the darkest part includes primary care only, which rests on fewer than 10 patients there. ",
+128
+],
+[
+"rlap.</strong> Death within 30 days ranges from ",
+", and the islands with the lowest admission rate",
+"6.7% to 11.8% across the island groups with at least 10 deaths",
+128
+],
+[
+"ter a first heart-failure admission ranges from ",
+", with overlapping intervals, where admission ra",
+"6.7% to 11.8% across the island groups shown",
+128
+],
+[
+"nce intervals from the survey design, weighted. ",
+".\"><img role=\"img\" src=\"@@ARCSVG57@@\" class=\"img",
+"Death within 30 days in Maluku and in Papua rests on fewer than 10 deaths and is not shown (n<10)",
+128
+],
+[
+"ter a first heart-failure admission ranges from ",
+", with overlapping intervals, where admission ra",
+"6.7% to 11.8% across the island groups shown",
+128
+],
+[
+"nce intervals from the survey design, weighted. ",
+".\n</figcaption>\n</figure>\n</div>\n</div>\n</div>\n<",
+"Death within 30 days in Maluku and in Papua rests on fewer than 10 deaths and is not shown (n<10)",
+128
+],
+[
+" the death rate are therefore not read as trends",
+" (<a href=\"#fig-m-mort\" class=\"quarto-xref\">Figu",
+", and the yearly rates by segment are withheld because several rest on fewer than 10 deaths",
+128
+],
+[
+"day death after a first heart-failure admission ",
+" Per cent of first admissions dying in hospital ",
+"by membership segment and year of discharge, Indonesia JKN, 2016-2023, is withheld because several segment-years rest on fewer than 10 deaths.",
+512
+],
+[
+"e intervals from the survey design, weighted.\"><",
+"></a>\n</div>\n<figcaption class=\"quarto-float-cap",
+"p class=\"figure-withheld\"><em>Figure withheld: several segment-years rest on fewer than 10 deaths; Figure 56 and Table 62 give the death rate within 30 days by segment for all years together.</em></p",
+256
+],
+[
+"day death after a first heart-failure admission ",
+"</strong> Per cent of first admissions dying in ",
+"by membership segment and year of discharge, Indonesia JKN, 2016-2023, is withheld because several segment-years rest on fewer than 10 deaths.",
+512
+],
+[
+"lure Mortality by Age. Unit: Inpatient episodes.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-f-m30-",
+" Ages are shown in two groups, computed from the printed counts, because the five groups together with Table 29 would show deaths after a stay over 30 days that number fewer than 10.",
+128
+],
+[
+"lass=\"gt_row gt_center\" headers=\"Age group\">&lt;",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Inpat",
+"65",
+128
+],
+[
+"=\"gt_row gt_right\" headers=\"Inpatient episodes\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Death",
+"16,680",
+128
+],
+[
+" gt_right\" headers=\"Deaths within &lt;=30 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"30-da",
+"1,228",
+128
+],
+[
+"yle=\"background-color: #D09D86; color: #000000\">",
+"</td>\n</tr>\n<tr class=\"even\">\n<td class=\"gt_row ",
+"7.36",
+128
+],
+[
+"t_row gt_center gt_striped\" headers=\"Age group\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"65+",
+128
+],
+[
+"_right gt_striped\" headers=\"Inpatient episodes\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"9,258",
+128
+],
+[
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths within &lt;=30 days\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"30-day mortality (%)\" style=\"background-color: #C99178; color: #FFFFFF\">",
+"858",
+2048
+],
+[
+"yle=\"background-color: #C99178; color: #FFFFFF\">",
+"</tr>\n</tbody><tfoot>\n<tr class=\"gt_sourcenotes ",
+"9.27</td>\n",
+1024
+],
+[
+"oup:after {\nheight: 0px !important;\n}\n</style>\n\n",
+"\n</div>\n</div>\n</div>\n</figure>\n</div>\n</div>\n<d",
+"",
+8192
+],
+[
+"iped\" headers=\"Cost (Rp)\">11,416,400</td>\n</tr>\n",
+"</tbody><tfoot>\n<tr class=\"gt_sourcenotes odd\">\n",
+"",
+512
+],
+[
+"ion names intensive care, by year; a lower bound",
+". Source: BPJS Kesehatan Sample Data 2015-2024 |",
+". The years 2018 and 2020, each with about 10 or fewer such episodes, are not drawn",
+128
+],
+[
+"ion names intensive care, by year; a lower bound",
+". Source: BPJS Kesehatan Sample Data 2015-2024 |",
+". The years 2018 and 2020, each with about 10 or fewer such episodes, are not drawn",
+128
+],
+[
+" #FFFFFF; font-weight: bold\" scope=\"col\">p</th>\n",
+"<th id=\"Deaths\" class=\"gt_col_heading gt_columns",
+"",
+512
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.932</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">4,0",
+"",
+128
+],
+[
+"\"95% CI, low\">0.815</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.441</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.580</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">4,095</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">All cohorts, 2016-2023</td>",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.038</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">4,0",
+"",
+128
+],
+[
+"\"95% CI, low\">1.085</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.988</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.013</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">4,095</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">All cohorts, 2016-2023</td>",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.067</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">4,0",
+"",
+128
+],
+[
+"\"95% CI, low\">1.266</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.793</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.000</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">4,095</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">All cohorts, 2016-2023</td>",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.884</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">4,0",
+"",
+128
+],
+[
+"\"95% CI, low\">0.678</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">0.995</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.044</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">4,095</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">All cohorts, 2016-2023</td>",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.778</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">4,0",
+"",
+128
+],
+[
+"\"95% CI, low\">0.739</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.289</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.864</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">4,095</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">All cohorts, 2016-2023</td>",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.146</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">4,0",
+"",
+128
+],
+[
+"\"95% CI, low\">0.892</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">2.107</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.150</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">4,095</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">All cohorts, 2016-2023</td>",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.800</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">4,0",
+"",
+128
+],
+[
+"\"95% CI, low\">0.778</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.036</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.139</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">4,095</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">All cohorts, 2016-2023</td>",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.000</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">4,0",
+"",
+128
+],
+[
+"\"95% CI, low\">0.666</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.432</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.903</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">2,919</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">Cohorts 2018-2023</td>\n<td ",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.871</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">2,9",
+"",
+128
+],
+[
+"\"95% CI, low\">0.954</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">2.024</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.087</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">2,919</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">Cohorts 2018-2023</td>\n<td ",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.065</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">2,9",
+"",
+128
+],
+[
+"\"95% CI, low\">0.789</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.060</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.236</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">2,919</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">Cohorts 2018-2023</td>\n<td ",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.000</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">2,9",
+"",
+128
+],
+[
+"\"95% CI, low\">0.854</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.425</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.453</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">2,919</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">Cohorts 2018-2023</td>\n<td ",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.334</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">2,9",
+"",
+128
+],
+[
+"\"95% CI, low\">0.778</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.449</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.705</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">2,919</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">Cohorts 2018-2023</td>\n<td ",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.601</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">2,9",
+"",
+128
+],
+[
+"\"95% CI, low\">0.961</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.547</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.102</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">2,919</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">Cohorts 2018-2023</td>\n<td ",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.160</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">2,9",
+"",
+128
+],
+[
+"\"95% CI, low\">0.848</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.484</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.421</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">2,919</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Model\">Cohorts 2018-2023</td>\n<td ",
+"",
+256
+],
+[
+" class=\"gt_row gt_right\" headers=\"p\">0.111</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Deaths\">2,9",
+"",
+128
+],
+[
+"\"95% CI, low\">1.021</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"95% CI, high\">1.113</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"p\">0.003</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Deaths\">2,919</td>\n</tr>\n</tbody><tfoot>\n<tr class=\"gt_sourcenotes odd\">\n<td colspan=\"",
+"",
+256
+],
+[
+"t>\n<tr class=\"gt_sourcenotes odd\">\n<td colspan=\"",
+"\" class=\"gt_sourcenote\">Complementary log-log mo",
+"8",
+128
+],
+[
+": 18 to 39, men, formal-sector employees, Java. ",
+"Source: as the companion exhibit.</td>\n</tr>\n</t",
+"The model of all cohorts includes all but fewer than 10 of the 9,876 patients, those with a missing covariate. ",
+128
+],
+[
+"fter discharge; value (95% confidence interval).",
+"\n</figcaption>\n<div aria-describedby=\"tbl-j-fu-t",
+" Sampled counts are rounded to the nearest 10. Counts under 10 are shown as <10 and values derived from them as n<10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"ght\" headers=\"All patients  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"All p",
+"8,530",
+128
+],
+[
+"eaders=\"Membership segment  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"1,570",
+128
+],
+[
+"eaders=\"Membership segment  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Membe",
+"3,190",
+128
+],
+[
+"eaders=\"Membership segment  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"1,220",
+128
+],
+[
+"eaders=\"Membership segment  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Membe",
+"1,860",
+128
+],
+[
+"eaders=\"Membership segment  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"680",
+128
+],
+[
+"t_right\" headers=\"Age band  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Age b",
+"590",
+128
+],
+[
+"striped\" headers=\"Age band  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"2,210",
+128
+],
+[
+"t_right\" headers=\"Age band  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Age b",
+"2,670",
+128
+],
+[
+"t_right\" headers=\"Age band  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Age b",
+"1,030",
+128
+],
+[
+"ght\" headers=\"Island group  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Islan",
+"4,420",
+128
+],
+[
+"ped\" headers=\"Island group  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"590",
+128
+],
+[
+"t_right\" headers=\"Island group  Both places, %\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Islan",
+"withheld",
+128
+],
+[
+"t\" headers=\"Island group  Primary care only, %\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Islan",
+"n&lt;10",
+128
+],
+[
+"ped\" headers=\"Island group  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"80",
+128
+],
+[
+"striped\" headers=\"Island group  Both places, %\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"withheld",
+128
+],
+[
+"d\" headers=\"Island group  Primary care only, %\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"n&lt;10",
+128
+],
+[
+"ght\" headers=\"Island group  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Islan",
+"630",
+128
+],
+[
+"ped\" headers=\"Island group  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"2,190",
+128
+],
+[
+"\"gt_row gt_left gt_striped\" headers=\"Year of discharge  Group\">2017</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Year of discharge  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Year of discharge  Any outpatient visit, %\">77.3 (72.0 to 81.9)</td>\n<td class=\"gt_row gt_right gt_striped",
+"870",
+128
+],
+[
+"\"gt_row gt_left gt_striped\" headers=\"Year of discharge  Group\">2019</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Year of discharge  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Year of discharge  Any outpatient visit, %\">82.4 (78.4 to 85.8)</td>\n<td class=\"gt_row gt_right gt_striped",
+"1,220",
+128
+],
+[
+"headers=\"Year of discharge  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Year ",
+"880",
+128
+],
+[
+"headers=\"Year of discharge  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"830",
+128
+],
+[
+"headers=\"Year of discharge  Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Year ",
+"1,120",
+128
+],
+[
+"ed in hospital, stay of 30 days or less, %</th>\n",
+"<th id=\"Readmitted-within-30-days,-%\" class=\"gt_",
+"",
+512
+],
+[
+"of 30 days or less, %\">12.3 (10.3 to 14.6)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+" gt_striped\" headers=\"Sampled\">1697</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">13.9 (11.5 to 16.8)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">14.2 (11.7 to 17.1)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"y of 30 days or less, %\">8.2 (5.5 to 12.2)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ht gt_striped\" headers=\"Sampled\">1377</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">9.5 (7.1 to 12.6)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">16.0 (13.0 to 19.5)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+" of 30 days or less, %\">10.2 (7.3 to 14.2)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ght gt_striped\" headers=\"Sampled\">382</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">7.5 (4.3 to 12.6)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">23.6 (17.0 to 31.9)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"ay of 30 days or less, %\">6.5 (5.0 to 8.5)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ght gt_striped\" headers=\"Sampled\">1147</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">7.1 (5.2 to 9.6)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">19.7 (15.9 to 24.1)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"ay of 30 days or less, %\">5.0 (2.9 to 8.4)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ht gt_striped\" headers=\"Sampled\">1970</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">7.9 (6.2 to 10.0)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">18.5 (15.3 to 22.2)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"ay of 30 days or less, %\">6.9 (5.1 to 9.2)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ht gt_striped\" headers=\"Sampled\">587</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">10.9 (7.3 to 15.8)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">25.4 (18.9 to 33.3)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"y of 30 days or less, %\">7.1 (4.5 to 11.0)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ht gt_striped\" headers=\"Sampled\">1006</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">7.5 (4.3 to 12.7)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">14.0 (10.2 to 18.9)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"y of 30 days or less, %\">6.1 (2.9 to 12.7)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ht gt_striped\" headers=\"Sampled\">1346</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">9.8 (7.0 to 13.7)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">15.2 (11.8 to 19.4)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+" of 30 days or less, %\">10.1 (6.5 to 15.3)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ght gt_striped\" headers=\"Sampled\">391</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">9.2 (5.6 to 14.6)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">20.7 (13.6 to 30.2)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"y of 30 days or less, %\">8.5 (6.0 to 12.0)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"t gt_striped\" headers=\"Sampled\">1292</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">10.0 (6.7 to 14.6)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">18.0 (12.7 to 24.9)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"y of 30 days or less, %\">5.2 (2.5 to 10.6)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ght gt_striped\" headers=\"Sampled\">2074</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">6.6 (4.5 to 9.6)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">21.4 (17.9 to 25.3)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"y of 30 days or less, %\">8.6 (5.6 to 12.8)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ight gt_striped\" headers=\"Sampled\">636</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">2.0 (1.2 to 3.3)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\">27.1 (20.0 to 35.7)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat ad",
+"",
+256
+],
+[
+"ay of 30 days or less, %\">5.7 (4.2 to 7.7)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"ght gt_striped\" headers=\"Sampled\">1437</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died in hospital, stay of 30 days or less, %\">5.9 (4.1 to 8.4)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Readmitted within 30 days, %\"></td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Repeat admissions, % of all\"",
+"",
+256
+],
+[
+"ay of 30 days or less, %\">5.2 (3.0 to 8.8)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"",
+256
+],
+[
+"t>\n<tr class=\"gt_sourcenotes odd\">\n<td colspan=\"",
+"\" class=\"gt_sourcenote\">Adults; admission diagno",
+"6",
+128
+],
+[
+"rst admissions; value (95% confidence interval).",
+"\n</figcaption>\n<div aria-describedby=\"tbl-k-path",
+" Counts under 10 are shown as <10 and values derived from them as n<10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+" %\">56.1</td>\n<td class=\"gt_row gt_right\" headers=\"Last related visit heart failure, %\">47.6</td>\n<td class=\"gt_row gt_right\" headers=\"Death within 30 days, %\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Alive one year after the discharge year, %\">71.4 (37.0 to 89.2)</td>\n<td class=\"gt_row gt_right\" headers=\"Readmitted ",
+"n&lt;10",
+128
+],
+[
+"t_right\" headers=\"Readmitted within 30 days, %\">",
+"</td>\n</tr>\n</tbody><tfoot>\n<tr class=\"gt_source",
+"n&lt;10",
+128
+],
+[
+" admissions; per cent (95% confidence interval).",
+"\n</figcaption>\n<div aria-describedby=\"tbl-k-path",
+" Pathways E and F are shown together, as the sum of the printed shares, without an interval, because pathway F holds fewer than 10 patients in some years.",
+128
+],
+[
+"color: #FFFFFF; font-weight: bold\" scope=\"col\">E",
+" closure</th>\n</tr>\n</thead>\n<tbody class=\"gt_ta",
+" or F. Referred by primary care or other",
+512
+],
+[
+" gt_left\" headers=\"E. Referred by primary care\">",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_rig",
+"26.4</td>\n",
+256
+],
+[
+"_striped\" headers=\"E. Referred by primary care\">",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_righ",
+"37.7</td>\n",
+256
+],
+[
+" gt_left\" headers=\"E. Referred by primary care\">",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_rig",
+"30.6</td>\n",
+256
+],
+[
+"iped\" headers=\"E. Referred by primary care\">38.9",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_righ",
+"</td>\n",
+256
+],
+[
+" gt_left\" headers=\"E. Referred by primary care\">",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_rig",
+"28.9</td>\n",
+256
+],
+[
+"_striped\" headers=\"E. Referred by primary care\">",
+"</tr>\n</tbody><tfoot>\n<tr class=\"gt_sourcenotes ",
+"30.9</td>\n",
+256
+],
+[
+"t>\n<tr class=\"gt_sourcenotes odd\">\n<td colspan=\"",
+"\" class=\"gt_sourcenote\">95% confidence intervals",
+"6",
+128
+],
+[
+">\n<td class=\"gt_row gt_left gt_striped\" headers=\"Pathway\">F. Other closure</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Quarters with a related visit\">3",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Patients (sampled)\">",
+" or 4",
+128
+],
+[
+"_right gt_striped\" headers=\"Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"15",
+128
+],
+[
+"t gt_striped\" headers=\"Per cent of the pathway\">",
+"</tr>\n</tbody><tfoot>\n<tr class=\"gt_sourcenotes ",
+"25.5</td>\n",
+1024
+],
+[
+"t, so deaths outside hospital are undercounted. ",
+"; Table 58 gives every node with its sampled cou",
+"The flow diagram is withheld",
+128
+],
+[
+"e 58 gives every node with its sampled count.\"><",
+"></a>\n</div>\n<figcaption class=\"quarto-float-cap",
+"p class=\"figure-withheld\"><em>Figure withheld: several of its paths hold fewer than 10 people; Table 58 gives the groups that can be shown.</em></p",
+256
+],
+[
+"t, so deaths outside hospital are undercounted. ",
+"; <a href=\"#tbl-k-sankey-tab\" class=\"quarto-xref",
+"The flow diagram is withheld",
+128
+],
+[
+"eveal a hidden count by subtraction as withheld.",
+"</figcaption>\n<div aria-describedby=\"tbl-k-sanke",
+" Two pairs of nodes with fewer than 10 people are shown together, computed from the printed counts of their parent node.\n",
+128
+],
+[
+" all\">3.8</td>\n<td class=\"gt_row gt_left gt_striped\" headers=\"Fewer than 30 sampled\"></td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Node\">Died",
+"</td>\n<td class=\"gt_row gt_left\" headers=\"Parent\">Reached hospital later</td>\n<td class=\"gt_row gt_right\" headers=\"People (sampled)\">",
+" or no further contact",
+128
+],
+[
+"ss=\"gt_row gt_right\" headers=\"People (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Peopl",
+"22",
+128
+],
+[
+"s=\"gt_row gt_right\" headers=\"People (weighted)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Per c",
+"1,780",
+128
+],
+[
+"ass=\"gt_row gt_right\" headers=\"Per cent of all\">",
+"</td>\n<td class=\"gt_row gt_left\" headers=\"Fewer ",
+"0.8",
+128
+],
+[
+"eople (weighted)\">1,832</td>\n<td class=\"gt_row gt_right\" headers=\"Per cent of all\">0.8</td>\n<td class=\"gt_row gt_left\" headers=\"Fewer than 30 sampled\">yes</td>\n",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Node\">Died</td>\n<td class=\"gt_row gt_left\" headers=\"Parent\">Admitted</td>\n<td class=\"gt_row gt_right\"",
+"",
+1024
+],
+[
+"=\"gt_row gt_left gt_striped\" headers=\"Node\">Died",
+"</td>\n<td class=\"gt_row gt_left gt_striped\" head",
+" or seen routinely",
+128
+],
+[
+"gt_right gt_striped\" headers=\"People (sampled)\">",
+"10</td>\n<td class=\"gt_row gt_right gt_striped\" h",
+"",
+128
+],
+[
+"t_right gt_striped\" headers=\"People (weighted)\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"2,116",
+128
+],
+[
+" gt_right gt_striped\" headers=\"Per cent of all\">",
+"</td>\n<td class=\"gt_row gt_left gt_striped\" head",
+"0.9",
+128
+],
+[
+"riped\" headers=\"Fewer than 30 sampled\">yes</td>\n",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_lef",
+"",
+1024
+],
+[
+"TV15. Membership segment at the discharge year. ",
+"95% confidence intervals from the survey design,",
+"Maluku and Papua, where several pathways hold fewer than 10 patients, are not shown. ",
+128
+],
+[
+"TV15. Membership segment at the discharge year. ",
+"95% confidence intervals from the survey design,",
+"Maluku and Papua, where several pathways hold fewer than 10 patients, are not shown. ",
+128
+],
+[
+" admissions; per cent (95% confidence interval).",
+"\n</figcaption>\n<div aria-describedby=\"tbl-l-path",
+" Pathways C and D and pathways E and F are shown together, as the sum of the printed shares, without an interval; Maluku and Papua (131 first admissions) are not shown separately, because several of their cells rest on fewer than 10 patients.",
+128
+],
+[
+"color: #FFFFFF; font-weight: bold\" scope=\"col\">C",
+"</th>\n<th id=\"E.-Referred-by-primary-care\" class",
+" or D. Risk managed in primary care",
+1024
+],
+[
+"color: #FFFFFF; font-weight: bold\" scope=\"col\">E",
+" closure</th>\n</tr>\n</thead>\n<tbody class=\"gt_ta",
+" or F. Referred by primary care or other",
+512
+],
+[
+" class=\"gt_group_heading_row odd\">\n<td colspan=\"",
+"\" id=\"Membership segment\" class=\"gt_group_headin",
+"6",
+128
+],
+[
+"rimary care, risk not recorded\">27.3 (23.0 to 32.1)</td>\n<td class=\"gt_row gt_right\" headers=\"Membership segment  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Membership segment  E. Referred by primary care\">",
+"8.8",
+256
+],
+[
+"embership segment  E. Referred by primary care\">",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left",
+"38.4</td>\n",
+256
+],
+[
+", risk not recorded\">32.3 (28.2 to 36.6)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Membership segment  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Membership segment  E. Referred by primary care\">",
+"10.7",
+512
+],
+[
+"embership segment  E. Referred by primary care\">",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_lef",
+"36.1</td>\n",
+512
+],
+[
+"rimary care, risk not recorded\">22.6 (18.2 to 27.7)</td>\n<td class=\"gt_row gt_right\" headers=\"Membership segment  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Membership segment  E. Referred by primary care\">",
+"16.0",
+512
+],
+[
+"embership segment  E. Referred by primary care\">",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left",
+"42.0</td>\n",
+256
+],
+[
+", risk not recorded\">36.4 (32.2 to 40.9)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Membership segment  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Membership segment  E. Referred by primary care\">",
+"10.4",
+512
+],
+[
+"embership segment  E. Referred by primary care\">",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_lef",
+"24.6</td>\n",
+512
+],
+[
+"rimary care, risk not recorded\">29.7 (22.4 to 38.4)</td>\n<td class=\"gt_row gt_right\" headers=\"Membership segment  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Membership segment  E. Referred by primary care\">",
+"12.7",
+512
+],
+[
+"embership segment  E. Referred by primary care\">",
+"</tr>\n<tr class=\"gt_group_heading_row odd\">\n<td ",
+"26.4</td>\n",
+256
+],
+[
+" class=\"gt_group_heading_row odd\">\n<td colspan=\"",
+"\" id=\"Island group\" class=\"gt_group_heading\" dat",
+"6",
+128
+],
+[
+"y care, risk not recorded\">28.7 (19.0 to 40.8)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Island group  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Island group  E. Referred by primary care\">",
+"10.1",
+512
+],
+[
+"ers=\"Island group  E. Referred by primary care\">",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left",
+"33.4</td>\n",
+256
+],
+[
+"  B. Primary care, risk not recorded\">30.2 (27.3 to 33.2)</td>\n<td class=\"gt_row gt_right\" headers=\"Island group  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Island group  E. Referred by primary care\">",
+"10.0",
+256
+],
+[
+"ers=\"Island group  E. Referred by primary care\">",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_lef",
+"34.8</td>\n",
+256
+],
+[
+"y care, risk not recorded\">24.4 (18.1 to 32.2)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Island group  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Island group  E. Referred by primary care\">",
+"17.9",
+512
+],
+[
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Island group  E. Referred by primary care\">",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Island group  Group\">Sulawesi</td>\n<td class=\"gt_row gt_right\" headers=\"Island group  Patients (sampl",
+"28.1</td>\n",
+4096
+],
+[
+"  B. Primary care, risk not recorded\">25.4 (19.3 to 32.7)</td>\n<td class=\"gt_row gt_right\" headers=\"Island group  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Island group  E. Referred by primary care\">",
+"16.0",
+256
+],
+[
+"ers=\"Island group  E. Referred by primary care\">",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_lef",
+"33.4</td>\n",
+256
+],
+[
+"y care, risk not recorded\">36.3 (31.6 to 41.4)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Island group  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Island group  E. Referred by primary care\">",
+"12.0",
+512
+],
+[
+"ers=\"Island group  E. Referred by primary care\">",
+"</tr>\n<tr class=\"gt_group_heading_row odd\">\n<td ",
+"27.2</td>\n",
+256
+],
+[
+" class=\"gt_group_heading_row odd\">\n<td colspan=\"",
+"\" id=\"Age band\" class=\"gt_group_heading\" data-qu",
+"6",
+128
+],
+[
+"band  B. Primary care, risk not recorded\">44.6 (35.1 to 54.5)</td>\n<td class=\"gt_row gt_right\" headers=\"Age band  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Age band  E. Referred by primary care\">27.9",
+"5.0",
+256
+],
+[
+"ers=\"Age band  E. Referred by primary care\">27.9",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left",
+"</td>\n",
+256
+],
+[
+"imary care, risk not recorded\">32.7 (28.1 to 37.5)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Age band  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Age band  E. Referred by primary care\">",
+"10.5",
+512
+],
+[
+"headers=\"Age band  E. Referred by primary care\">",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_lef",
+"30.0</td>\n",
+256
+],
+[
+"band  B. Primary care, risk not recorded\">28.9 (25.2 to 32.9)</td>\n<td class=\"gt_row gt_right\" headers=\"Age band  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Age band  E. Referred by primary care\">",
+"11.2",
+256
+],
+[
+"headers=\"Age band  E. Referred by primary care\">",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left",
+"35.2</td>\n",
+256
+],
+[
+"imary care, risk not recorded\">31.4 (26.9 to 36.3)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Age band  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Age band  E. Referred by primary care\">",
+"12.0",
+512
+],
+[
+"headers=\"Age band  E. Referred by primary care\">",
+"</tr>\n<tr class=\"even\">\n<td class=\"gt_row gt_lef",
+"32.9</td>\n",
+256
+],
+[
+"band  B. Primary care, risk not recorded\">27.5 (22.2 to 33.7)</td>\n<td class=\"gt_row gt_right\" headers=\"Age band  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Age band  E. Referred by primary care\">",
+"14.6",
+256
+],
+[
+"headers=\"Age band  E. Referred by primary care\">",
+"</tr>\n<tr class=\"gt_group_heading_row odd\">\n<td ",
+"28.7</td>\n",
+256
+],
+[
+" class=\"gt_group_heading_row odd\">\n<td colspan=\"",
+"\" id=\"Sex\" class=\"gt_group_heading\" data-quarto-",
+"6",
+128
+],
+[
+"B. Primary care, risk not recorded\">30.6 (27.4 to 33.9)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Sex  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Sex  E. Referred by primary care\">",
+"12.1",
+256
+],
+[
+"ped\" headers=\"Sex  E. Referred by primary care\">",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left",
+"30.9</td>\n",
+256
+],
+[
+"ders=\"Sex  B. Primary care, risk not recorded\">31.9 (28.8 to 35.1)</td>\n<td class=\"gt_row gt_right\" headers=\"Sex  C. Risk managed, last control within 90 days\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Sex  E. Referred by primary care\">",
+"10.5",
+256
+],
+[
+"ght\" headers=\"Sex  E. Referred by primary care\">",
+"</tr>\n</tbody><tfoot>\n<tr class=\"gt_sourcenotes ",
+"33.4</td>\n",
+256
+],
+[
+"t>\n<tr class=\"gt_sourcenotes odd\">\n<td colspan=\"",
+"\" class=\"gt_sourcenote\">95% confidence intervals",
+"6",
+128
+],
+[
+"Unit: patients; value (95% confidence interval).",
+"\n</figcaption>\n<div aria-describedby=\"tbl-l-outc",
+" Counts under 10 are shown as <10 and values derived from them as n<10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"\">Died within 30 days, age-standardised, %</th>\n",
+"<th id=\"Alive-one-year-on,-%\" class=\"gt_col_head",
+"",
+512
+],
+[
+"ys, age-standardised, %\">9.7 (7.9 to 11.4)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"Died within 30 days, %\">9.3 (7.9 to 11.0)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died within 30 days, age-standardised, %\">9.4 (7.9 to 10.9)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">70.0 (67.5 to 72.4)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimens",
+"",
+256
+],
+[
+"Died within 30 days, age-standardised, %\"></td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"triped\" headers=\"Died within 30 days, %\">8.1 (6.2 to 10.4)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died within 30 days, age-standardised, %\"></td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">71.9 (68.2 to 75.4)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimens",
+"",
+256
+],
+[
+"Died within 30 days, age-standardised, %\"></td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"riped\" headers=\"Died within 30 days, %\">10.7 (8.3 to 13.5)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died within 30 days, age-standardised, %\"></td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">67.5 (63.6 to 71.1)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimens",
+"",
+256
+],
+[
+"Died within 30 days, age-standardised, %\"></td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"=\"Died within 30 days, %\">6.0 (4.2 to 8.6)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died within 30 days, age-standardised, %\">4.6 (3.1 to 6.2)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">74.5 (69.7 to 78.6)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimens",
+"",
+256
+],
+[
+"s, age-standardised, %\">10.4 (8.0 to 12.7)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"triped\" headers=\"Died within 30 days, %\">9.8 (7.4 to 12.8)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died within 30 days, age-standardised, %\"></td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">72.6 (68.4 to 76.4)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimens",
+"",
+256
+],
+[
+"s, age-standardised, %\">11.2 (8.8 to 13.5)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"Died within 30 days, %\">7.3 (4.7 to 11.2)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died within 30 days, age-standardised, %\">7.6 (4.4 to 10.9)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">72.5 (64.9 to 78.8)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimens",
+"",
+256
+],
+[
+"s, age-standardised, %\">11.3 (5.5 to 17.2)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"ed within 30 days, %\">10.0 (8.5 to 11.7)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died within 30 days, age-standardised, %\">10.0 (8.4 to 11.6)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">70.2 (67.8 to 72.6)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimens",
+"",
+256
+],
+[
+"ys, age-standardised, %\">8.9 (5.4 to 12.5)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"ht gt_striped\" headers=\"Died within 30 days, %\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" hea",
+"n&lt;10",
+128
+],
+[
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died within 30 days, age-standardised, %\">",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">68.9 (52.0 to 80.9)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimens",
+"n&lt;10</td>\n",
+256
+],
+[
+"_row gt_right\" headers=\"Died within 30 days, %\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Died ",
+"n&lt;10",
+128
+],
+[
+"Died within 30 days, age-standardised, %\"></td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"=\"Died within 30 days, %\">6.7 (4.5 to 9.8)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Died within 30 days, age-standardised, %\">6.4 (3.8 to 8.9)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">72.2 (64.8 to 78.3)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimens",
+"",
+256
+],
+[
+"ys, age-standardised, %\">8.4 (6.3 to 10.5)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"t>\n<tr class=\"gt_sourcenotes odd\">\n<td colspan=\"",
+"\" class=\"gt_sourcenote\">Groups of fewer than 30 ",
+"7",
+128
+],
+[
+" the next year, %\">47.0</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left\" headers=\"Dimension\">island</td>\n<td class=\"gt_row gt_left\" headers=\"Group\">Maluku",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Patients (sampled)\">",
+" and Papua",
+128
+],
+[
+"=\"gt_row gt_right\" headers=\"Patients (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Died ",
+"246",
+128
+],
+[
+"d in hospital at the first admission (sampled)\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Of th",
+"17",
+128
+],
+[
+"Of these, death year in the membership file, %\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Membe",
+"82.4",
+128
+],
+[
+"mbership lapsed by the end of the next year, %\">",
+"</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_left",
+"41.5</td>\n",
+2048
+],
+[
+"Unit: patients; value (95% confidence interval).",
+"\n</figcaption>\n<div aria-describedby=\"tbl-m-tab-",
+" Death within 30 days by segment and year is not shown, because several segment-years rest on fewer than 10 deaths; Figure 56 and Table 62 give the pooled rates. Counts under 10 are shown as <10 and values derived from them as n<10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+" scope=\"col\">Per 100,000, age-standardised</th>\n",
+"<th id=\"Alive-one-year-on,-%\" class=\"gt_col_head",
+"",
+512
+],
+[
+"\" headers=\"Per 100,000, age-standardised\"></td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"gt_striped\" headers=\"Per 100,000, crude\">49 (36 to 63)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">118 (49 to 188)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">86.2 (76.3 to 92.2)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"100,000, age-standardised\">131 (77 to 184)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"gt_striped\" headers=\"Per 100,000, crude\">50 (37 to 63)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">127 (67 to 188)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">86.1 (76.2 to 92.0)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"r 100,000, age-standardised\">74 (56 to 92)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+" gt_striped\" headers=\"Per 100,000, crude\">46 (31 to 61)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">93 (24 to 162)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">62.1 (40.8 to 77.6)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+" 100,000, age-standardised\">87 (61 to 113)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"gt_striped\" headers=\"Per 100,000, crude\">52 (38 to 66)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">156 (70 to 241)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">66.3 (49.4 to 78.6)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"\" headers=\"Per 100,000, age-standardised\"></td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"triped\" headers=\"Per 100,000, crude\">207 (172 to 242)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">212 (173 to 252)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">65.3 (55.9 to 73.2)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"00,000, age-standardised\">273 (229 to 317)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"triped\" headers=\"Per 100,000, crude\">389 (320 to 459)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">373 (303 to 442)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">63.5 (54.0 to 71.7)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"00,000, age-standardised\">223 (173 to 273)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"triped\" headers=\"Per 100,000, crude\">198 (156 to 240)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">163 (129 to 198)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">66.2 (55.3 to 75.1)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"00,000, age-standardised\">209 (175 to 244)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"triped\" headers=\"Per 100,000, crude\">273 (225 to 320)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">234 (189 to 280)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">66.3 (56.5 to 74.4)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"\" headers=\"Per 100,000, age-standardised\"></td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"striped\" headers=\"Per 100,000, crude\">368 (277 to 459)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">105 (68 to 141)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">76.3 (63.2 to 85.2)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"100,000, age-standardised\">127 (62 to 192)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"triped\" headers=\"Per 100,000, crude\">535 (398 to 672)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">138 (100 to 177)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">71.8 (57.3 to 82.1)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"r 100,000, age-standardised\">57 (40 to 74)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"striped\" headers=\"Per 100,000, crude\">312 (218 to 406)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">139 (52 to 227)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">65.3 (47.7 to 78.3)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"r 100,000, age-standardised\">79 (58 to 99)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"striped\" headers=\"Per 100,000, crude\">400 (302 to 498)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">125 (90 to 160)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">68.9 (56.3 to 78.5)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"\" headers=\"Per 100,000, age-standardised\"></td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"t gt_striped\" headers=\"Per 100,000, crude\">40 (31 to 48)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">38 (30 to 45)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">77.1 (66.0 to 84.9)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"r 100,000, age-standardised\">37 (28 to 46)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"t gt_striped\" headers=\"Per 100,000, crude\">60 (50 to 69)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">56 (46 to 65)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">76.0 (68.4 to 82.0)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"r 100,000, age-standardised\">43 (31 to 55)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"t gt_striped\" headers=\"Per 100,000, crude\">43 (32 to 54)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">40 (30 to 50)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">73.1 (61.1 to 81.9)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"r 100,000, age-standardised\">64 (50 to 79)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"t gt_striped\" headers=\"Per 100,000, crude\">56 (45 to 66)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">49 (40 to 59)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">64.2 (53.4 to 73.2)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"\" headers=\"Per 100,000, age-standardised\"></td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+" gt_striped\" headers=\"Per 100,000, crude\">65 (34 to 97)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">70 (37 to 103)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">",
+"",
+256
+],
+[
+"ight gt_striped\" headers=\"Alive one year on, %\">",
+"</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row g",
+"n&lt;10",
+128
+],
+[
+"r 100,000, age-standardised\">50 (32 to 68)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"t gt_striped\" headers=\"Per 100,000, crude\">52 (36 to 67)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">56 (39 to 73)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">78.5 (62.7 to 88.2)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+"r 100,000, age-standardised\">56 (31 to 80)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"t gt_striped\" headers=\"Per 100,000, crude\">36 (19 to 53)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">35 (19 to 52)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">75.8 (44.8 to 90.9)</td>\n</tr>\n<tr class=\"odd\">\n<td class=\"gt_row gt_right\" headers=\"Year\"",
+"",
+256
+],
+[
+" 100,000, age-standardised\">78 (52 to 105)</td>\n",
+"<td class=\"gt_row gt_right\" headers=\"Alive one y",
+"",
+256
+],
+[
+"t gt_striped\" headers=\"Per 100,000, crude\">71 (44 to 98)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Per 100,000, age-standardised\">68 (43 to 93)</td>\n",
+"<td class=\"gt_row gt_right gt_striped\" headers=\"Alive one year on, %\">68.0 (45.3 to 82.9)</td>\n</tr>\n</tbody><tfoot>\n<tr class=\"gt_sourcenotes odd\">\n<td colspan",
+"",
+256
+],
+[
+"t>\n<tr class=\"gt_sourcenotes odd\">\n<td colspan=\"",
+"\" class=\"gt_sourcenote\">No admission-rate denomi",
+"6",
+128
+],
+[
+"on names intensive care, by year; a lower bound.",
+"&quot;</span></span>\n<span id=\"cb10-224\"><a href",
+" The years 2018 and 2020, each with about 10 or fewer such episodes, are not drawn.",
+128
+]
+]
+}

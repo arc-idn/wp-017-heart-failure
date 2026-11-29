@@ -1,0 +1,102 @@
+{
+ "tree": [
+  [
+   "code/HF_JKN_Analysis.Rmd",
+   "rest on one",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/00b_extract_outcomes.R",
+   "two people",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/05_outpatient.R",
+   "3 patients",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/05_outpatient.R",
+   "7 death",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/22_house.R",
+   "1 marks outpatient claims",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/29_revisions.R",
+   "rest on one",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/arc_equity.R",
+   "5 contact",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p07_results_b.qmd",
+   "six patients",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p10_appendix.qmd",
+   "rest on one",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p11_answers.qmd",
+   "three patients",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/HF_JKN_Analysis.Rmd",
+   "6 of 8 three",
+   "definition of routine follow-up ('at least 6 of 8 three-month periods'), periods not people"
+  ],
+  [
+   "paper/sections/p10_appendix.qmd",
+   "6 of 8 three",
+   "definition of routine follow-up ('at least 6 of 8 three-month periods'), periods not people"
+  ]
+ ],
+ "render": [
+  [
+   "text",
+   "1 marks outpatient claims",
+   "3): 2 mild, 3 moderate, 4 severe. Value",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "six patients",
+   "About one in",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "three patients",
+   "e about equally represented, and two in",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "three patients",
+   "% of the inpatient episodes, and one in",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "6 of 8 three",
+   "t; routinely = such a visit in at least",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "rest on one",
+   "llar F and the first-admission outcomes",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ]
+ ]
+}

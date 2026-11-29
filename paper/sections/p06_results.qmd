@@ -1,0 +1,778 @@
+# Results {#sec-results}
+
+## The patients served at a glance {#sec-overview}
+
+**In 2024, JKN served `r N$y2024$text` patients for heart failure (weighted). About one in fifteen of the year's inpatient episodes ended in death in hospital.** The weighted number of patients served rose from `r N$y2017$text` in 2017 to `r N$y2024$text` in 2024 (@tbl-star-2024). Of the 2024 inpatient episodes, `r N$cfr_2024$text` ended in death in hospital, while a new admission within 30 days followed `r N$readmit_2024$text` of the discharges. The verified amount of hospital claims reached IDR `r N$cost24$text` trillion in 2024.
+
+```{r}
+#| label: tbl-star-2024
+#| tbl-cap: !expr 'cap_tbl("**Table X.5: Heart Failure Highlights, 2024** · _Unit: mixed (see rows)_", NULL)'
+# Table X.5 | 2024 highlights collected in one table (A$y2024, A$y2024_inp, A$y2024_readmit, A$y2024_cost).
+y4 <- A$y2024
+yi4 <- A$y2024_inp
+yr4 <- A$y2024_readmit
+hl4 <- data.frame(
+  Indicator = c(
+    "Heart failure patients served (weighted)", "Inpatient episodes (sample)", "CFR in-hospital (%)",
+    "30-day readmission (%)", "Intensive care (% of episodes)", "Mean LOS (days)", "FKRTL Expenditure 2024 (trillion Rp)"
+  ),
+  Value = c(
+    fmt(y4$wt_pts), fmt(yi4$n_inp), pc2(yi4$cfr_pct), pc1(yr4$readmit30_pct), pc1(yi4$icu_pct), as.character(yi4$mean_los),
+    formatC(A$y2024_cost$total_bil / 1000, format = "f", digits = 2)
+  )
+) |> wcsv("X5_y2024")
+gt_en(hl4) |>
+  tab_source_note(gt::md(paste(CAP, "| most recent year, most policy-relevant"))) |>
+  gfmt()
+```
+
+*Note.* Patients are unique persons. PSTV15 supplies the weight. The verified amount is the hospital claims amount (FKL48). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; the present study.
+
+## RQ1: How many people did JKN serve for heart failure each year, and how did the number change? {#sec-rq1}
+
+### Patients served per year {#sec-rq1-trend}
+
+**The weighted number of patients served rose `r N$fold_24_17$text`-fold from 2017 to 2024, despite falling in 2020 and 2021.** The count reached `r N$y2019$text` in 2019 before falling to `r N$y2020$text` in 2020 and `r N$y2021$text` in 2021, down `r N$fall_2020$text` and `r N$fall_2021$text` from 2019 (@fig-a-year). The count recovered to `r N$y2023$text` in 2023 and `r N$y2024$text` in 2024. The 2024 count was `r N$gain_24_19$text` higher than in 2019. In the sample, the count was `r N$raw17$text` patients in 2017 and `r N$raw24$text` in 2024. The 2015 and 2016 counts (`r N$y2015$text` and `r N$y2016$text`) are lower bounds because the admission diagnosis is empty in those years; the 2017 and 2018 counts may be lower bounds for the same reason (@sec-cohort).
+
+```{r}
+#| label: fig-a-year
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5.5
+# Figure A.1 | HF patients served per year, stacked: systolic HF (I50.0) vs every other subtype.
+# Reads A$year: one row per year; a patient counts once in each year with an HF claim.
+# Unit: unique patients per year, weighted. Writes outputs/tables/A1_year_type.csv.
+yt <- A$year |>
+  mutate(`Systolic HF (I50.0)` = wt_systolic, `Other HF subtype` = wt - wt_systolic) |> # other = total minus systolic
+  select(yr, `Systolic HF (I50.0)`, `Other HF subtype`) |>
+  tidyr::pivot_longer(-yr, names_to = "type", values_to = "wt") |>
+  mutate(type = factor(type, levels = c("Systolic HF (I50.0)", "Other HF subtype"))) |>
+  wcsv("A1_year_type")
+ytot <- A$year # totals, for the number printed above each bar
+ggplot(yt, aes(yr, wt, fill = type)) +
+  geom_col(width = .72) +
+  geom_text(data = ytot, aes(yr, wt, label = label_number(scale_cut = cut_short_scale())(wt)), vjust = -0.5, size = 2.7, color = NAVY2, fontface = "bold", inherit.aes = FALSE) +
+  scale_fill_manual(values = c("Systolic HF (I50.0)" = NAVY, "Other HF subtype" = AMBER), name = NULL) +
+  yrx() +
+  scale_y_continuous(labels = label_number(scale_cut = cut_short_scale()), expand = expansion(mult = c(0, .1))) +
+  labs(
+    title = "Heart Failure Patients Served by JKN per Year, by Subtype · Unit: unique patients",
+    subtitle = "Unique weighted patients. The trend rises sharply, reflecting population ageing, the accumulation of ischaemic heart disease & hypertension survivors, and expanding JKN referral access.",
+    x = NULL, y = "Patients (weighted)", caption = CAP
+  ) +
+  th()
+```
+
+**The rate per 100,000 members rose from `r N$rate2017$text` in 2017 to `r N$rate2024$text` in 2024 because the number of patients grew faster than membership.** The served rate fell from `r N$rate2019$text` in 2019 to `r N$rate2021$text` in 2021, then rose to `r N$rate2023$text` in 2023 (@fig-a-rate). JKN membership grew `r N$mem_fold$text`-fold from 2017 to 2024, while the number of patients grew `r N$fold_24_17$text`-fold. Patient growth therefore exceeded membership growth.
+
+```{r}
+#| label: fig-a-rate
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure A.2 | Served rate per 100,000 JKN members per year.
+# Reads A$prev_rate = A$year divided by national JKN membership (DJSN, fixed in 02_tables.R).
+pr <- A$prev_rate |>
+  filter(!is.na(per100k)) |>
+  wcsv("A2_prev_rate")
+ggplot(pr, aes(yr, per100k)) +
+  geom_line(linewidth = 1, color = NAVY) +
+  geom_point(size = 2.3, color = NAVY) +
+  geom_text(aes(label = formatC(per100k, format = "f", digits = 1)), vjust = -0.9, size = 3, color = NAVY2, fontface = "bold") +
+  yrx() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "Rate of Heart Failure Served per 100,000 JKN Members per Year · Unit: unique patients",
+    subtitle = "Heart failure patients (weighted) per year divided by national JKN members (DJSN denominator). The 2020-2021 dip is linked to the COVID-19 pandemic (deferred care).",
+    x = NULL, y = "Heart failure served per 100,000 members", caption = CAP
+  ) +
+  th()
+```
+
+**Almost half of the patients served in 2024 had no earlier heart failure claim in the series.** Of the `r N$y2024$text` patients served in 2024, `r N$new24$text` (`r N$new24_share$text`) had no earlier claim in the sample (@fig-a-inc). The rate of first claims per 100,000 members fell from `r N$inc2018$text` in 2018 to `r N$inc2021$text` in 2021 and rose to `r N$inc2024$text` in 2024. A first claim in the series does not mark a patient's first diagnosis. The series starts in 2015, so earlier care is not visible.
+
+```{r}
+#| label: fig-a-inc
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure A.3 | New patients per 100,000 members: a patient is 'new' in the first year they appear.
+# Reads A$incidence (patients by first HF year, from 2016, over DJSN membership).
+# The first observed years are partly left-censored: earlier care before 2015 is invisible.
+inc <- A$incidence |>
+  filter(!is.na(per100k)) |>
+  wcsv("A3_incidence")
+ggplot(inc, aes(yr, per100k)) +
+  geom_col(width = .7, fill = ORANGE) +
+  geom_text(aes(label = formatC(per100k, format = "f", digits = 1)), vjust = -0.5, size = 2.9, color = NAVY2, fontface = "bold") +
+  yrx() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .14))) +
+  labs(
+    title = "Incidence of Heart Failure Served (New Patients) per 100,000 Members per Year · Unit: new unique patients",
+    subtitle = "Patients with their first heart failure claim in that year (first year observed >= 2018), divided by national JKN members.",
+    x = NULL, y = "New heart failure patients per 100,000 members", caption = CAP
+  ) +
+  th()
+```
+
+## RQ2: Who are the patients? {#sec-rq2}
+
+### Age, sex and subtype {#sec-rq2-agesex}
+
+**Most patients are aged 55 to 74 years, and women and men are represented about equally.** The 55 to 74 age group accounts for `r N$age_55_74$text` of patients, the group aged 65 and older for `r N$age_65plus$text`, the under-40 group for `r N$age_u40$text` and the group aged 75 and older for `r N$age_75$text` (@fig-a-year-age and @fig-a-pyr). Women make up `r N$female_pct$text` of patients and `r N$gp_female$text` of all members, with representation indices of `r N$repr_female$text` for women and `r N$repr_male$text` for men (@tbl-i-repr). Patients aged 75 and older made up `r N$age75_2017$text` in 2017 and `r N$age75_2024$text` in 2024.
+
+```{r}
+#| label: fig-a-year-age
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5.5
+# Figure A.4 | Age composition of patients in each year (bars sum to 100%).
+# Reads A$year_age (weighted patients by year x age band; age = claim year - birth year).
+ya <- A$year_age |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  wcsv("A4_year_age")
+ggplot(ya, aes(yr, wt, fill = ageband)) +
+  geom_col(width = .72, position = "fill") +
+  scale_fill_manual(values = ABAND_COLS, name = NULL) +
+  yrx() +
+  scale_y_continuous(labels = percent, expand = c(0, 0)) +
+  guides(fill = guide_legend(nrow = 1)) +
+  labs(
+    title = "Age Composition of Heart Failure Patients Served per Year · Unit: unique patients",
+    subtitle = "Proportion of patients per age group each year. The burden is concentrated in ages 55-74 and the elderly aged 75+, which continues to rise.",
+    x = NULL, y = "Proportion", caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-a-pyr
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 5.5
+# Figure A.5 | Age-sex pyramid of patients.
+# Reads A$pyramid. Males are plotted as negative values so they extend to the left;
+# the axis labels show absolute numbers.
+py <- A$pyramid |>
+  mutate(ageband = factor(ageband, levels = ABLAB), ws = ifelse(sex_lab == "Laki-laki", -wt, wt)) |>
+  wcsv("A5_pyramid")
+mx <- max(py$wt) # same axis limit on both sides keeps the pyramid symmetric
+ggplot(py, aes(ws, ageband, fill = sex_lab)) +
+  geom_col(width = .85) +
+  scale_fill_manual(values = c("Laki-laki" = NAVY, "Perempuan" = AMBER), name = NULL) +
+  scale_x_continuous(labels = function(x) label_number(scale_cut = cut_short_scale())(abs(x)), limits = c(-mx, mx)) +
+  labs(
+    title = "Age-Sex Pyramid of Heart Failure Patients Served · Unit: unique patients",
+    subtitle = "Unique weighted patients. The heart failure burden is concentrated in older age groups, with both sexes represented.",
+    x = "Patients (weighted)", y = "Age group", caption = CAP
+  ) +
+  th()
+```
+
+**The diagnosis code names the type of heart failure for a minority of patients.** Claims record systolic heart failure (I50.0) for `r N$sub_sys$text` of patients, unspecified heart failure (I50.9) for `r N$sub_unsp$text`, hypertensive heart failure (I11 or I13) for `r N$sub_htn$text` and diastolic heart failure (I50.1) for `r N$sub_dia$text` (@fig-a-subtype). The high share of unspecified and systolic codes reflects how much detail claims coding provides. The claims contain no ejection fraction.
+
+```{r}
+#| label: fig-a-subtype
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.4
+# Figure A.3b | Share of patients by HF subtype (one subtype per patient).
+# Reads A$subtype_split. Patient subtype rule (01_clean.R): systolic > diastolic > hypertensive > unspecified.
+st <- A$subtype_split |>
+  mutate(type = factor(type, levels = names(TYPE_COLS))) |>
+  wcsv("A3b_subtype")
+ggplot(st, aes(x = pct, y = "", fill = type)) +
+  geom_col(width = .55) +
+  geom_text(aes(label = ifelse(pct >= 3, paste0(pc1(pct)), "")), position = position_stack(vjust = .5), color = "white", size = 3.2, fontface = "bold") +
+  scale_fill_manual(values = TYPE_COLS, name = NULL) +
+  scale_x_continuous(labels = percent_format(scale = 1), expand = c(0, 0)) +
+  guides(fill = guide_legend(nrow = 1)) +
+  labs(
+    title = "Composition of Heart Failure Subtypes Served · Unit: unique patients",
+    subtitle = "Per-patient hierarchy: I50.0 systolic > I50.1 diastolic > I11/I13 hypertensive > I50.9 unspecified. The dominance of I50.0 & I50.9 reflects limited subtype detail in coding.",
+    x = "Proportion of patients", y = NULL, caption = CAP
+  ) +
+  th() +
+  theme(axis.text.y = element_blank())
+```
+
+### Membership, ward class and place {#sec-rq2-place}
+
+**Patients differ from all members by segment and island group. Ever-admitted patients are older and more often subsidised.** Subsidised members account for `r N$pbi_pat$text` of patients, compared with `r N$pbi_pop$text` of all members (@tbl-t1-char). Among patients ever admitted, `r N$t1_65_adm$text` are aged 65 and older and `r N$t1_pbi_adm$text` are subsidised, compared with `r N$t1_65_out$text` and `r N$t1_pbi_out$text`, respectively, among patients seen only in hospital outpatient care. Class III wards account for `r N$class3$text` of patients.
+
+```{r}
+#| label: tbl-t1-char
+#| tbl-cap: !expr 'cap_tbl("**Table 1: Characteristics of Heart Failure Patients vs the General JKN Population** · _Unit: Unique patients (weighted)_", NULL)'
+# Table 1 | Who the patients are: % female, % aged 65+, % PBI and % ward class III,
+# for outpatient-only patients, ever-hospitalised patients, all patients, and the general JKN population.
+# Reads PT (one row per patient) and, for the population row, A$repr_sex and A$equity_seg.
+# All percentages are weighted (PSTV15) within the group.
+.t1grp <- function(d, lab) {
+  d |> summarise(
+    kelompok   = lab,
+    n          = n(),
+    pct_female = 100 * sum(w[sex_lab == "Perempuan"]) / sum(w),
+    pct_65plus = 100 * sum(w[ageband %in% c("65-74", "75+")]) / sum(w),
+    pct_pbi    = 100 * sum(w[grepl("^PBI", pbi)]) / sum(w),
+    pct_kelas3 = 100 * sum(w[kelas_lab == "Kelas III"]) / sum(w[kelas_lab != "Tidak diketahui"])
+  )
+}
+t1 <- bind_rows(
+  .t1grp(PT |> filter(!any_ri), "Rawat jalan FKRTL saja"),
+  .t1grp(PT |> filter(any_ri), "Pernah rawat inap"),
+  .t1grp(PT |> filter(TRUE), "Semua pasien GJ terlayani")
+)
+# General JKN population row: only the cells that the population files support are filled.
+# Age and ward-class composition of the general population are not computed, so they show n/a (not estimated).
+t1 <- bind_rows(t1, data.frame(
+  kelompok   = "Populasi JKN umum", # levels: static row label, matched verbatim by filter literals in the prose below; do not translate here
+  n          = NA_real_,
+  pct_female = A$repr_sex$genpop_pct[A$repr_sex$sex_lab == "Perempuan"],
+  pct_65plus = NA_real_,
+  pct_pbi    = 100 * sum(A$equity_seg$wt[grepl("^PBI", A$equity_seg$pbi)]) / sum(A$equity_seg$wt),
+  pct_kelas3 = NA_real_
+)) |> wcsv("F6_table1")
+gt_en(t1 |> mutate(kelompok = c("Outpatient FKRTL only", "Ever hospitalised", "All served HF patients", "General JKN population"))) |>
+  gt::cols_label(
+    kelompok = "Group", n = "Sample (patients)", pct_female = "% Female",
+    pct_65plus = "% Aged 65+", pct_pbi = "% PBI (subsidised)", pct_kelas3 = "% Class III"
+  ) |>
+  gt::fmt_number(columns = n, decimals = 0, use_seps = TRUE) |>
+  gt::fmt_number(columns = c(pct_female, pct_65plus, pct_pbi, pct_kelas3), decimals = 1) |>
+  gt::sub_missing(columns = gt::everything(), missing_text = "n/a") |>
+  tab_source_note(gt::md(paste(CAP, "| general JKN population = genm (regular members); columns = % weighted within group; % Class III uses the denominator of known ward class"))) |>
+  gfmt()
+```
+
+**Java accounts for most patients, and Java's three most populous provinces account for half of the patients.** Java accounts for `r N$isl_java$text` of patients and `r N$pop_java$text` of members, while Maluku and Papua account for `r N$isl_mp$text` of patients and `r N$pop_mp$text` of members (@fig-a-geo). West Java, Central Java and East Java together account for `r N$prov_top3$text` of weighted patients (@tbl-a-geo-prov).
+
+```{r}
+#| label: fig-a-geo
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure A.7 | Patients by island of residence (A$geo_island; island from the member's province PSTV09).
+gi <- A$geo_island |>
+  mutate(island = fct_reorder(island, wt)) |>
+  wcsv("A7_geo_island")
+ggplot(gi, aes(wt, island, fill = island)) +
+  geom_col(width = .7) +
+  geom_text(aes(label = paste0(fmt(wt), " (", pc1(pct), ")")), hjust = -0.04, size = 3, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = ISL_COLS, guide = "none") +
+  scale_x_continuous(labels = label_number(scale_cut = cut_short_scale()), expand = expansion(mult = c(0, .24))) +
+  labs(
+    title = "Distribution of Heart Failure Patients Served by Island · Unit: unique patients",
+    subtitle = "Unique weighted patients. The absolute burden follows the population distribution (Java-Sumatra).", x = "Patients (weighted)", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+## RQ3: How do patients reach hospital, and what care in primary care comes before the admission? {#sec-rq3}
+
+### Primary care codes few cases {#sec-rq3-primary}
+
+**Primary care records few heart failure cases, and most patients appear in hospital outpatient care.** Over ten years, the sample records `r N$n_fktp_hf$text` primary-care contacts coded I50, versus `r N$n_fktp_card$text` contacts coded for hypertension, ischaemic heart disease or heart failure, `r N$fktp_ratio$text` times as many (@fig-b-fktp). Of the patients, `r N$cov_out$text` appear only in hospital outpatient care, while `r N$cov_inp$text` were ever admitted (@tbl-b-cov).
+
+```{r}
+#| label: fig-b-fktp
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure B.1 | Heart-failure coded contacts at primary care (FKTP) per year.
+# Reads A$fktp_year: ALL FKTP claims of the sample with a 3-character code I50 (not only this cohort).
+# Unit: contacts, unweighted sample counts. The subtitle adds the wider I10-I15/I20-I25/I50 count.
+fy <- A$fktp_year |> wcsv("B1_fktp_year")
+ggplot(fy, aes(yr, n)) +
+  geom_col(width = .7, fill = GREEN) +
+  geom_text(aes(label = fmt(n)), vjust = -0.5, size = 2.9, color = NAVY2, fontface = "bold") +
+  scale_x_continuous(breaks = fy$yr, labels = function(x) paste0("'", substr(x, 3, 4))) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .14))) +
+  labs(
+    title = "Heart Failure Contacts (I50) at FKTP per Year · Unit: contacts (sample)",
+    subtitle = sprintf("A total of %s FKTP contacts coded for heart failure. For comparison, cardiovascular-spectrum contacts (hypertension+CHD+HF) at FKTP = %s, indicating a far greater cardiometabolic monitoring burden.", fmt(A$fktp_note$n), fmt(A$fktp_cardiac$n)),
+    x = NULL, y = "FKTP heart failure contacts (sample)", caption = CAP
+  ) +
+  th()
+```
+
+### The record of referral {#sec-rq3-referral}
+
+**The referral record is thin, and almost all referrals recorded for admissions come from other hospitals.** Among inpatient episodes with a recorded referrer, `r N$ref_hosp$text` list a hospital and `r N$ref_puskesmas$text` list a community health centre (@fig-d-ref). The share of hospital claims carrying a primary-care referral number was `r N$link_2018$text` in 2018, `r N$link_2020$text` in 2020 and `r N$link_2024$text` in 2024 (@fig-d-reftrend); a primary-care referral number is recorded for `r N$via_fktp$text` of first admissions. The field measures recording, so the low share for admissions is not read as an absence of referral.
+
+```{r}
+#| label: fig-d-ref
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure D.1 | Who referred HF inpatients (FKL28 referrer type), top 8 (A$referrer_type).
+# Unit: inpatient episodes, unweighted; uses all HF claims, including claimants not found in the member file.
+rt <- A$referrer_type |>
+  filter(raw > 0) |>
+  sdc_fold("raw", "perujuk", "pct") |>   # rule of 10: types under 10 fold into the smallest larger type (R/sdc.R)
+  mutate(perujuk = fct_reorder(perujuk, raw)) |>
+  head(8) |>
+  wcsv("D1_referrer_type")
+ggplot(rt, aes(raw, perujuk, fill = perujuk)) +
+  geom_col(width = .68) +
+  geom_text(aes(label = paste0(fmt(raw), " (", pc1(pct), ")")), hjust = -0.04, size = 3, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = setNames(ARCBR[seq_len(nrow(rt))], levels(rt$perujuk)), guide = "none") +
+  scale_x_continuous(labels = label_number(scale_cut = cut_short_scale()), expand = expansion(mult = c(0, .22))) +
+  labs(
+    title = "Type of Referring Health Facility for Heart Failure Inpatient Care (FKL28) · Unit: inpatient episodes",
+    subtitle = "Health facilities that refer heart failure patients to the treating hospital. Puskesmas & other hospitals = tiered referral pathway.",
+    x = "Inpatient episodes (sample)", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-d-reftrend
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 4.6
+# Figure D.3 | Share of HF claims that carry an FKTP referral link (FKP02) per year (A$referral_rate_year).
+# FKP02 is sparsely filled, so this measures recording, not referral practice.
+rr <- A$referral_rate_year |>
+  filter(!is.na(pct_via_fktp) & yr >= 2017) |>
+  wcsv("D3_referral_rate")
+ggplot(rr, aes(yr, pct_via_fktp)) +
+  geom_line(linewidth = 1, color = TEAL) +
+  geom_point(size = 2.1, color = TEAL) +
+  geom_text(aes(label = pc1(pct_via_fktp)), vjust = -0.9, size = 2.9, color = NAVY2, fontface = "bold") +
+  yrx() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "Heart Failure Claims with FKTP Referral Link (FKP02) by Year · Unit: claims",
+    subtitle = "Only partially populated (~2018-2023); decompensation often presents directly via the IGD without a tiered referral.",
+    x = NULL, y = "% of claims with an FKTP link", caption = CAP
+  ) +
+  th()
+```
+
+**Most referrals stay within the district, and most members register with a facility in the district where members live.** Of the `r N$ref_geo_n$text` inpatient episodes with a referrer, `r N$cross_share$text` crossed a district or province and `r N$cross_prov_share$text` crossed a province (@tbl-d-geo). Among members in the membership file, `r N$mf_same_kab$text` register with a facility in the district of residence and `r N$mf_same_prov$text` in the province of residence (@tbl-e-mf).
+
+### Primary care before the first admission {#sec-rq3-route}
+
+**Most patients had a primary-care visit shortly before the first admission, but few such visits left a recorded referral.** First-admission shares from 2017 to 2023 ranged from `r N$before_any30$text` after a primary-care visit in the previous 30 days and from `r N$before_ref7$text` after a visit closed as an onward referral in the previous week (@fig-k-before). The share of first admissions with any primary-care contact in the previous year rose from `r N$before_365_2017$text` in 2017 to `r N$before_365_2023$text` in 2023. The admission claim names the visit for `r N$via_fktp$text` of first admissions, so referrals are identified through the visit rather than the number.
+
+```{r}
+#| label: fig-k-before
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.8
+# Figure K.3 | Primary care before the first heart-failure admission, by year of discharge, 2017-2023, with 95%
+# confidence bands (R/03_outcomes.R section 9f). 2016 is in Table K.3 only: primary-care claims are sparse that year.
+bf0 <- bf |> filter(group == "All patients", year != "all") |> mutate(year = as.integer(year)) |> filter(year >= 2017)
+keys <- c(any365 = "Any visit, 365 days before", any30 = "Any visit, 30 days before",
+          cm30 = "Cardiometabolic visit, 30 days before", ref7 = "Referred onward, 7 days before")
+bfl <- bind_rows(lapply(names(keys), function(k) data.frame(year = bf0$year, measure = keys[[k]], pct = bf0[[k]],
+                                                          lo = bf0[[paste0(k, "_lo")]], hi = bf0[[paste0(k, "_hi")]]))) |>
+  mutate(measure = factor(measure, levels = unname(keys))) |> wcsv("K3_primary_care_before")
+ggplot(bfl, aes(year, pct, color = measure, fill = measure)) +
+  geom_ribbon(aes(ymin = lo, ymax = hi), alpha = .16, color = NA) +
+  geom_line(linewidth = .9) + geom_point(size = 1.8) +
+  ggrepel::geom_text_repel(data = bfl |> filter(year == 2017), aes(label = cit(pct, lo, hi)), nudge_x = -.35, hjust = 1,
+                           direction = "y", size = 2.9, segment.color = "grey60", min.segment.length = 0, show.legend = FALSE) +
+  ggrepel::geom_text_repel(data = bfl |> filter(year == 2023), aes(label = sprintf("%s, %s", measure, cit(pct, lo, hi))),
+                           nudge_x = .3, hjust = 0, direction = "y", size = 3.0, segment.color = "grey60", min.segment.length = 0) +
+  scale_color_manual(values = c(GREY, NAVY, TEAL, AMBER), guide = "none") +
+  scale_fill_manual(values = c(GREY, NAVY, TEAL, AMBER), guide = "none") +
+  scale_x_continuous(breaks = 2017:2023, labels = function(x) paste0("'", substr(x, 3, 4)), limits = c(2015.3, 2027.4)) +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(title = sprintf("In 2023, %s of first heart-failure admissions followed a primary-care visit in the 30 days before and %s a recorded onward referral in the week before, Indonesia JKN",
+                       pc1(bf$any30[bf$year == "2023"]), pc1(bf$ref7[bf$year == "2023"])),
+       subtitle = "Per cent of first heart-failure admissions, by year of discharge, with 95% confidence bands. Unit: patients, weighted.",
+       x = "Year of discharge", y = "Per cent of first admissions",
+       caption = oc("Note: a visit counts when its date falls in the window up to and including the admission day. Referred onward = the visit is closed with status FKP13 = 2 (rujuk lanjut). ",
+                    "Primary-care claims are sparse in 2015-2016, so 2016 is shown in Table K.3 only. ", CIN)) +
+  th()
+```
+
+**A quarter of first admissions followed a year with no primary care at all.** Among `r N$path_n$text` first admissions (2018-2023) with prior-year active membership, `r N$path_A$text` had no primary-care visit, `r N$path_B$text` had visits without recorded cardiometabolic risk and `r N$path_managed$text` had recorded risk managed in primary care or a primary-care referral (@fig-k-pathways). Among patients with recorded risk managed in primary care or a primary-care referral, `r N$path_C$text` had a control in the last 90 days, `r N$path_D$text` had a lapsed control and `r N$path_E$text` were referred. A regular control, defined as a related visit in three or four of the four quarters, applies to `r N$path_routine$text` of first admissions. The six pathways follow the institute's analysis of ambulatory care sensitive conditions and exclude `r N$path_left$text` first admissions because the member lacked active membership in the previous year. Death within 30 days was `r N$path_A_m30$text` after a year without primary care and `r N$path_C_m30$text` after recent primary-care control; the association cannot be read as an effect of primary care (@fig-k-path-sankey).
+
+```{r}
+#| label: fig-k-pathways
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure K.5 | Share of first heart-failure admissions in each pathway, with 95% confidence intervals (survey design).
+pd <- P$path_dist |> filter(dimension == "all", code %in% LETTERS[1:6]) |>
+  mutate(lab = factor(PLAB[code], levels = rev(PLAB))) |> wcsv("K5_pathways")
+ggplot(pd, aes(pct, lab, fill = code)) +
+  geom_col(width = .62) + geom_errorbar(aes(xmin = lo, xmax = hi), width = .22, orientation = "y") +
+  geom_text(aes(x = hi + 1, label = cit(pct, lo, hi)), hjust = 0, size = 3.3) +
+  scale_fill_manual(values = PCOL, guide = "none") + scale_x_continuous(limits = c(0, 55), expand = c(0, 0)) +
+  labs(title = sprintf("%s of first heart-failure admissions follow a year with no primary-care contact and %s a referral by primary care, Indonesia JKN, 2018-2023",
+                       pc1(PDV("all", "All patients", "A")[1]), pc1(PDV("all", "All patients", "E")[1])),
+       subtitle = "Per cent of first heart-failure admissions in each pathway of the year before, with 95% confidence intervals. Unit: patients, weighted.",
+       x = "Per cent of first heart-failure admissions", y = NULL, caption = paste0(CAPPW, ". ", CIN)) + th()
+```
+
+```{r}
+#| label: fig-k-path-sankey
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 6.2
+# Figure K.6 | The pathway before the admission, the outcome of the first admission and the status at the end of the year
+# after the discharge year, as an alluvial diagram (band height = weighted patients; deaths in hospital carried into the
+# last column, so every column holds every patient).
+# short pathway names, so the left labels fit beside the first column
+PLAB_S <- c(A = "A. No primary care", B = "B. Risk not recorded", C = "C. Control within 90 days", D = "D. Control lapsed",
+            E = "E. Referred onward", F = "F. Other closure")
+f3 <- P$path_flow3 |> mutate(path = factor(PLAB_S[code], levels = PLAB_S),
+  stay = factor(stay, levels = c("Died in hospital", "Discharged alive")),
+  end = factor(end, levels = c("Died in hospital", "Died by the end of the next year", "Follow-up ended", "Alive at the end of the next year"))) |>
+  wcsv("K6_pathway_flow")
+ggplot(f3, aes(axis1 = path, axis2 = stay, axis3 = end, y = w / 1000)) +
+  ggalluvial::geom_alluvium(aes(fill = code), width = 1 / 9, alpha = .45, knot.pos = .35) +
+  ggalluvial::geom_stratum(width = 1 / 9, fill = "white", color = NAVY) +
+  ggrepel::geom_text_repel(stat = ggalluvial::StatStratum, aes(label = ifelse(after_stat(x) == 1, sprintf("%s, %s", after_stat(stratum), pc1(100 * after_stat(prop))), "")),
+            size = 3.1, direction = "y", nudge_x = -.14, hjust = 1, xlim = c(-Inf, .88), segment.color = "#9AA6B6", min.segment.length = 0, seed = 1) +
+  ggrepel::geom_text_repel(stat = ggalluvial::StatStratum, aes(label = ifelse(after_stat(x) > 1, sprintf("%s, %s", after_stat(stratum), pc1(100 * after_stat(prop))), "")),
+            size = 3.1, direction = "y", nudge_x = .14, hjust = 0, segment.color = "#9AA6B6", min.segment.length = 0, seed = 1) +
+  scale_fill_manual(values = PCOL, guide = "none") +
+  scale_x_discrete(limits = c("Year before", "First admission", "End of next year"), expand = c(.6, .5)) +
+  labs(title = sprintf("From primary care before the first heart-failure admission to the year after: %s died in hospital, %s were alive at the end of the next year, Indonesia JKN, 2018-2023",
+                       pc1(sum(f3$pct[f3$stay == "Died in hospital"])), pc1(sum(f3$pct[f3$end == "Alive at the end of the next year"]))),
+       subtitle = "Weighted patients in each pathway, outcome of the first admission and status at the end of the year after the discharge year.",
+       x = NULL, y = "Weighted patients, thousand",
+       caption = paste0(CAPPW, ". Note: last column from the membership file; follow-up ended = membership lapsed alive before the end of the next year. ",
+                        "The flows are associations, not the effect of primary care.")) + th()
+```
+
+### Where heart failure is first recorded {#sec-rq3-context}
+
+**Heart failure is first recorded in hospital for about half of adults, and primary care refers most of the others onwards.** Among adults first recorded with heart failure in 2021 or 2022, `r N$flow_h_first$text` were first seen in hospital, while `r N$flow_ref0$text` of adults first seen in primary care were referred to hospital at the first visit (@fig-k-route). Of adults who reached hospital care, `r N$flow_back$text` returned to primary care for a cardiometabolic condition within 24 months, while `r N$flow_none$text` had no further cardiometabolic contact (@fig-k-sankey).
+
+```{r}
+#| label: fig-k-route
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure K.2 | Where the first record of the disease sits and who is referred at once, four disease families
+# (NCD-E-20 flow analysis, a published input; the heart-failure bars are identical to this report's own, Table J.8,
+# and carry this report's 95% confidence intervals).
+rt <- P_FLOW |> filter(group %in% names(FAM)) |>
+  transmute(fam = FAM[group], hf = group == "hf", `First record is in primary care` = pc_first, `Of those, referred to hospital at the first visit` = ref0_of_pc) |>
+  pivot_longer(3:4, names_to = "measure", values_to = "pct") |>
+  mutate(lo = ifelse(hf, ifelse(measure == "First record is in primary care", fsum$pc_first_lo, fsum$ref0_of_pc_lo), NA),
+         hi = ifelse(hf, ifelse(measure == "First record is in primary care", fsum$pc_first_hi, fsum$ref0_of_pc_hi), NA)) |>
+  wcsv("K2_first_record_route")
+ggplot(rt, aes(pct, reorder(fam, pct * (measure == "First record is in primary care")), fill = measure)) +
+  geom_col(position = position_dodge(.75), width = .7) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), position = position_dodge(.75), width = .3, orientation = "y", na.rm = TRUE) +
+  geom_text(aes(x = coalesce(hi, pct), label = cit(pct, lo, hi)), position = position_dodge(.75), hjust = -.12, size = 3.0) +
+  scale_fill_manual(values = c(NAVY, AMBER), name = NULL) +
+  scale_x_continuous(limits = c(0, 118), breaks = seq(0, 100, 25), expand = expansion(mult = c(0, 0))) +
+  labs(title = sprintf("The first record is in primary care for %s to %s of people across four disease families; heart failure is at %s, Indonesia JKN, 2021-2022",
+                       pc1(min(P_FLOW$pc_first[P_FLOW$group %in% names(FAM)])), pc1(max(P_FLOW$pc_first[P_FLOW$group %in% names(FAM)])), pc1(fsum$pc_first)),
+       subtitle = "Per cent of adults whose first cardiometabolic record falls in 2021 or 2022; the second bar is a share of the first; heart failure with its 95% confidence interval.",
+       x = "Per cent", y = NULL,
+       caption = paste("Source: NCD-E-20 patient-flow analysis (analysis output c07b_flow_condition), BPJS Kesehatan Sample Data 2015-2024, a published input; the heart-failure row is recomputed here (R/03_outcomes.R section 8) with identical results.",
+                       "Note: first record = first primary-care visit or hospital claim recording the condition since 2015; referred = the first visit is closed as an onward referral (FKP13 = 2); members since 2018 who stayed members.",
+                       "Heart failure: 95% confidence intervals from the survey design, weighted; none is published for the other families.")) +
+  th()
+```
+
+## RQ4: What care do patients receive, and which other conditions do patients carry? {#sec-rq4}
+
+### Care level, severity and length of stay {#sec-rq4-level}
+
+**Outpatient claims account for nine in ten claims, and outpatient claims grew faster than inpatient claims.** Outpatient claims make up `r N$rj_share$text` of weighted claims. The weighted number of outpatient claims in 2024 was `r N$rj_fold$text` times the 2017 count, compared with `r N$ri_fold$text` times for inpatient claims (@fig-c-care-year and @tbl-c-care).
+
+```{r}
+#| label: fig-c-care-year
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure C.2 | Weighted claims per year by level of care (A$care_year).
+cy2 <- A$care_year |>
+  mutate(level = ifelse(lvl == "RI", "Rawat Inap", "Rawat Jalan")) |>
+  wcsv("C2_care_year")
+ggplot(cy2, aes(yr, wt, color = level)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 1.9) +
+  scale_color_manual(values = LVL_COLS, name = NULL) +
+  yrx() +
+  scale_y_continuous(labels = label_number(scale_cut = cut_short_scale()), limits = c(0, NA), expand = expansion(mult = c(.02, .12))) +
+  guides(color = guide_legend(nrow = 1)) +
+  labs(
+    title = "Volume of Heart Failure Visits by Level of Care per Year · Unit: visits",
+    subtitle = "Weighted visits. Outpatient care (routine control & GDMT titration) grows fastest as survivors accumulate.",
+    x = NULL, y = "Visits (weighted)", caption = CAP
+  ) +
+  th()
+```
+
+**Severe cases account for `r N$sev_sev$text` of inpatient episodes, and stays are short.** Package severity is mild in `r N$sev_mild$text`, moderate in `r N$sev_mod$text` and severe in `r N$sev_sev$text` of weighted episodes (@fig-c-sev). Median stay is `r N$los_med$text` days and the mean is `r N$los_mean$text` days. Mean stay fell from `r N$los_17$text` days in 2017 to `r N$los_24$text` days in 2024 (@fig-c-los-band and @fig-c-los-year-fig). A shorter stay may reflect faster care or earlier death, so length of stay is read alongside death in hospital in @sec-rq5.
+
+```{r}
+#| label: fig-c-sev
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure C.3 | Severity of inpatient episodes from FKL23 (2 mild, 3 moderate, 4 severe; other = '9 Lainnya').
+# Reads A$sev_fkl23. Shares are computed here from the weighted counts.
+sv <- A$sev_fkl23 |>
+  mutate(pct = round(100 * wt / sum(wt), 1)) |>
+  wcsv("C3_sev_fkl23")
+ggplot(sv, aes(x = pct, y = "", fill = severity)) +
+  geom_col(width = .5) +
+  geom_text(aes(label = ifelse(pct >= 4, pc1(pct), "")), position = position_stack(vjust = .5), color = "white", size = 3.4, fontface = "bold") +
+  scale_fill_manual(values = SEV_COLS, name = NULL) +
+  scale_x_continuous(labels = percent_format(scale = 1), expand = c(0, 0)) +
+  guides(fill = guide_legend(nrow = 1)) +
+  labs(
+    title = "Severity of Heart Failure Hospitalisation (FKL23) · Unit: inpatient episodes",
+    subtitle = "INA-CBG severity level: 2=Mild, 3=Moderate, 4=Severe (value 1 = outpatient marker, does not occur in inpatient records).",
+    x = "Proportion of episodes", y = NULL, caption = CAP
+  ) +
+  th() +
+  theme(axis.text.y = element_blank())
+```
+
+```{r}
+#| label: fig-c-los-band
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 5
+# Figure C.4 | Median length of stay by age band; error bars = interquartile range.
+# Reads A$los_band. Stays outside 0-120 days or without both dates are excluded (02_tables.R).
+lb <- A$los_band |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  filter(!is.na(ageband)) |>
+  arrange(ageband) |>
+  wcsv("C4_los_band")
+ggplot(lb, aes(ageband, median_los, fill = ageband)) +
+  geom_col(width = .65) +
+  geom_errorbar(aes(ymin = q1, ymax = q3), width = .2, color = NAVY2) +
+  geom_text(aes(label = median_los), vjust = -0.6, size = 3.2, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = ABAND_COLS, guide = "none") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .14))) +
+  labs(
+    title = "Median Length of Stay (LOS) for Heart Failure by Age Group · Unit: inpatient episodes",
+    subtitle = sprintf("Median (bars) with interquartile range (Q1-Q3), in days. Overall median LOS is %s days.", A$los_overall$median_los),
+    x = NULL, y = "LOS median (days)", caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-c-los-year-fig
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure C.4b | Mean length of stay per year (A$los_year).
+lyf <- A$los_year |> filter(!is.na(mean_los))
+ggplot(lyf, aes(yr, mean_los)) +
+  geom_line(linewidth = 1, color = TEAL) +
+  geom_point(size = 2.4, color = TEAL) +
+  geom_text(aes(label = sprintf("%.1f", mean_los)), vjust = -0.9, size = 2.9, color = NAVY2, fontface = "bold") +
+  yrx() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "Trend in Mean Length of Stay (LOS) for Heart Failure per Year · Unit: inpatient episodes",
+    subtitle = "Mean days of stay per heart failure decompensation inpatient episode.",
+    x = NULL, y = "Mean LOS (days)", caption = CAP
+  ) +
+  th()
+```
+
+### Hospital class and ownership {#sec-rq4-class}
+
+**Class C and class B hospitals treat most admissions.** Class C hospitals account for `r N$cls_C$text` of inpatient episodes, class B for `r N$cls_B$text`, class A for `r N$cls_A$text` and class D for `r N$cls_D$text` (@fig-c-kelas). Of inpatient episodes, `r N$own_pub$text` are in public and `r N$own_priv$text` in private hospitals (@tbl-c-own). The diagnoses most often coded on claims, besides heart failure, are listed in @tbl-c-dx.
+
+```{r}
+#| label: fig-c-kelas
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure C.5 | Inpatient episodes by hospital class (A$kelas_rs; class from facility type FKL09).
+kr <- A$kelas_rs |>
+  mutate(pct = round(100 * wt / sum(wt), 1), kelas_rs = fct_reorder(kelas_rs, wt)) |>
+  wcsv("C5_kelas_rs")
+ggplot(kr, aes(wt, kelas_rs)) +
+  geom_col(width = .65, fill = STEEL) +
+  geom_text(aes(label = paste0(fmt(wt), " (", pc1(pct), ")")), hjust = -0.04, size = 3, color = NAVY2, fontface = "bold") +
+  scale_x_continuous(labels = label_number(scale_cut = cut_short_scale()), expand = expansion(mult = c(0, .26))) +
+  labs(
+    title = "Hospital Class in Heart Failure Inpatient Care · Unit: inpatient episodes",
+    subtitle = "Classified by health facility type (FKL09). Heart failure decompensation is treated across all hospital classes, with a large burden in class B/C hospitals.", x = "Episodes (weighted)", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+### Other conditions {#sec-rq4-comorbid}
+
+**Patients carry the conditions that lead to heart failure, and one in three carries three or more of five chain conditions.** Claims record hypertension for `r N$co_ht$text` of patients, ischaemic heart disease for `r N$co_ihd$text`, diabetes for `r N$co_dm$text`, chronic obstructive lung disease or asthma for `r N$co_copd$text`, chronic kidney disease for `r N$co_ckd$text`, dyslipidaemia for `r N$co_dys$text`, stroke for `r N$co_stroke$text` and atrial fibrillation for `r N$co_af$text` (@fig-g-comorb). None of the five chain conditions (hypertension, ischaemic heart disease, diabetes, chronic kidney disease and atrial fibrillation) is recorded for `r N$cc_0$text` of the patients, and three or more are recorded for `r N$cc_3plus$text` (@fig-g-count). The conditions are read from all claims of the patient, so a condition that no claim names is absent from the count, and the counts are lower bounds.
+
+```{r}
+#| label: fig-g-comorb
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure G.1 | Share of patients with each comorbidity on ANY of their FKRTL claims 2015-2024,
+# as admission (FKL15A) or secondary (SDX) diagnosis. Reads A$comorbid. Unit: unique patients.
+cb <- A$comorbid |>
+  mutate(komorbid = fct_reorder(komorbid, n_pts)) |>
+  wcsv("G1_comorbid")
+ggplot(cb, aes(pct, komorbid, fill = komorbid)) +
+  geom_col(width = .72) +
+  geom_text(aes(label = paste0(pc1(pct), " (", fmt(n_pts), ")")), hjust = -0.03, size = 3, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = setNames(rep(ARCBR, 3)[seq_len(nrow(cb))], levels(cb$komorbid)), guide = "none") +
+  scale_x_continuous(labels = percent_format(scale = 1), expand = expansion(mult = c(0, .2)), limits = c(0, NA)) +
+  labs(
+    title = "Cardiometabolic Comorbidity Among Heart Failure Patients (FKL15A + SDX) · Unit: unique patients",
+    subtitle = "Percentage of heart failure patients with a comorbid diagnosis across all claims from 2017-2024 (scope: any-claim; a lower bound due to secondary coding).",
+    x = "% of heart failure patients", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-g-count
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 10
+#| fig-height: 4.4
+# Figure G.2 | Number of the five chain conditions per patient (hypertension, IHD, diabetes, CKD, AF),
+# from A$comorbid_count. Patients with an unknown diagnosis field fall in '3+' (kept from the SQL engine).
+cc <- A$comorbid_count |>
+  mutate(n_komorbid = factor(n_komorbid, levels = c("0", "1", "2", "3+"))) |>
+  wcsv("G2_comorbid_count")
+ggplot(cc, aes(n_komorbid, pct, fill = n_komorbid)) +
+  geom_col(width = .65) +
+  geom_text(aes(label = paste0(pc1(pct))), vjust = -0.4, size = 3.2, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = c("0" = GREEN, "1" = AMBER, "2" = ORANGE, "3+" = RED), guide = "none") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "Number of Cardiometabolic Comorbidities per Heart Failure Patient · Unit: unique patients",
+    subtitle = "Calculated from 5 core conditions (hypertension, ischaemic heart disease, diabetes, CKD, atrial fibrillation). The majority of heart failure patients carry >=1 comorbidity.",
+    x = "Number of comorbidities", y = "% of patients", caption = CAP
+  ) +
+  th()
+```
+
+### Follow-up, repeat admissions and intensive care {#sec-rq4-cascade}
+
+**Most patients return to outpatient care, and about one in ten is admitted more than once.** Among patients served, `r N$casc_op$text` had a hospital outpatient contact, `r N$casc_sust$text` had two or more outpatient visits, `r N$casc_adm$text` were ever admitted and `r N$casc_rep$text` were admitted two or more times (@fig-star-casc). Of patients ever admitted, `r N$ri_1$text` had one inpatient episode and `r N$ri_4$text` had four or more (@fig-star-ri). The number of outpatient visits per patient ranged from none for `r N$rj_0$text` of patients to six or more for `r N$rj_6$text` (@fig-star-rj).
+
+```{r}
+#| label: fig-star-casc
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure X.1 | Care cascade: served -> any outpatient visit -> 2+ outpatient visits -> ever admitted ->
+# admitted 2+ times (A$cascade). Each step is a share of all served patients, not of the step before.
+ca2 <- A$cascade |>
+  mutate(step = factor(step, levels = rev(step))) |>
+  wcsv("X1_cascade")
+ggplot(ca2, aes(pct, step, fill = pct)) +
+  geom_col(width = .68) +
+  geom_text(aes(label = paste0(pc1(pct), " (", fmt(n_pts), ")")), hjust = -0.03, size = 3, color = NAVY2, fontface = "bold") +
+  scale_fill_gradient(low = MIST, high = NAVY, guide = "none") +
+  scale_x_continuous(labels = percent_format(scale = 1), expand = expansion(mult = c(0, .22)), limits = c(0, 100)) +
+  labs(
+    title = "Served JKN Heart Failure Management Cascade · Unit: unique patients",
+    subtitle = "From patients served -> sustained outpatient follow-up -> decompensation hospitalisation -> repeated decompensation. Repeated hospitalisation = a marker of outpatient management failure.",
+    x = "% of heart failure patients", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-star-rj
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure X.2 | Patients by number of outpatient FKRTL visits (A$rj_intensity), a proxy for follow-up continuity.
+rji <- A$rj_intensity |>
+  filter(!is.na(rjband)) |>
+  mutate(rjband = factor(rjband, levels = c("0", "1", "2-3", "4-5", "6+"))) |>
+  wcsv("X2_rj_intensity")
+ggplot(rji, aes(rjband, pct, fill = rjband)) +
+  geom_col(width = .66) +
+  geom_text(aes(label = pc1(pct)), vjust = -0.4, size = 3.2, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = c("0" = GREY, "1" = AMBER, "2-3" = BLUE, "4-5" = TEAL, "6+" = NAVY), guide = "none") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "Distribution of Number of Outpatient Visits per Heart Failure Patient · Unit: unique patients",
+    subtitle = "Proxy for continuity of GDMT monitoring/titration. Patients with >=2 outpatient visits receive more sustained follow-up.",
+    x = "Number of outpatient visits", y = "% of patients", caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-star-ri
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure X.2b | Among ever-admitted patients, number of inpatient episodes (A$ri_intensity).
+rii <- A$ri_intensity |>
+  filter(!is.na(riband)) |>
+  mutate(riband = factor(riband, levels = c("1", "2", "3", "4+"))) |>
+  wcsv("X2b_ri_intensity")
+ggplot(rii, aes(riband, pct, fill = riband)) +
+  geom_col(width = .6) +
+  geom_text(aes(label = pc1(pct)), vjust = -0.4, size = 3.2, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = c("1" = GREEN, "2" = AMBER, "3" = ORANGE, "4+" = RED), guide = "none") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "Distribution of Number of Inpatient Episodes per Heart Failure Patient Ever Hospitalised · Unit: unique patients",
+    subtitle = "Among patients who were ever hospitalised. Repeated episodes = repeated decompensation, a marker of suboptimal outpatient management.",
+    x = "Number of inpatient episodes", y = "% of patients (ever hospitalised)", caption = CAP
+  ) +
+  th()
+```
+
+**Intensive care, catheterisation and devices are rarely named in the package description, and the counts cannot be interpreted as rates of use.** Package descriptions name intensive care in `r N$icu_n$text` of `r N$n_inp$text` inpatient episodes, catheterisation in `r N$cath_n$text` and a device in `r N$dev_n$text`, and `r N$sev_pkg$text` of the episodes carry a package for severe heart failure (@fig-star-decomp). The death rate is `r N$cfr_icu$text` in episodes with intensive care and `r N$cfr_noicu$text` in other episodes; the comparison describes who is placed in intensive care, not the effect of intensive care (@tbl-star-cfr-icu).
+
+```{r}
+#| label: fig-star-decomp
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure X.3 | INA-CBG 'Kegagalan jantung' package level (mild/moderate/severe) of inpatient episodes
+# (A$decomp_cbg). '9 Paket lain' = HF episodes billed under another package.
+dc <- A$decomp_cbg |>
+  mutate(decomp = factor(decomp, levels = c("1 Ringan", "2 Sedang", "3 Berat", "9 Paket lain")), pct = round(100 * wt / sum(wt), 1)) |>
+  wcsv("X3_decomp_cbg")
+ggplot(dc, aes(x = pct, y = "", fill = decomp)) +
+  geom_col(width = .5) +
+  geom_text(aes(label = ifelse(pct >= 4, pc1(pct), "")), position = position_stack(vjust = .5), color = "white", size = 3.2, fontface = "bold") +
+  scale_fill_manual(values = DEC_COLS, name = NULL) +
+  scale_x_continuous(labels = percent_format(scale = 1), expand = c(0, 0)) +
+  guides(fill = guide_legend(nrow = 1)) +
+  labs(
+    title = "Decompensation Severity in Heart Failure Hospitalisation (INA-CBG package) · Unit: inpatient episodes",
+    subtitle = "'Heart Failure' Mild/Moderate/Severe packages; '9 Other Packages' = episodes of heart failure patients with other condition packages (e.g. cardiovascular/comorbidity packages).",
+    x = "Proportion of episodes", y = NULL, caption = CAP
+  ) +
+  th() +
+  theme(axis.text.y = element_blank())
+```

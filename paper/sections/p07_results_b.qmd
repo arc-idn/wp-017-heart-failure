@@ -1,0 +1,1287 @@
+## RQ5: What happens to patients after a first admission? {#sec-rq5}
+
+### Death in hospital {#sec-rq5-fatality}
+
+**About one in twelve inpatient episodes ends in death in hospital, and the rate rises with package severity and, from 40 years, with age.** The case fatality rate is `r N$cfr_all$text` (`r N$cfr_deaths$text` deaths in `r N$n_inp$text` episodes). Death within 30 days of the stay is `r N$m30_all$text`. Case fatality is `r N$cfr_4054$text` at 40 to 54 years, `r N$cfr_5564$text` at 55 to 64, `r N$cfr_6574$text` at 65 to 74, `r N$cfr_75$text` at 75 and older, and `r N$cfr_u40$text` under 40 (@fig-f-cfr-age and @fig-f-m30-age). Rates by package severity are `r N$cfr_sev_mild$text` for mild, `r N$cfr_sev_mod$text` for moderate and `r N$cfr_sev_sev$text` for severe episodes (@fig-f-cfr-sev). Case fatality is `r N$cfr_f$text` for women, `r N$cfr_m$text` for men and `r N$cfr_dia$text` for diastolic heart failure. The combined rate mixes two groups: the rate is `r N$cfr_prim$text` when heart failure is the main diagnosis and `r N$cfr_sdx$text` when the code appears in a secondary diagnosis only (@sec-case-check).
+
+```{r}
+#| label: fig-f-cfr-age
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure F.1 | In-hospital case fatality (CFR) by age: deaths (FKL14 = 3) per 100 inpatient episodes.
+# Reads A$cfr_age and the overall figure A$cfr_overall for the subtitle.
+ca <- A$cfr_age |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  filter(!is.na(ageband)) |>
+  arrange(ageband) |>
+  wcsv("F1_cfr_age")
+co_all <- A$cfr_overall
+ggplot(ca, aes(ageband, cfr_pct)) +
+  geom_col(width = .7, fill = RED) +
+  geom_text(aes(label = pc1(cfr_pct)), vjust = -0.4, size = 3.2, color = NAVY2, fontface = "bold") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "Case Fatality Rate (CFR) for Heart Failure Inpatient Care by Age · Unit: inpatient episodes",
+    subtitle = sprintf(
+      "Overall CFR %s (%s in-hospital deaths out of %s inpatient episodes). Rises sharply in older age groups.",
+      pc2(co_all$cfr_pct), fmt(co_all$deaths), fmt(co_all$n_inp)
+    ),
+    x = "Age group", y = "In-hospital CFR (%)", caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-f-m30-age
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure F.3 | Died in hospital within 30 days of admission, by age (A$mort30_age).
+# Proxy of the OECD 30-day indicator: in-hospital only, not age-sex standardised.
+m30 <- A$mort30
+ma <- A$mort30_age |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  filter(!is.na(ageband)) |>
+  arrange(ageband) |>
+  wcsv("F3_mort30_age")
+ggplot(ma, aes(ageband, m30_pct)) +
+  geom_col(width = .7, fill = NAVY) +
+  geom_text(aes(label = pc1(m30_pct)), vjust = -0.4, size = 3.2, color = NAVY2, fontface = "bold") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "In-Hospital Deaths Within 30 Days of Heart Failure Admission by Age (proxy, not OECD age-sex-standardized) · Unit: inpatient episodes",
+    subtitle = sprintf("Overall %s (%s deaths within <=30 days out of %s episodes). Steep age gradient. Not directly comparable with OECD figures.", pc2(m30$m30_pct), fmt(m30$d30), fmt(m30$n_inp)),
+    x = "Age group", y = "30-day in-hospital mortality (%)", caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-f-cfr-sev
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.4
+# Figure F.2 | CFR by FKL23 severity level (A$cfr_sev); a rising gradient supports the severity coding.
+cvv <- A$cfr_sev |>
+  mutate(severity = factor(severity, levels = c("2 Ringan", "3 Sedang", "4 Berat", "9 Lainnya"))) |>
+  filter(!is.na(severity)) |>
+  wcsv("F2_cfr_sev")
+ggplot(cvv, aes(severity, cfr_pct, fill = severity)) +
+  geom_col(width = .6) +
+  geom_text(aes(label = pc1(cfr_pct)), vjust = -0.4, size = 3.2, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = SEV_COLS, guide = "none") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "CFR for Heart Failure Inpatient Care by Severity Level (FKL23) · Unit: inpatient episodes",
+    subtitle = "The fatality gradient follows INA-CBG severity, an internal validation of coding.",
+    x = "Severity level (FKL23)", y = "CFR (%)", caption = CAP
+  ) +
+  th()
+```
+
+**The rate fell over the years, and the fall is beyond sampling variation only for repeat admissions.** The annual case fatality rate was `r N$cfr_2017$text` in 2017 and `r N$cfr_2024$text` in 2024 (@fig-f-cfr-year). In weighted data split into first and repeat admissions, death within 30 days accounted for `r N$adm_m30_2017$text` of admissions in 2017 and `r N$adm_m30_2024$text` in 2024. For repeat admissions, the odds of death fell by `r N$adm_rep_fall$text` a year (odds ratio `r N$adm_rep_or$text`), while the change for first admissions stays within sampling variation (@fig-j-adm). The data cannot show why deaths at repeat admissions fell, because a change in who is admitted again, in coding or in care would each produce the fall.
+
+```{r}
+#| label: fig-f-cfr-year
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure F.4 | In-hospital CFR per year, 2017 onward (A$cfr_year).
+cyr <- A$cfr_year |>
+  filter(yr >= 2017) |>
+  wcsv("F4_cfr_year")
+ggplot(cyr, aes(yr, cfr_pct)) +
+  geom_line(linewidth = 1, color = RED) +
+  geom_point(size = 2.2, color = RED) +
+  geom_text(aes(label = pc1(cfr_pct)), vjust = -0.9, size = 2.9, color = NAVY2, fontface = "bold") +
+  yrx() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "Trend in Heart Failure Inpatient CFR by Year · Unit: inpatient episodes",
+    subtitle = "In-hospital deaths per 100 decompensation inpatient episodes.",
+    x = NULL, y = "CFR (%)", caption = paste(CAP, "| Sample counts, unweighted. Weighted and split into first and repeat admissions, the change over the years is within sampling variation for all admissions and beyond it only for repeat admissions (Figure J.6c)")
+  ) +
+  th()
+```
+
+### Survival after a first admission {#sec-rq5-survival}
+
+**Survival falls most in the discharge year and keeps falling for six years.** Among the `r N$n_k_cohort$text` adults with a first admission, `r N$k_died_index$text` died during the admission, `r N$km0$text` were alive at the end of the discharge year, `r N$km1$text` were alive one year later and `r N$km6$text` six years later (@fig-j-km). Recorded survival is an upper bound because JKN membership records deaths by year and some deaths go unrecorded. After the first year, survival keeps falling by about four to six percentage points a year, a course more like a chronic condition than a single acute event.
+
+```{r}
+#| label: fig-j-km
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 5
+# Figure J.1 | Kaplan-Meier survival after a first heart-failure admission, by year since the discharge year.
+# Reads O$km (R/03_outcomes.R section 4): weighted estimate; band = 95% confidence interval (weighted survfit,
+# log-log). Follow-up stops at the first year without an active membership edition.
+km <- KM |> mutate(S = 100 * S, lo = 100 * lo, hi = 100 * hi) |> wcsv("J1_km")
+kml <- km |>                    # every year, the number alone (PI comments, 10 October 2026)
+  mutate(lab = cit(S, lo, hi), vj = ifelse(time == max(time), 0.5, -0.9), hj = ifelse(time == max(time), -0.08, -0.04))
+ggplot(km, aes(time, S)) +
+  geom_rect(aes(xmin = time, xmax = pmin(time + 1, 6), ymin = lo, ymax = hi), fill = NAVY, alpha = .18) +
+  geom_step(color = NAVY, linewidth = 1.1) +
+  geom_point(color = NAVY, size = 2.2) +
+  geom_text(data = kml, aes(label = lab, vjust = vj, hjust = hj), size = 3.3, color = NAVY) +
+  scale_x_continuous(breaks = 0:6, limits = c(0, 7.9)) +
+  scale_y_continuous(limits = c(35, 100), expand = expansion(mult = c(0, .02))) +
+  labs(
+    title = sprintf("Survival after a first heart-failure admission falls from %s at the end of the discharge year to %s six years later, Indonesia JKN, discharges 2016-2023", pc1(S_at(0)), pc1(S_at(6))),
+    subtitle = "Per cent alive with its 95% confidence interval (shaded band and printed figures). Unit: patients (first admission), weighted.",
+    x = "Years after the discharge year", y = "Per cent alive",
+    caption = oc("Note: death is known by year only (the membership file carries a death year, not a date), so time is counted in calendar years after the discharge year. ",
+                 "Deaths are in-hospital deaths and death years in the membership file; follow-up stops at the first year without an active membership edition. ",
+                 CIN, " Kaplan-Meier: weighted survfit, log-log interval. ",
+                 sprintf("The membership file carries a death year for %s of in-hospital deaths at the first admission, so deaths outside hospital may be missed and survival is an upper bound.", pc1(O$death_record$pct)))
+  ) +
+  th()
+```
+
+**Survival differs by year of discharge, and death records become more complete over the same years.** Survival one year after the discharge year ranged from `r N$km1_min$text` to `r N$km1_max$text` across yearly cohorts (@fig-j-km-year). JKN membership records list a year of death for fewer than nine in ten in-hospital deaths in the 2016, 2017 and 2019 cohorts (`r N$dr_below90$text`), compared with `r N$dr_20_23$text` in the 2020 to 2023 cohorts. Deaths are therefore less completely recorded for earlier cohorts. The data do not show whether survival itself changed.
+
+```{r}
+#| label: fig-j-km-year
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5.4
+# Figure J.1b | Kaplan-Meier survival after a first heart-failure admission, one curve per discharge year, each
+# cohort followed to the end of 2024; right, one year after the discharge year with its 95% confidence interval.
+# Reads O$km_year and O$death_record_year (R/03_outcomes.R section 9i; same estimator and interval as Figure J.1).
+kmy <- O$km_year |> mutate(S = 100 * S, lo = 100 * lo, hi = 100 * hi) |> wcsv("J1b_km_year")
+drec_y <- O$death_record_year |> wcsv("J1b_death_record_year")
+one_y <- kmy |> filter(time == 1) |> left_join(drec_y |> select(year, rec = pct), by = "year") |>
+  mutate(full = rec >= 90, yf = factor(year, levels = rev(sort(unique(year)))))
+ycol <- setNames(colorRampPalette(c("#AAB8CC", NAVY))(length(unique(kmy$year))), sort(unique(kmy$year)))
+# one small panel per cohort, that cohort in navy over the others in grey (PI comment: the overlaid curves were
+# hard to tell apart)
+kend <- kmy |> group_by(year) |> filter(time == max(time)) |> ungroup() |>
+  mutate(lab = sprintf("%.0f%% alive, year %d", S, time))
+pa <- ggplot(kmy, aes(time, S)) +
+  geom_step(data = kmy |> rename(cohort = year), aes(group = cohort), color = "grey85", linewidth = .4) +
+  geom_step(color = NAVY, linewidth = .9) +
+  geom_point(data = kend, color = NAVY, size = 1.3) +
+  geom_text(data = kend, aes(x = 8.6, y = 97, label = lab), hjust = 1, vjust = 1, size = 2.8) +
+  facet_wrap(~year, nrow = 2) +
+  scale_x_continuous(breaks = c(0, 4, 8), limits = c(0, 8.6)) + scale_y_continuous(limits = c(30, 100), breaks = c(40, 70, 100)) +
+  labs(title = "Survival by year of discharge", x = "Years after the discharge year", y = "Per cent alive") + th()
+pb <- ggplot(one_y, aes(S, yf)) +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0, color = NAVY) +
+  geom_point(aes(fill = full), shape = 21, size = 2.6, color = NAVY, stroke = 1) +
+  geom_text(aes(x = hi, label = cit(S, lo, hi)), hjust = -0.08, size = 3) +
+  scale_fill_manual(values = c(`TRUE` = NAVY, `FALSE` = "white"), guide = "none") +
+  scale_x_continuous(limits = c(55, 100)) +
+  labs(title = "One year on, with 95% interval", x = "Per cent alive one year after the discharge year", y = NULL) + th()
+(pa | pb) + patchwork::plot_layout(widths = c(1.45, 1)) + plot_annotation(
+  title = wrp(n = 110, sprintf("One year after the discharge year, %s to %s of each heart-failure cohort were alive; the highest values come from years with the least complete death record, Indonesia JKN, discharges 2016-2023",
+                               pc1(min(one_y$S)), pc1(max(one_y$S)))),
+  caption = wrp(n = 160, paste(paste0(OCAP, ". Note: unit = patients (first admission), weighted; one cohort per discharge year, each followed to the end of 2024; follow-up stops at the first year without an active membership edition."),
+                               "Hollow markers: cohorts in which fewer than nine in ten in-hospital deaths at the first admission reached the membership file, so their survival is overstated.",
+                               "The 2016 cohort also carries patients whose earlier admissions fall before the records begin. Kaplan-Meier: weighted survfit, log-log interval.")),
+  theme = th())
+```
+
+**Adjusted for each other, the hazard of death is higher at 75 and over, for informal self-paying members and for later years of discharge.** The hazard ratio is `r N$hr_75$text` at 75 and over, `r N$hr_pbpu$text` for informal self-paying members and `r N$hr_year$text` per later year of discharge. Women have a slightly lower hazard than men (`r N$hr_f$text`) (@fig-j-hr). Two contrasts depend on death records. JKN membership records capture deaths less often among centrally subsidised members and the 2016 to 2019 cohorts, lowering the estimated hazard for both groups. For the 2018 to 2023 cohorts alone, the hazard ratio per year of discharge is `r N$hr_year_1823$text`, so the rise is not solely an artefact of the early years. The data cannot show whether the rise reflects sicker patients, coding or care.
+
+```{r}
+#| label: fig-j-hr
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 6
+# Figure J.1c | Hazard ratios for death after a first heart-failure admission (R/03_outcomes.R section 9j): discrete-time
+# model (one row per patient and year of follow-up, complementary log-log, one baseline per year), mutually adjusted,
+# survey-weighted, clustered on the patient; navy all cohorts, grey the 2018-2023 cohorts.
+hr <- O$hr |> wcsv("J1c_hazard_ratios")
+hr_lab <- function(v, g) ifelse(v == "Age", paste("Age", g), ifelse(v == "Sex", "Women",
+  ifelse(v == "Membership segment", paste("Segment:", tolower(g)), ifelse(v == "Island group", paste("Island:", g), "Each later year of discharge"))))
+hr_ord <- c("Age 40 to 54", "Age 55 to 64", "Age 65 to 74", "Age 75 and over", "Women", "Segment: non-worker",
+            "Segment: informal self-paying", "Segment: subsidised, regional", "Segment: subsidised, central", "Island: Sumatra",
+            "Island: Bali and Nusa Tenggara", "Island: Kalimantan", "Island: Sulawesi", "Island: Maluku and Papua",
+            "Each later year of discharge")
+hrp <- hr |> mutate(lab = factor(hr_lab(variable, group), levels = rev(hr_ord)),
+                    all = model == "All cohorts, 2016-2023")
+ggplot(hrp, aes(hr, lab, color = all)) +
+  geom_vline(xintercept = 1, color = "black", linewidth = .4) +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0, position = position_dodge(width = .55)) +
+  geom_point(aes(shape = all), size = 2.2, position = position_dodge(width = .55)) +
+  geom_text(data = hrp |> filter(all), aes(x = 3.1, label = sprintf("%.2f (%.2f to %.2f)", hr, lo, hi)), hjust = 0, size = 3, color = "grey15") +
+  scale_x_log10(breaks = c(.6, .8, 1, 1.5, 2, 2.5), limits = c(.55, 4.6)) +
+  scale_color_manual(values = c(`TRUE` = NAVY, `FALSE` = "grey60"), guide = "none") +
+  scale_shape_manual(values = c(`TRUE` = 15, `FALSE` = 16), guide = "none") +
+  labs(title = sprintf("Adjusted for each other, the hazard of death after a first heart-failure admission is higher at 75 and over (HR %.2f) and for informal self-paying members (HR %.2f), Indonesia JKN, discharges 2016-2023",
+                       hr$hr[hr$model == "All cohorts, 2016-2023" & hr$group == "75 and over"],
+                       hr$hr[hr$model == "All cohorts, 2016-2023" & hr$group == "Informal self-paying"]),
+       subtitle = "Hazard ratio with its 95% confidence interval, log scale; navy all cohorts, grey the 2018-2023 cohorts.",
+       x = "Hazard ratio for death", y = NULL,
+       caption = oc("Note: death is known by year, so the model is discrete-time: one row per patient and year of follow-up, complementary log-log link, one baseline per year of follow-up; hazard ratios mutually adjusted. ",
+                    "References: 18 to 39, men, formal-sector employees, Java. Deaths are under-recorded for centrally subsidised members and in the 2016-2019 cohorts, which lowers their hazard. ",
+                    "95% confidence intervals from the survey design, clustered on the patient.")) +
+  th()
+```
+
+### Readmission {#sec-rq5-readmission}
+
+**About one in six patients is admitted again within 30 days, and almost half within one year.** Among patients discharged alive from a first admission, readmission for any reason occurs for `r N$re30$text` within 30 days and `r N$re365$text` within one year (@fig-j-readmit-year). Readmission for heart failure itself within 90 days occurs for `r N$re90_same$text`. A study of Medicare claims in the United States found 30-day readmission after `r N$dh_readm$text` of hospitalisations for heart failure. The same study found that `r N$dh_same$text` of readmitted patients returned for the same condition [@dharmarajan2013]. Under the case definition, readmission per inpatient episode counts only a new admission of heart failure and is `r N$readmit_ep30$text` within 30 days and `r N$readmit_ep90$text` within 90 days (@fig-f-readmit-age).
+
+```{r}
+#| label: fig-f-readmit-age
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure F.5 | 30-day readmission by age: a discharge followed by a new admission of the same
+# patient within 30 days (A$readmit_age; rule in 02_tables.R, readmitted_within()).
+rda <- A$readmit_age |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  filter(!is.na(ageband)) |>
+  arrange(ageband) |>
+  wcsv("F5_readmit_age")
+ggplot(rda, aes(ageband, readmit30_pct, fill = ageband)) +
+  geom_col(width = .68) +
+  geom_text(aes(label = pc1(readmit30_pct)), vjust = -0.4, size = 3.2, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = ABAND_COLS, guide = "none") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "30-Day Heart Failure Inpatient Readmission by Age · Unit: inpatient episodes",
+    subtitle = sprintf("Heart failure readmission is a leading ACSC indicator: overall 30-day %s, 90-day %s. Most are preventable through GDMT titration & early post-discharge follow-up.", pc1(A$readmit$readmit30_pct), pc1(A$readmit$readmit90_pct)),
+    x = "Age group", y = "30-day readmission (%)", caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-j-readmit-year
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 6.2
+# Figure J.4b | Readmission within 30 days and one year by year of discharge (left, 95% bands; 2016 drawn apart, as
+# its patients include people whose earlier admissions predate the records) and within one year by membership segment,
+# age band and island group (right; navy: centrally subsidised). Reads FU$ra_strata (R/12_followup.R).
+ry <- FU$ra_strata |> filter(dimension == "all", year != "all") |>
+  mutate(year = as.integer(year), lab = c(re30 = "Within 30 days", re365 = "Within one year")[measure]) |> wcsv("J4b_readmit_year")
+rcol <- c("Within one year" = NAVY, "Within 30 days" = "#64748B")
+pa <- ggplot(ry |> filter(year > 2016), aes(year, pct, color = lab)) +
+  annotate("rect", xmin = 2019.5, xmax = 2021.5, ymin = -Inf, ymax = Inf, fill = "#eef2f6") +
+  geom_ribbon(aes(ymin = lo, ymax = hi, fill = lab), alpha = .2, color = NA) + geom_line(linewidth = .8) + geom_point(size = 1.6) +
+  geom_pointrange(data = ry |> filter(year == 2016), aes(ymin = lo, ymax = hi), color = "grey60", size = .25) +
+  geom_text(data = ry |> filter(year == 2023), aes(label = paste0(lab, "\n2023: ", cit(pct, lo, hi))), x = 2023.3, hjust = 0,
+            size = 2.9, lineheight = 1) +
+  scale_color_manual(values = rcol, guide = "none") + scale_fill_manual(values = rcol, guide = "none") +
+  scale_x_continuous(breaks = 2016:2023, labels = function(x) paste0("'", substr(x, 3, 4)), limits = c(2015.8, 2027.9)) +
+  scale_y_continuous(limits = c(0, 70)) + coord_cartesian(clip = "off") +
+  labs(title = "By year of discharge", x = "Year of discharge", y = "Per cent readmitted") + th()
+rg <- FU$ra_strata |> filter(dimension %in% c("segment", "age", "island"), year == "all", measure == "re365") |>
+  mutate(block = factor(BLK[dimension], levels = BLK), key = group == "Subsidised, central", gname = glab(dimension, group),
+         ord = ifelse(dimension == "age", match(group, AGE5), -pct)) |>
+  arrange(block, ord) |> mutate(lab = factor(paste(block, gname, sep = "|"), levels = rev(paste(block, gname, sep = "|")))) |>
+  wcsv("J4b_readmit_groups")
+pb <- ggplot(rg, aes(pct, lab)) + geom_col(aes(fill = key), width = .6) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), width = .25, orientation = "y", linewidth = .35) +
+  geom_text(aes(x = hi + 1, label = cit(pct, lo, hi)), hjust = 0, size = 2.7) +
+  geom_vline(xintercept = RS("all", "All patients", "re365")[1], linetype = "22", color = AMBER) +
+  facet_grid(block ~ ., scales = "free_y", space = "free_y") +
+  scale_fill_manual(values = c(`TRUE` = NAVY, `FALSE` = "#7B8BA1"), guide = "none") +
+  scale_y_discrete(labels = function(x) sub("^[^|]*\\|", "", x)) +
+  scale_x_continuous(limits = c(0, 112), breaks = c(0, 25, 50, 75)) +
+  labs(title = "Within one year, by group", x = "Per cent readmitted within one year", y = NULL) + th() +
+  theme(strip.text.y = element_blank(), panel.spacing.y = unit(.6, "lines"))
+(pa | pb) + patchwork::plot_layout(widths = c(1.15, 1)) + plot_annotation(
+  title = wrp(n = 110, sprintf("%s of heart-failure patients discharged alive are readmitted within a year and %s within 30 days; centrally subsidised patients least, %s, Indonesia JKN, discharges 2016-2023",
+                               pc1(RS("all", "All patients", "re365")[1]), pc1(RS("all", "All patients", "re30")[1]), pc1(RS("segment", "Subsidised, central", "re365")[1]))),
+  caption = wrp(n = 160, paste0(OCAP, ". Note: unit = patients discharged alive, weighted (", fmt(FU$fu_cohort$n[3]), " sampled); a readmission is any later inpatient episode, any cause, ",
+                                "1 to 30 or 1 to 365 days after the discharge day; a death before it counts as not readmitted. Grey point: 2016; shaded: 2020-2021. Dashed: all patients. ", CIN)),
+  theme = th())
+```
+
+### Return to care after discharge {#sec-rq5-return}
+
+**Most patients return to the hospital clinic after discharge, and few are seen in primary care alone.** Among patients alive and still members on day 30, `r N$fu_any$text` have a recorded outpatient visit within 30 days of a live discharge. The hospital clinic alone accounts for `r N$fu_hosp_only$text`, primary care and the hospital clinic together for `r N$fu_both$text`, primary care alone for `r N$fu_fktp_only$text`, and no outpatient visit for `r N$fu_none$text` (@fig-j-fu-groups). The cumulative share seen at a hospital clinic within 30 days is `r N$back_hosp30$text`, while a primary-care visit for a cardiometabolic condition is recorded for `r N$back_cm30$text` (@fig-j-back).
+
+```{r}
+#| label: fig-j-fu-groups
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 8.6
+# Figure J.5 | Outpatient follow-up within 30 days of a live discharge, all patients, by year of discharge, membership
+# segment, age band and island group. Each bar is the total; its three parts (both places, hospital clinic only,
+# primary care only) add up to it, and the total carries its 95% confidence interval. Reads FU$fu_strata (R/12_followup.R).
+PART <- c(both = "Primary care and hospital clinic", hosp_only = "Hospital clinic only", fktp_only = "Primary care only")
+pcol <- c("Primary care and hospital clinic" = NAVY, "Hospital clinic only" = "#64748B", "Primary care only" = "#B8C2CF")
+fg <- FU$fu_strata |> filter(year == "all" | dimension == "all") |>
+  mutate(dim2 = ifelse(dimension == "all" & year != "all", "year", dimension),
+         block = factor(BLK[dim2], levels = BLK), gname = ifelse(dim2 == "year", year, glab(dimension, group)))
+tot <- fg |> filter(measure == "op_any") |>
+  mutate(ord = ifelse(dim2 == "age", match(group, AGE5), ifelse(dim2 == "year", as.numeric(gname), -pct))) |> arrange(block, ord) |>
+  mutate(lab = factor(paste(block, gname, sep = "|"), levels = rev(paste(block, gname, sep = "|"))))
+parts <- fg |> filter(measure %in% names(PART)) |>
+  mutate(part = factor(PART[measure], levels = rev(PART)), lab = factor(paste(block, gname, sep = "|"), levels = levels(tot$lab)))
+invisible(wcsv(bind_rows(tot, parts) |> select(dimension, group, year, measure, pct, lo, hi, n), "J5_followup_groups"))
+ggplot(parts, aes(pct, lab)) + geom_col(aes(fill = part), width = .62, color = "white", linewidth = .2) +
+  geom_text(data = parts |> filter(pct >= 7), aes(label = sprintf("%.0f", pct), group = part, color = part == "Primary care only"),
+            position = position_stack(vjust = .5), size = 2.6) +
+  scale_color_manual(values = c(`TRUE` = ARC_INK, `FALSE` = "white"), guide = "none") +
+  geom_errorbar(data = tot, aes(xmin = lo, xmax = hi), width = .25, orientation = "y", linewidth = .35) +
+  geom_text(data = tot, aes(x = hi + 1.2, label = cit(pct, lo, hi)), hjust = 0, size = 2.7) +
+  facet_grid(block ~ ., scales = "free_y", space = "free_y") +
+  scale_fill_manual(values = pcol, breaks = unname(PART), name = NULL) +
+  scale_y_discrete(labels = function(x) sub("^[^|]*\\|", "", x)) +
+  scale_x_continuous(limits = c(0, 118), breaks = c(0, 20, 40, 60, 80, 100), expand = expansion(mult = c(0, .01))) +
+  labs(title = sprintf("Within 30 days of a live discharge after heart failure, %s of patients have an outpatient visit, %s in primary care only, Indonesia JKN, 2016-2023",
+                       pc1(FS("all", "All patients", "op_any")[1]), pc1(FS("all", "All patients", "fktp_only")[1])),
+       subtitle = "Per cent with an outpatient visit within 30 days: the total, with its 95% confidence interval, and its three parts. Unit: patients alive and still members 30 days after a live discharge, weighted.",
+       x = "Per cent with an outpatient visit within 30 days", y = NULL,
+       caption = oc("Note: an outpatient visit is any primary-care (FKTP) visit or any hospital (FKRTL) outpatient claim dated 1 to 30 days after the discharge day; the three parts add up to the total. ",
+                    "Parts under 7% are not labelled; Table J.5 gives every part with its interval. ", CIN)) +
+  th() + theme(legend.position = "top", legend.justification = "left", strip.text.y = element_blank(), panel.spacing.y = unit(.6, "lines"))
+```
+
+```{r}
+#| label: fig-j-back
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 5
+# Figure J.5b | First contact after a live discharge, any outpatient visit (R/12_followup.R) and by place of care
+# (R/03_outcomes.R section 7), with 95% bands.
+bkl <- c(op_any = "Any outpatient visit", hosp_op = "Hospital clinic", fktp_any = "Primary care, any reason",
+         fktp_cm = "Primary care, cardiometabolic visit", prb_test = "Chronic-disease programme test")
+bk0 <- bind_rows(FU$fu_curve[FU$fu_curve$outcome == "op_any", names(O$back)], O$back)
+bkd <- bind_rows(bk0, bk0 |> distinct(outcome) |> mutate(time = 0, cum = 0, cum_lo = 0, cum_hi = 0)) |>
+  mutate(place = factor(bkl[outcome], levels = bkl)) |> arrange(place, time) |> wcsv("J5b_back_to_care")
+# end labels pushed at least 8 points apart, top down
+lab180 <- bkd |> filter(time == 180) |> arrange(desc(cum)) |> mutate(ly = cum)
+for (i in seq_len(nrow(lab180))[-1]) lab180$ly[i] <- min(lab180$ly[i], lab180$ly[i - 1] - 8)
+ggplot(bkd, aes(time, cum, color = place, fill = place)) +
+  geom_ribbon(aes(ymin = cum_lo, ymax = cum_hi), alpha = .18, color = NA) +
+  geom_line(linewidth = 1) + geom_point(size = 1.6) +
+  geom_segment(data = lab180, aes(x = 181, xend = 189, y = cum, yend = ly), color = "grey60", linewidth = .3) +
+  geom_text(data = lab180, aes(x = 191, y = ly, label = sprintf("%s, %s", place, cit(cum, cum_lo, cum_hi))), hjust = 0, size = 3.2) +
+  scale_color_manual(values = c(NAVY, "#64748B", AMBER, TEAL, GREY), guide = "none") +
+  scale_fill_manual(values = c(NAVY, "#64748B", AMBER, TEAL, GREY), guide = "none") +
+  scale_x_continuous(breaks = c(0, 30, 60, 90, 120, 150, 180), limits = c(0, 330)) +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(title = sprintf("Within 30 days of a live discharge after heart failure, %s have an outpatient visit, %s at a hospital clinic and %s in primary care for a cardiometabolic condition, Indonesia JKN, 2016-2023",
+                       pc1(FU$fu_curve$cum[FU$fu_curve$outcome == "op_any" & FU$fu_curve$time == 30]), pc1(bk("hosp_op", 30)), pc1(bk("fktp_cm", 30))),
+       subtitle = "Cumulative per cent seen at least once, with 95% confidence bands. Unit: patients discharged alive from a first heart-failure admission, weighted.",
+       x = "Days after a live discharge", y = "Per cent seen",
+       caption = oc("Note: Kaplan-Meier cumulative incidence, censored at an in-hospital death at readmission, at 31 December 2024 and at the end of the discharge year when membership lapses; ",
+                    CIN, " The programme line counts tests billed under the PRB/Prolanis label; PRB medicines are dispensed outside these claims, so the line is a floor on what the programme does.")) +
+  th()
+```
+
+**After a hospital admission, the next contact within 90 days is a hospital clinic visit for most patients, and primary care is the next contact for few.** Adults first recorded with heart failure in 2021 or 2022 had next contacts after discharge: hospital clinic visit (`r N$mk_ip_op$text` of contacts), primary-care visit (`r N$mk_ip_pc$text`), another admission (`r N$mk_ip_ip$text`), or no contact within 90 days (`r N$mk_ip_none$text`) (@fig-k-mech). After a hospital clinic visit, the next contact is another clinic visit in `r N$mk_op_op$text` and a primary-care visit in `r N$mk_op_pc$text`.
+
+```{r}
+#| label: fig-k-mech
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 6.4
+# Figure K.1 | Transitions between places of care within 90 days, the heart-failure panel (R/03_outcomes.R section 8b;
+# PI comment, 10 October 2026: "markovnya dibuat lebih rapi ... semuanya probability transition jadi 100% ... hospital
+# inpatient dan outpatient"). Arrows and labels carry the origin's colour; each origin sums to 100%.
+mk <- O$markov |> wcsv("K1_markov")
+mke <- O$markov_entry |> wcsv("K1_markov_entry")
+PC <- "Primary care"; OPS <- "Hospital outpatient"; IPS <- "Hospital admission"
+NOS <- "No contact within 90 days"; DIS <- "Died in hospital"; DOS <- "Died outside hospital"
+kcol <- c("#2F6B4F", "#8A6D1F", NAVY); names(kcol) <- c(PC, OPS, IPS)
+mv <- function(f, t) mk[mk$from == f & mk$to == t, ]
+lab_ci <- function(r) sprintf("%.1f%%\n(%.1f to %.1f)", r$pct, r$lo, r$hi)
+hw <- 1.85; hh <- .58; X <- 5; Y <- c(4.45, 2.6, 0.75); names(Y) <- c(PC, OPS, IPS)
+L <- X - hw; Rr <- X + hw; stub_end <- Rr + 1.25
+# an arc as matplotlib's arc3 draws it: a quadratic curve whose control point is off the chord midpoint
+arc <- function(a, b, rad = 0, n = 60) {
+  cx <- (a[1] + b[1]) / 2 + rad * (b[2] - a[2]); cy <- (a[2] + b[2]) / 2 - rad * (b[1] - a[1])
+  t <- seq(0, 1, length.out = n)
+  data.frame(x = (1 - t)^2 * a[1] + 2 * (1 - t) * t * cx + t^2 * b[1], y = (1 - t)^2 * a[2] + 2 * (1 - t) * t * cy + t^2 * b[2])
+}
+at <- function(a, b, rad, t) { d <- arc(a, b, rad, 101); d[round(t * 100) + 1, ] }
+E <- list(  # from, to, start, end, curvature, label position along the arrow, label anchor
+  list(PC, OPS, c(X - .5, Y[[PC]] - hh), c(X - .5, Y[[OPS]] + hh), 0, .5, 1),
+  list(OPS, PC, c(X + .5, Y[[OPS]] + hh), c(X + .5, Y[[PC]] - hh), 0, .5, 0),
+  list(OPS, IPS, c(X - .5, Y[[OPS]] - hh), c(X - .5, Y[[IPS]] + hh), 0, .5, 1),
+  list(IPS, OPS, c(X + .5, Y[[IPS]] + hh), c(X + .5, Y[[OPS]] - hh), 0, .5, 0),
+  list(PC, IPS, c(L, Y[[PC]] + .2), c(L, Y[[IPS]] - .2), .75, .3, .5),
+  list(IPS, PC, c(L, Y[[IPS]] + .2), c(L, Y[[PC]] - .2), -.5, .3, .5))
+# end states as short stubs on each care state (PI comment: death is not only in hospital; no crossing lines)
+stubs <- data.frame(from = c(PC, PC, OPS, OPS, IPS, IPS, IPS), to = c(NOS, DOS, NOS, DOS, NOS, DIS, DOS),
+                    dy = c(.24, -.24, .24, -.24, .36, 0, -.36)) |>
+  left_join(mk |> select(from, to, pct, lo, hi), by = c("from", "to")) |>
+  mutate(y = Y[from] + dy, col = ifelse(to == NOS, "grey40", RED), lab = sprintf("%s: %.1f%% (%.1f to %.1f)", to, pct, lo, hi))
+paths <- bind_rows(lapply(seq_along(E), function(i) cbind(arc(E[[i]][[3]], E[[i]][[4]], E[[i]][[5]]), id = i, col = kcol[[E[[i]][[1]]]])))
+labs_e <- bind_rows(lapply(E, function(e) {
+  p <- at(e[[3]], e[[4]], e[[5]], e[[6]]); r <- mv(e[[1]], e[[2]])
+  data.frame(x = p$x + c(-.12, .12, 0)[match(e[[7]], c(1, 0, .5))], y = p$y, hj = e[[7]], lab = lab_ci(r), col = kcol[[e[[1]]]])
+}))
+bxs <- data.frame(k = c(PC, OPS, IPS), y = Y) |>
+  left_join(mke |> select(k = state, entry = pct), by = "k") |>
+  left_join(mk |> filter(from == to) |> transmute(k = from, again = sprintf("Again here: %.1f%% (%.1f to %.1f)", pct, lo, hi)), by = "k")
+ggplot() +
+  geom_path(data = paths, aes(x, y, group = id, color = col), linewidth = .75, arrow = arrow(length = unit(.2, "cm"), type = "closed")) +
+  geom_rect(data = bxs, aes(xmin = X - hw, xmax = X + hw, ymin = y - hh, ymax = y + hh, color = kcol[k]), fill = "white", linewidth = .9) +
+  geom_text(data = bxs, aes(X, y + .27, label = k, color = kcol[k]), fontface = "bold", size = 4) +
+  geom_text(data = bxs, aes(X, y - .04, label = sprintf("First record here: %.1f%%", entry)), size = 3.3) +
+  geom_text(data = bxs, aes(X, y - .32, label = again, color = kcol[k]), size = 3.3) +
+  geom_segment(data = stubs, aes(x = Rr, xend = stub_end, y = y, yend = y, color = col), linewidth = .6,
+               arrow = arrow(length = unit(.18, "cm"), type = "closed")) +
+  geom_text(data = stubs, aes(x = stub_end + .12, y = y, label = lab, color = col), hjust = 0, size = 3.1) +
+  geom_label(data = labs_e, aes(x, y, label = lab, hjust = hj, color = col), size = 3.1, lineheight = .95,
+             fill = "white", label.size = 0, label.padding = unit(.08, "lines")) +
+  scale_color_identity() +
+  scale_x_continuous(limits = c(1, 13.6)) + scale_y_continuous(limits = c(.1, 5.1)) +
+  labs(title = sprintf("Wherever a heart-failure contact happens, the next one is most often a hospital clinic visit: %s after primary care and %s after a discharge, Indonesia JKN, 2021-2024",
+                       pc1(mv(PC, OPS)$pct), pc1(mv(IPS, OPS)$pct)),
+       subtitle = "Transition probabilities within 90 days, per cent of contacts with 95% confidence intervals; each box's arrows, its \"again here\" and its end states sum to 100%.",
+       caption = paste0("Source: BPJS Kesehatan Sample Data 2015-2024, regular sample (~1% of households), claims and membership file | adults first recorded with heart failure in 2021 or 2022, members through the next two editions, followed 24 months | weighted by PSTV15. ",
+                        sprintf("Note: unit = cardiometabolic contacts (%s sampled, %s people). ", format(sum(mk$transitions), big.mark = ","), format(mke$panel[1], big.mark = ",")),
+                        "The next state is the next contact within 90 days, counted from discharge after an admission. Same-day contacts count once, at the highest level (admission, hospital outpatient, primary care); a contact during a stay belongs to the stay. ",
+                        "A death outside hospital has a year only: it follows a contact that is the person's last of any kind, with a death recorded that year or the next, so the 90-day window cannot be checked for it. 95% confidence intervals from the survey design, clustered on the person.")) +
+  theme_void(base_size = 10) + theme(plot.title = element_text(face = "bold", size = 11), plot.subtitle = element_text(color = GREY),
+                                     plot.caption = element_text(color = GREY, hjust = 0, size = 7.5), plot.title.position = "plot")
+```
+
+```{r}
+#| label: tbl-k-mech-tab
+#| tbl-cap: !expr 'cap_tbl("**Table K.1: The referral steps the claims record** · _Unit: adults with a first heart-failure admission, 2016-2023, unless noted_", NULL)'
+# Tables K.1 and K.1b | The referral steps the claims record, and the transition matrix behind Figure K.1.
+mech_tab <- data.frame(step = c("Visit in the 30 days before admission", "Referred onward (FKP13 = 2) in the 7 days before",
+                                "Admission claim names the visit (FKP02)", "First record in hospital (2021-2022 flow cohort)",
+                                "Back in primary care within 30 days, any reason", "Back in primary care within 30 days, cardiometabolic",
+                                "Programme (PRB/Prolanis) test within 180 days",
+                                "Hospital clinic within 30 days (stays in hospital care)",
+                                "Hospital care only within two years (flow cohort)"),
+                       pct = c(bf$any30[bf$year == "all" & bf$group == "All patients"], bf$ref7[bf$year == "all" & bf$group == "All patients"],
+                               OA$via_fktp, 100 - fsum$pc_first, bk("fktp_any", 30), bk("fktp_cm", 30), bk("prb_test", 180),
+                               bk("hosp_op", 30), fsum$hosp_only_of_hosp)) |>
+  wcsv("K1_referral_chain")
+gt_en(mech_tab |> transmute(Step = step, `Per cent` = sprintf("%.1f", pct))) |>
+  gt::cols_align("right", columns = 2) |>
+  tab_source_note(gt::md("Before admission: any primary-care claim in the 30 days up to and including the admission day; referred onward: a visit closed with FKP13 = 2 in the 7 days before. After discharge: first contact by day 30 (day 180 for the programme test), Kaplan-Meier. Flow cohort: adults first recorded with heart failure in 2021-2022.")) |>
+  gfmt()
+mk_tab <- mk |> transmute(From = from, to, v = sprintf("%.1f (%.1f to %.1f)", pct, lo, hi), Contacts = origin_transitions) |>
+  tidyr::pivot_wider(names_from = to, values_from = v, values_fill = "") |>
+  select(From, all_of(c(PC, OPS, IPS, DIS, DOS, NOS)), Contacts) |> wcsv("K1b_markov_matrix")
+gt_en(mk_tab) |>
+  gt::tab_header(title = gt::md("**Table K.1b: Transition matrix between places of care within 90 days** · _Unit: cardiometabolic contacts of the heart-failure panel; row per cent (95% confidence interval); each row sums to 100%_")) |>
+  gt::fmt_number(columns = "Contacts", decimals = 0) |>
+  gt::cols_align("right", columns = 2:8) |>
+  tab_source_note(gt::md("Weighted by PSTV15; 95% confidence intervals from the survey design clustered on the person. Contacts: sampled origin contacts whose 90 days fall inside the 24-month follow-up, or that are followed by death. Died outside hospital: the person's last contact of any kind, with a death recorded in that calendar year or the next. Source as Figure K.1.")) |>
+  gfmt()
+```
+
+### Outcomes by year of discharge {#sec-rq5-trend}
+
+**Death within 30 days, readmission and survival show no clear improvement across the years.** From 2017 to 2023, death within 30 days ranged from `r N$y_m30_min$text` to `r N$y_m30_max$text` with no trend (odds ratio per year `r N$or_m30$text`). Readmission within 30 days was `r N$y_re30_2017$text` in 2017 and `r N$y_re30_2023$text` in 2023, a difference within sampling variation (odds ratio per year `r N$or_re30$text`) (@fig-j-trend). Survival one year after the discharge year was `r N$y_surv_2017$text` for 2017 discharges and `r N$y_surv_2023$text` for 2023 discharges. Over the same years, the mean stay of a first admission shortened from `r N$y_los_2017$text` to `r N$y_los_2023$text` days. The data cannot show whether shorter stays and readmission are linked.
+
+```{r}
+#| label: fig-j-trend
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Figure J.6 | The three outcomes by year of discharge, with 95% confidence bands (R/03_outcomes.R section 9g).
+ytr <- bind_rows(
+  yr_ci |> transmute(year, measure = "Died in hospital within 30 days", v = mort30, lo = mort30_lo, hi = mort30_hi, n),
+  yr_ci |> transmute(year, measure = "Readmitted within 30 days, any cause", v = re30, lo = re30_lo, hi = re30_hi, n = alive_n),
+  yr_ci |> transmute(year, measure = "Alive one year after the discharge year", v = surv1, lo = surv1_lo, hi = surv1_hi, n)) |>
+  mutate(measure = factor(measure, levels = unique(measure)), first = year == 2016) |> wcsv("J6_outcome_trend")
+ends_t <- ytr |> filter(year %in% c(2017, 2023)) |>
+  group_by(measure) |> mutate(ytop = max(ytr$hi[ytr$measure == measure[1]]) * 1.08) |> ungroup() |>
+  mutate(lab = sprintf("%d: %s\n(%s to %s)", year, sprintf("%.1f", v), sprintf("%.1f", lo), sprintf("%.1f", hi)),
+         hj = ifelse(year == 2017, 0, 1))
+ggplot(ytr, aes(year, v)) +
+  annotate("rect", xmin = 2019.5, xmax = 2021.5, ymin = -Inf, ymax = Inf, fill = "grey93") +
+  geom_ribbon(data = ytr |> filter(!first), aes(ymin = lo, ymax = hi), fill = NAVY, alpha = .18) +
+  geom_errorbar(data = ytr |> filter(first), aes(ymin = lo, ymax = hi), width = .15, color = "grey60") +
+  geom_line(data = ytr |> filter(!first), color = NAVY, linewidth = .9) +
+  geom_point(aes(color = first), size = 2) +
+  geom_text(data = ends_t, aes(x = ifelse(year == 2017, 2016.6, 2023.4), y = ytop, label = lab, hjust = hj), size = 2.8, lineheight = .9) +
+  facet_wrap(~measure, scales = "free_y", nrow = 1) +
+  scale_color_manual(values = c(`TRUE` = "grey60", `FALSE` = NAVY), guide = "none") +
+  scale_x_continuous(breaks = 2016:2023, labels = function(x) paste0("'", substr(x, 3, 4))) +
+  scale_y_continuous(expand = expansion(mult = c(.08, .22))) +
+  labs(title = sprintf("Between 2017 and 2023, 30-day death after a first heart-failure admission ranged from %s to %s and 30-day readmission from %s to %s, Indonesia JKN",
+                       pc1(min(yr_ci$mort30[yr_ci$year >= 2017])), pc1(max(yr_ci$mort30[yr_ci$year >= 2017])),
+                       pc1(min(yr_ci$re30[yr_ci$year >= 2017])), pc1(max(yr_ci$re30[yr_ci$year >= 2017]))),
+       subtitle = "Per cent, by year of discharge, with 95% confidence bands; shaded columns = 2020-2021, the pandemic years.",
+       x = "Year of discharge", y = "Per cent",
+       caption = oc("Note: 2016 (grey) carries patients whose earlier admissions fall before the records begin, so its first admissions include prevalent patients. ",
+                    "2020 and 2021 admitted a different population during the pandemic. ",
+                    "First admissions only; Figure J.6c follows every admission, first and repeat, on the same weighted basis. ",
+                    "One-year survival is overstated for 2016, 2017 and 2019, when fewer than nine in ten in-hospital deaths reached the membership file (Table J.1b). ", CIN)) +
+  th()
+```
+
+## RQ6: How much does JKN spend on hospital claims for heart failure, and how is the spending distributed? {#sec-rq6}
+
+### Spending per year {#sec-rq6-trend}
+
+**The verified amount of hospital claims rose from IDR `r N$cost17$text` trillion in 2017 to IDR `r N$cost24$text` trillion in 2024.** The ten-year total is IDR `r N$cost_total$text` trillion, and the 2024 amount is `r N$cost_fold$text` times the 2017 amount (@fig-h-cost-year). Before weighting, the sample records IDR `r N$cost24_in_bil$text` billion for 2024. The mean amount per claim went from IDR `r N$cost_mean17$text` million in 2017 to IDR `r N$cost_mean24$text` million in 2024, so spending rose with the number of claims rather than the amount per claim.
+
+```{r}
+#| label: fig-h-cost-year
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5.5
+# Figure H.1 | FKRTL spending on HF claims per year, in trillion rupiah, national projection.
+# Reads A$cost_year: sum of verified paid cost (FKL48 > 0) x weight PSTV15.
+cyy <- A$cost_year |>
+  filter(yr >= 2017) |>
+  mutate(tril = total_bil_idr / 1000) |>
+  wcsv("H1_cost_year")
+ggplot(cyy, aes(yr, tril)) +
+  geom_col(width = .7, fill = NAVY) +
+  geom_text(aes(label = formatC(tril, format = "f", digits = 2)), vjust = -0.5, size = 2.7, color = NAVY2, fontface = "bold") +
+  yrx() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .14))) +
+  labs(
+    title = "JKN FKRTL Spending on Heart Failure by Year · Unit: claims (weighted cost)",
+    subtitle = "IDR trillion, national projection (FKL48 verified cost x PSTV15 weight). Spending has risen sharply in line with case growth.",
+    x = NULL, y = "IDR trillion", caption = CAP
+  ) +
+  th()
+```
+
+### Where the amount sits {#sec-rq6-where}
+
+**Inpatient claims carry `r N$cost_inp_share$text` of the amount while accounting for `r N$ri_share$text` of the claims.** An inpatient episode costs IDR `r N$cost_inp_mean$text` million on average and an outpatient claim IDR `r N$cost_out_mean$text` thousand (@tbl-h-cost-setting). The `r N$icu_n$text` episodes with intensive care average IDR `r N$cost_icu_mean$text` million, compared with IDR `r N$cost_noicu_mean$text` million for episodes without intensive care. Mean amount per claim is IDR `r N$cost_age_u40$text` million under 40 and IDR `r N$cost_age_6574$text` million at 65 to 74 (@fig-h-cost-age). Java accounts for `r N$cost_java$text` of the ten-year total (@fig-h-cost-island).
+
+```{r}
+#| label: fig-h-cost-age
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 5
+# Figure H.2 | Mean paid cost per claim by age band (A$cost_age). Unit: claims.
+cab <- A$cost_age |>
+  mutate(ageband = factor(ageband, levels = ABLAB)) |>
+  filter(!is.na(ageband)) |>
+  arrange(ageband) |>
+  wcsv("H2_cost_age")
+ggplot(cab, aes(ageband, mean_cost)) +
+  geom_col(width = .65, fill = BLUE) +
+  geom_text(aes(label = fmt(mean_cost)), vjust = -0.4, size = 3, color = NAVY2, fontface = "bold") +
+  scale_y_continuous(labels = label_number(scale_cut = cut_short_scale()), limits = c(0, NA), expand = expansion(mult = c(0, .14))) +
+  labs(
+    title = "Average Cost per Heart Failure Claim by Age Group · Unit: claims",
+    subtitle = "IDR per FKRTL claim (FKL48).", x = NULL, y = "Average cost/claim (IDR)", caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-h-cost-island
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.4
+# Figure H.3c | Total spending 2015-2024 by island (A$cost_island; each patient's total cost x weight).
+ci <- A$cost_island |>
+  mutate(island = fct_reorder(island, total_bil)) |>
+  wcsv("H3_cost_island")
+ggplot(ci, aes(total_bil, island, fill = island)) +
+  geom_col(width = .65) +
+  geom_text(aes(label = fmt(total_bil)), hjust = -0.05, size = 3, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = ISL_COLS, guide = "none") +
+  scale_x_continuous(labels = label_number(scale_cut = cut_short_scale()), expand = expansion(mult = c(0, .18))) +
+  labs(
+    title = "Cumulative Heart Failure Expenditure by Island (2017-2024) · Unit: claims (weighted)",
+    subtitle = sprintf("Billion Rupiah. Total cumulative expenditure ~Rp %s trillion.", formatC(A$cost_total_bil / 1000, format = "f", digits = 1)),
+    x = "Total cumulative expenditure (billion Rp)", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+### Groups of the payment scheme and concentration {#sec-rq6-concentration}
+
+**Chronic outpatient care is the most frequent claim, and a small share of patients carries a large share of the amount.** Other minor chronic conditions lead among payment-scheme groups (`r N$cbg1_n$text` claims, mean IDR `r N$cbg1_mean_k$text` thousand), while mild and moderate heart failure packages have `r N$cbg_mild_n$text` and `r N$cbg_mod_n$text` claims at IDR `r N$cbg_mild_mean$text` and `r N$cbg_mod_mean$text` million, respectively (@fig-h-cbg). The highest 1% of patients account for `r N$par1$text` of the amount, the highest 5% for `r N$par5$text`, the highest 10% for `r N$par10$text` and the highest 20% for `r N$par20$text` (@fig-h-pareto). The 99th percentile claim amount is IDR `r N$vhc_p99$text` million (@tbl-h-vhc).
+
+```{r}
+#| label: fig-h-cbg
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5.5
+# Figure H.4 | The 12 most frequent INA-CBG packages on HF claims (A$cbg_top). Unit: claims, sample.
+cb2 <- A$cbg_top |>
+  head(12) |>
+  mutate(cbg = fct_reorder(stringr::str_to_title(tolower(cbg)), n)) |>
+  wcsv("H4_cbg_top")
+ggplot(cb2, aes(n, cbg)) +
+  geom_col(width = .7, fill = STEEL) +
+  geom_text(aes(label = fmt(n)), hjust = -0.05, size = 2.9, color = NAVY2, fontface = "bold") +
+  scale_x_continuous(labels = label_number(scale_cut = cut_short_scale()), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "12 Most Common INA-CBG Codes in Heart Failure Claims · Unit: claims",
+    subtitle = "Claim frequency (sample) by INA-CBG group. Heart failure packages (mild/moderate/severe) dominate.", x = "Claims (sample)", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-h-pareto
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 10
+#| fig-height: 4.4
+# Figure H.5 | Spending concentration: share of all HF spending used by the costliest 1/5/10/20% of patients
+# (A$pareto; patients ranked by their total cost, weighted).
+pa <- A$pareto |> wcsv("H5_pareto")
+ggplot(pa, aes(factor(top_pct), spend_share, fill = factor(top_pct))) +
+  geom_col(width = .6) +
+  geom_text(aes(label = pc1(spend_share)), vjust = -0.4, size = 3.4, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = c("1" = RED, "5" = ORANGE, "10" = AMBER, "20" = BLUE), guide = "none") +
+  scale_y_continuous(limits = c(0, 100), expand = expansion(mult = c(0, .1))) +
+  labs(
+    title = "Heart Failure Expenditure Concentration (Pareto): Expenditure Share by Most Costly Patients · Unit: patients (weighted)",
+    subtitle = "Percentage of total heart failure expenditure absorbed by the x% of patients with the highest cumulative cost.",
+    x = "Top x% of patients (by cost)", y = "% of total expenditure absorbed", caption = CAP
+  ) +
+  th()
+```
+
+## RQ7: Is care equal across membership segments, age groups, sexes and island groups? {#sec-rq7}
+
+### Served rates {#sec-rq7-served}
+
+**The served rate differs by a factor of seven across segments and by a factor of four across island groups.** Per 100,000 members, the served rate is `r N$seg_nonworker$text` in the non-worker segment, `r N$seg_pbpu$text` in the self-paying segment, `r N$seg_apbn$text` in the centrally subsidised segment, `r N$seg_ppu$text` in the formal-sector segment and `r N$seg_apbd$text` in the regionally subsidised segment (@fig-i-seg). By island group, the rate is `r N$is_java$text` in Java, `r N$is_sum$text` in Sumatra, `r N$is_kal$text` in Kalimantan, `r N$is_bn$text` in Bali and Nusa Tenggara, `r N$is_sul$text` in Sulawesi and `r N$is_mp$text` in Maluku and Papua (@fig-i-isl). The rates are cumulative proportions over ten years in the sample, with Java's rate `r N$is_fold$text` times the rate in Maluku and Papua. Provincial rates range from `r N$sp_min$text` per 100,000 members in `r N$sp_min_name$text` to `r N$sp_max$text` in `r N$sp_max_name$text` (@fig-i-prov and @fig-hf-map). The rate rises with age to `r N$age_rate_6574$text` per 100,000 members at 65 to 74 and falls to `r N$age_rate_75$text` at 75 and older (@tbl-i-age).
+
+```{r}
+#| label: fig-i-seg
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure I.1 | Served rate per 100,000 members by JKN membership segment (A$equity_seg).
+# Denominator: all members of that segment in the sample (latest record per person, data/pop_latest.rds).
+eq <- A$equity_seg |>
+  mutate(segmen = fct_reorder(segmen, per100k)) |>
+  wcsv("I1_equity_seg")
+ggplot(eq, aes(per100k, segmen, fill = pbi)) +
+  geom_col(width = .65) +
+  geom_text(aes(label = fmt(per100k)), hjust = -0.05, size = 3, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = c("PBI (disubsidi)" = AMBER, "Non-PBI" = NAVY), name = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0, .16)), limits = c(0, NA)) +
+  labs(
+    title = "Served Heart Failure Rate per 100,000 Members, by Segment · Unit: unique patients",
+    subtitle = "Heart failure served / segment members x 100,000 (weighted regular sample). PBI = premium assistance recipient (low-SES proxy).",
+    x = "Heart failure patients per 100,000 segment members", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-i-isl
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure I.2 | Served rate per 100,000 members by island (A$served_island).
+si <- A$served_island |>
+  mutate(island = fct_reorder(island, per100k)) |>
+  wcsv("I2_served_island")
+ggplot(si, aes(per100k, island, fill = island)) +
+  geom_col(width = .65) +
+  geom_text(aes(label = fmt(per100k)), hjust = -0.05, size = 3, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = ISL_COLS, guide = "none") +
+  scale_x_continuous(expand = expansion(mult = c(0, .16)), limits = c(0, NA)) +
+  labs(
+    title = "Served Heart Failure Rate per 100,000 Members by Island · Unit: unique patients",
+    subtitle = "Reflects a combination of risk factor burden, hospital and cardiologist availability, and referral access.",
+    x = "Heart failure patients per 100,000 members", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-i-prov
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 6.5
+# Figure I.3 | The 20 provinces with the highest served rate per 100,000 members (A$served_prov).
+sp <- A$served_prov |>
+  filter(!is.na(prov_name)) |>
+  arrange(desc(per100k)) |>
+  head(20) |>
+  mutate(prov_name = fct_reorder(prov_name, per100k)) |>
+  wcsv("I3_served_prov")
+ggplot(sp, aes(per100k, prov_name, fill = island)) +
+  geom_col(width = .72) +
+  geom_text(aes(label = fmt(per100k)), hjust = -0.05, size = 2.7, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = ISL_COLS, name = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0, .14)), limits = c(0, NA)) +
+  guides(fill = guide_legend(nrow = 1)) +
+  labs(
+    title = "20 Provinces with the Highest Served Heart Failure Rate · Unit: unique patients",
+    subtitle = "Heart failure served per 100,000 province members (weighted regular sample).",
+    x = "Heart failure patients per 100,000 members", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-hf-map
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5
+# Map I.3b | Served rate per 100,000 members for every province.
+# arc_map() (R/arc_map.R) joins the values to the province boundaries in geo/ by province name;
+# collapse_papua = TRUE merges the new Papua provinces so they match the older province codes.
+Sys.setenv(ARC_GEO_DIR = "geo") # province boundaries shipped in analysis/geo/
+suppressMessages(source("R/arc_map.R"))
+mp <- A$served_prov |> dplyr::filter(!grepl("diketahui|unknown", prov_name, ignore.case = TRUE))
+.m <- arc_map(mp,
+  region = "prov_name", value = "per100k", level = "province",
+  legend = "per 100,000 members", palette = "navy", collapse_papua = TRUE, write = FALSE
+)
+.m$plot + labs(
+  title = "Served Heart Failure Rate per 100,000 Members by Province · Unit: unique patients",
+  subtitle = "Heart failure served per 100,000 province members (weighted regular sample), all 34 provinces. Darker colour = higher served rate.",
+  caption = CAP
+)
+```
+
+**The self-paying segment is served three times as often as the subsidised segments, a pattern that has the shape of the inverse care law.** The served rate is `r N$icl_pbpu$text` per 1,000 members in the self-paying segment, compared with a mean rate of `r N$icl_pbi$text` in the two subsidised segments, a ratio of `r N$icl_ratio$text` (@fig-i-seg-rate) [@hart1971]. The ratio of all other members to all subsidised members is `r N$icl_agg$text`. Self-paying members may enrol when already ill, so part of the gap may reflect enrolment rather than access. Among patients already served, the share ever admitted ranges from `r N$ses_min$text` to `r N$ses_max$text` by segment, and the association is weak (chi-square `r N$ses_chi$text` on `r N$ses_df$text` degrees of freedom, Cramer's V = `r N$ses_v$text`) (@fig-i-ses-grad). The concentration indices are `r N$ci_served$text` for the served rate and `r N$ci_inp$text` for ever having been admitted (@fig-i-ci). Membership segment is only a rough proxy for wealth.
+
+```{r}
+#| label: fig-i-seg-rate
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.8
+# Figure I.3 | Served rate per 1,000 members by segment, PBI (subsidised) vs non-PBI (uses ES from i-equity-setup).
+srs <- ES |>
+  filter(!is.na(per_1000)) |>
+  mutate(
+    segmen = fct_reorder(segmen, per_1000),
+    grp = ifelse(grepl("^PBI", pbi), "PBI (subsidised, poor)", "Non-PBI")
+  ) |>
+  wcsv("I_served_rate_seg")
+ggplot(srs, aes(per_1000, segmen, fill = grp)) +
+  geom_col(width = .66) +
+  geom_text(aes(label = formatC(per_1000, format = "f", digits = 1)), hjust = -0.08, size = 3, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = c("PBI (subsidised, poor)" = AMBER, "Non-PBI" = NAVY), name = NULL) +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .14))) +
+  labs(
+    title = "Served heart failure rate per 1,000 JKN members by segment (I3) · Unit: patients / segment members",
+    subtitle = sprintf(
+      "Denominator = general JKN members of the same segment (genm). PBPU (independent) served %.2f vs average PBI %.2f per 1,000.",
+      ICL$r_pbpu, mean(ES$per_1000[grepl("^PBI", ES$pbi)])
+    ),
+    x = "Heart failure patients served per 1,000 segment members", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-i-ses-grad
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.8
+# Figure I.5 | Share of patients ever hospitalised, by membership segment, with a chi-square test.
+ses_tab <- PT |>
+  group_by(seg = seg_lab) |>
+  summarise(n = n(), pct_pos = 100 * sum(w[any_ri]) / sum(w), .groups = "drop") |>
+  arrange(seg)
+# Chi-square test of segment x ever-hospitalised on UNWEIGHTED patient counts;
+# Cramer's V measures the strength (0 = none, 1 = complete).
+.ct <- table(PT$seg_lab, PT$any_ri)
+.chi <- chisq.test(.ct, correct = FALSE)
+ses_chisq <- as.numeric(.chi$statistic)
+ses_df <- as.numeric(.chi$parameter)
+ses_p <- .chi$p.value
+ses_v <- sqrt(ses_chisq / (sum(.ct) * (min(dim(.ct)) - 1)))
+sg <- ses_tab |>
+  mutate(seg = fct_reorder(seg, pct_pos)) |>
+  wcsv("I_ses_gradient")
+ggplot(sg, aes(pct_pos, seg, fill = seg)) +
+  geom_col(width = .66) +
+  geom_text(aes(label = pc1(pct_pos)), hjust = -0.06, size = 3, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = setNames(ARCBR[seq_len(nrow(sg))], levels(sg$seg)), guide = "none") +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .12))) +
+  labs(
+    title = "SES Gradient: % of Heart Failure Patients Ever Hospitalised, by Segment (I5) · Unit: unique patients",
+    subtitle = sprintf(
+      "Chi-square segment x ever-hospitalised: chi2=%s (df=%s), p=%s, Cramer V=%s. Statistically significant but the effect is very weak: once diagnosed, hospitalisation severity is relatively uniform across segments.",
+      formatC(ses_chisq, format = "f", digits = 0), ses_df, format(ses_p, scientific = TRUE, digits = 2), formatC(ses_v, format = "f", digits = 3)
+    ),
+    x = "% of patients ever hospitalised (weighted)", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-i-ci
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 10
+#| fig-height: 4.2
+# Figure I.6 | Concentration index across membership segments ranked from poorest to richest proxy
+# (PBI-APBN < PBI-APBD < PBPU < PPU < non-worker), Kakwani correction, arc_ci() in R/arc_equity.R.
+# CI > 0 = concentrated in better-off segments; CI < 0 = concentrated in poorer segments.
+# Share ever hospitalised per segment, weighted, to rank alongside the served rate.
+.seg_inp <- PT |>
+  group_by(segmen = seg_lab) |>
+  summarise(r_inp = sum(w[any_ri]) / sum(w), .groups = "drop")
+.cij <- ES |>
+  select(segmen, wt, prop) |>
+  left_join(.seg_inp, by = "segmen")
+ci_served <- arc_ci(.cij$segmen, .cij$wt, .cij$prop, index = "kakwani")
+ci_inp <- arc_ci(.cij$segmen, .cij$wt, .cij$r_inp, index = "kakwani")
+cid <- data.frame(
+  Ukuran = c("Served rate (share of segment members)", "Ever hospitalized (among served patients)"),
+  CI = c(ci_served$CI, ci_inp$CI)
+) |>
+  filter(!is.na(CI)) |>
+  mutate(Ukuran = fct_reorder(Ukuran, CI)) |>
+  wcsv("I_conc_index")
+ggplot(cid, aes(CI, Ukuran, fill = CI > 0)) +
+  geom_col(width = .55) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = GREY) +
+  geom_text(aes(label = formatC(CI, format = "f", digits = 3), hjust = ifelse(CI > 0, -0.2, 1.2)), size = 3.1, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(
+    values = c("TRUE" = RED, "FALSE" = BLUE), name = NULL,
+    labels = c("TRUE" = "Higher-income concentrated (CI>0)", "FALSE" = "Pro-poor (CI<0)")
+  ) +
+  scale_x_continuous(expand = expansion(mult = c(.25, .25))) +
+  labs(
+    title = "Heart Failure Concentration Index (SES rank proxy = JKN segment) (I6) · Unit: unique patients",
+    subtitle = "CI>0 = concentrated in the better-off segment (pro-rich); CI<0 = pro-poor. ARC locked method: Kakwani, ranking PBI-APBN < PBI-APBD < PBPU < PPU < Non-Worker.",
+    x = "Concentration Index (CI)", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+**The provinces with the lowest rates lie mostly in the east, and the lowest rate is `r N$desert_fold$text` times lower than the highest.** Among the twelve provinces with the fewest patients per 1,000 members, the rate ranges from `r N$desert_min$text` in `r N$desert_min_name$text` to `r N$desert_12th$text` (@fig-e-desert). The rates are cumulative proportions, and a low rate may reflect lower use, later arrival or less diagnosis.
+
+```{r}
+#| label: fig-e-desert
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 5.6
+# Figure E.3 | 'Service deserts': the 12 provinces with the fewest patients served per 1,000 members.
+# Reads A$served_prov (served patients and provincial membership, both weighted).
+# The rate is recomputed from numerator and denominator (the stored per100k column is already rounded).
+desert_all <- A$served_prov |>
+  filter(!is.na(prov_name), prov_name != "Tidak diketahui", !is.na(wt), wt > 0, served_wt > 0) |>
+  mutate(per_1000 = served_wt / wt * 1000) |>
+  mutate(
+    ratio_vs_best = max(per_1000, na.rm = TRUE) / per_1000, # how many times lower than the best province
+    desert = per_1000 <= quantile(per_1000, .25, na.rm = TRUE) # desert = bottom quarter of provinces
+  )
+ed <- desert_all |>
+  arrange(per_1000) |>
+  head(12) |>
+  mutate(prov_name = fct_reorder(prov_name, -per_1000)) |>
+  wcsv("E3_service_deserts")
+ggplot(ed, aes(per_1000, prov_name, fill = desert)) +
+  geom_col(width = .68) +
+  geom_text(aes(label = formatC(per_1000, format = "f", digits = 1)), hjust = -0.12, size = 2.9, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(
+    values = c("TRUE" = RED, "FALSE" = BLUE), name = NULL,
+    labels = c("TRUE" = "Service desert (lowest quarter)", "FALSE" = "Above the threshold")
+  ) +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .16))) +
+  labs(
+    title = "Heart failure service deserts: 12 lowest provinces · Unit: patients / 1,000 provincial JKN members",
+    subtitle = "Heart failure patients served per 1,000 general JKN members in that province (denominator genm). Eastern provinces (Papua, Maluku) serve far fewer patients per capita than the best-performing provinces.",
+    x = "Patients served per 1,000 provincial JKN members", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+### Admissions, follow-up and outcomes by group {#sec-rq7-admissions}
+
+**The rate of first admissions per 100,000 adult members is highest in the non-worker and the self-paying segments, and the order changes after age standardisation.** The pooled crude rate is `r N$adm_non$text` in the non-worker segment, `r N$adm_inf$text` in the self-paying segment, `r N$adm_cen$text` in the centrally subsidised segment and `r N$adm_for$text` in the formal-sector segment (@fig-l-inc-seg). Rates standardised for age are `r N$std_inf$text` (self-paying), `r N$std_non$text` (non-worker), `r N$std_for$text` (formal-sector) and `r N$std_cen$text` (centrally subsidised), because non-worker patients are much older (`r N$non_65plus$text` of non-worker patients are aged 65 and older). Rates are `r N$adm_age_6574$text` at 65 to 74 and `r N$adm_age_75$text` at 75 and older, and `r N$adm_male$text` for men against `r N$adm_female$text` for women (@fig-l-inc-dim).
+
+```{r}
+#| label: fig-l-inc-seg
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure L.1 | First heart-failure admissions per 100,000 adult members by segment, crude and age-standardised,
+# 2017-2023 pooled, with 95% confidence intervals (R/03_outcomes.R section 9c).
+is_ <- bind_rows(ip |> filter(dimension == "segment") |> transmute(group, n, rate = "Crude", v = per100k, lo = per100k_lo, hi = per100k_hi),
+                 ip |> filter(dimension == "segment") |> transmute(group, n, rate = "Standardised for age", v = per100k_agestd,
+                                                                    lo = per100k_agestd_lo, hi = per100k_agestd_hi)) |> wcsv("L1_inc_segment")
+ggplot(is_, aes(v, reorder(group, v * (rate == "Standardised for age")), fill = rate)) +
+  geom_col(position = position_dodge(.75), width = .7) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), position = position_dodge(.75), width = .3, orientation = "y") +
+  geom_text(aes(x = hi, label = cit(v, lo, hi, 0)), position = position_dodge(.75), hjust = -.12, size = 3.1) +
+  scale_fill_manual(values = c(Crude = "grey65", `Standardised for age` = NAVY), name = NULL) +
+  scale_x_continuous(limits = c(0, max(is_$hi) * 1.4), expand = expansion(mult = c(0, 0))) +
+  labs(title = sprintf("Age-standardised first heart-failure admissions range from %.0f to %.0f per 100,000 adult members across segments, Indonesia JKN, 2017-2023",
+                       min(is_$v[is_$rate == "Standardised for age"]), max(is_$v[is_$rate == "Standardised for age"])),
+       subtitle = "First admissions per 100,000 adult members per year, seven years pooled, with 95% confidence intervals. Unit: patients over member-years, both weighted.",
+       x = "Per 100,000 adult members", y = NULL,
+       caption = oc("Note: denominator = active members aged 18 and over in the year of discharge; standardised directly to the age structure (five bands) of all adult members, 2017-2023. ",
+                    "95% confidence intervals: the svyratio linearisation of patients over members (survey design, weighted); standardised rates sum the band variances. ",
+                    "These are rates of being ADMITTED, not of falling ill: a segment admitted more often may be sicker, older, or better able to reach a hospital bed.")) +
+  th()
+```
+
+```{r}
+#| label: fig-l-inc-dim
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 4.8
+# Figure L.2 | First heart-failure admissions per 100,000 adult members by age band, sex and island group, 2017-2023
+# pooled, with 95% confidence intervals.
+il <- ip |> filter(dimension %in% c("age", "sex", "island")) |> select(dimension, group, n, per100k, per100k_lo, per100k_hi, per100k_agestd) |>
+  wcsv("L2_inc_age_sex_island")
+mk <- function(d, ttl, ord = NULL) {
+  d <- if (is.null(ord)) d |> mutate(group = reorder(group, per100k)) else d |> mutate(group = factor(group, levels = rev(ord)))
+  ggplot(d, aes(per100k, group)) + geom_col(width = .65, fill = NAVY) +
+    geom_errorbar(aes(xmin = per100k_lo, xmax = per100k_hi), width = .25, orientation = "y") +
+    geom_text(aes(x = per100k_hi, label = cit(per100k, per100k_lo, per100k_hi, 0)), hjust = -.1, size = 2.9) +
+    scale_x_continuous(limits = c(0, max(d$per100k_hi) * 2.15), expand = expansion(mult = c(0, 0))) +
+    labs(title = ttl, x = "Per 100,000 adult members", y = NULL) + th()
+}
+(mk(il |> filter(dimension == "age"), "Age band", AGE5) | mk(il |> filter(dimension == "sex"), "Sex") |
+    mk(il |> filter(dimension == "island"), "Island group")) +
+  plot_annotation(
+    title = wrp(n = 110, sprintf("First heart-failure admissions range from %.0f to %.0f per 100,000 adult members across age bands and from %.0f to %.0f across island groups, Indonesia JKN, 2017-2023",
+                    min(il$per100k[il$dimension == "age"]), max(il$per100k[il$dimension == "age"]),
+                    min(il$per100k[il$dimension == "island"]), max(il$per100k[il$dimension == "island"]))),
+    caption = wrp(n = 160, oc("Note: crude rates per 100,000 adult members (members aged 18 and over) per year, seven years pooled, with 95% confidence intervals (svyratio linearisation, weighted); age-standardised rates for sex and island groups are in Table L.1. Island group from the province on the membership record.")),
+    theme = th())
+```
+
+**The clearest gap in follow-up between segments is at the hospital clinic.** Within 30 days of discharge, hospital clinics see `r N$bk_hosp_inf$text` of self-paying patients against `r N$bk_hosp_cen$text` of centrally subsidised patients (@fig-l-service). Across island groups, primary care reaches `r N$bk_pc_isl_min$text` to `r N$bk_pc_isl_max$text` of patients within 30 days.
+
+```{r}
+#| label: fig-l-service
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 4.8
+# Figure L.3 | Readmission within 30 days and return to care within 30 days, by membership segment, with 95% intervals.
+sv <- OS |> filter(dimension == "segment", year == "all") |> transmute(group, m = "re30", v = re30, lo = re30_lo, hi = re30_hi) |>
+  bind_rows(O$back_group |> filter(dimension == "segment") |> transmute(group, m = "fktp_cm_30", v = fktp_cm_30, lo = fktp_cm_30_lo, hi = fktp_cm_30_hi),
+            O$back_group |> filter(dimension == "segment") |> transmute(group, m = "hosp_op_30", v = hosp_op_30, lo = hosp_op_30_lo, hi = hosp_op_30_hi)) |>
+  mutate(measure = factor(c(re30 = "Readmitted within 30 days", fktp_cm_30 = "Primary care, cardiometabolic\nvisit within 30 days",
+                            hosp_op_30 = "Hospital clinic within 30 days")[m],
+                          levels = c("Readmitted within 30 days", "Primary care, cardiometabolic\nvisit within 30 days", "Hospital clinic within 30 days"))) |>
+  wcsv("L3_service_segment")
+ggplot(sv, aes(v, group, fill = group)) + geom_col(width = .65) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), width = .25, orientation = "y") +
+  geom_text(aes(x = hi, label = cit(v, lo, hi)), hjust = -.1, size = 2.8) +
+  facet_wrap(~measure, scales = "free_x") +
+  scale_fill_manual(values = SEGC, guide = "none") +
+  scale_x_continuous(expand = expansion(mult = c(0, .75))) +
+  labs(title = sprintf("Within 30 days of discharge after heart failure, hospital-clinic follow-up ranges from %s to %s across membership segments, Indonesia JKN, 2016-2023",
+                       pc1(min(sv$v[sv$m == "hosp_op_30"])), pc1(max(sv$v[sv$m == "hosp_op_30"]))),
+       subtitle = "Per cent of patients discharged alive from a first heart-failure admission, with 95% confidence intervals. Unit: patients, weighted.",
+       x = "Per cent", y = NULL,
+       caption = oc("Note: return to care = Kaplan-Meier cumulative share seen within 30 days, censored as in Figure J.5b; readmission = any later inpatient episode within 30 days. ", CIN)) +
+  th()
+```
+
+**Death within 30 days is highest in the centrally subsidised segment, and survival after the first year is lowest in the self-paying segment.** The death rate within 30 days is `r N$m30_cen$text` in the centrally subsidised segment against `r N$m30_for$text` in the formal-sector segment, and `r N$m30s_cen$text` against `r N$m30s_for$text` after age standardisation (@fig-l-outcome). Survival one year after the discharge year is `r N$surv1_inf$text` in the self-paying segment against `r N$surv1_cen$text` in the centrally subsidised segment. High survival among centrally subsidised patients does not show better care because the membership file records the death year for only `r N$dr_cen$text` of in-hospital deaths in the segment, against `r N$dr_oth_min$text` to `r N$dr_oth_max$text` in other segments. Death within 30 days differs by less than one percentage point between women and men (`r N$m30_f$text` and `r N$m30_m$text`).
+
+```{r}
+#| label: fig-l-outcome
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 4.8
+# Figure L.4 | Death in hospital within 30 days by segment (crude and age-standardised) and survival by segment,
+# with 95% confidence intervals.
+oo <- OS |> filter(dimension == "segment", year == "all") |> select(group, n, mort30, mort30_lo, mort30_hi, surv1, surv1_lo, surv1_hi) |>
+  left_join(ms |> filter(dimension == "segment") |> select(group, mort30_agestd, mort30_agestd_lo, mort30_agestd_hi), by = "group") |>
+  wcsv("L4_outcome_segment")
+od <- bind_rows(oo |> transmute(group, rate = "Crude", v = mort30, lo = mort30_lo, hi = mort30_hi),
+                oo |> transmute(group, rate = "Standardised for age", v = mort30_agestd, lo = mort30_agestd_lo, hi = mort30_agestd_hi))
+p1_ <- ggplot(od, aes(v, reorder(group, v * (rate == "Crude")), fill = rate)) +
+  geom_col(position = position_dodge(.78), width = .72, na.rm = TRUE) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), position = position_dodge(.78), width = .3, orientation = "y", na.rm = TRUE) +
+  geom_text(aes(x = hi, label = ifelse(is.na(v), "", cit(v, lo, hi))), position = position_dodge(.78), hjust = -.1, size = 2.7, na.rm = TRUE) +
+  scale_fill_manual(values = c(Crude = "grey65", `Standardised for age` = NAVY), name = NULL) +
+  scale_x_continuous(limits = c(0, max(od$hi, na.rm = TRUE) * 1.75), expand = expansion(mult = c(0, 0))) +
+  labs(title = "Died in hospital within 30 days", x = "Per cent of first admissions", y = NULL) + th()
+sv2 <- bind_rows(data.frame(group = "All patients", surv1 = OA$surv1, surv1_lo = OA$surv1_lo, surv1_hi = OA$surv1_hi),
+                 oo |> select(group, surv1, surv1_lo, surv1_hi)) |>
+  mutate(group = factor(group, levels = c(oo$group[order(oo$surv1)], "All patients")))
+p2_ <- ggplot(sv2, aes(surv1, group, fill = group)) + geom_col(width = .65) +
+  geom_errorbar(aes(xmin = surv1_lo, xmax = surv1_hi), width = .25, orientation = "y") +
+  geom_text(aes(x = surv1_hi, label = cit(surv1, surv1_lo, surv1_hi)), hjust = -.08, size = 2.7) +
+  scale_fill_manual(values = c(SEGC, `All patients` = "#4B5563"), guide = "none") +
+  scale_x_continuous(limits = c(0, 128), breaks = seq(0, 100, 25), expand = expansion(mult = c(0, 0))) +
+  labs(title = "Alive one year after the discharge year", x = "Per cent", y = NULL) + th()
+(p1_ | p2_) + plot_annotation(
+  title = wrp(n = 110, sprintf("30-day death after a first heart-failure admission ranges from %s to %s across membership segments, and one-year survival from %s to %s, Indonesia JKN, 2016-2023",
+                  pc1(min(oo$mort30)), pc1(max(oo$mort30)), pc1(min(oo$surv1)), pc1(max(oo$surv1)))),
+  caption = wrp(n = 160, oc("Note: unit = patients with a first heart-failure admission, weighted. Age-standardised to the age structure (five bands) of all first admissions; not computed where a band holds fewer than 10 sampled patients (non-worker, aged 18-39). ",
+               CIN, " Deaths outside hospital are not dated, so 30-day death is a floor; survival stops at a membership lapse. Centrally subsidised deaths reach the membership file less often (Table L.7), which overstates their survival.")),
+  theme = th())
+```
+
+**A low death rate in an island group with a low admission rate does not show better care, and the intervals overlap.** Death within 30 days ranges from `r N$isl_m30_min$text` to `r N$isl_m30_max$text` across island groups, and the islands with the lowest admission rates also admit a selected group (@fig-l-island).
+
+```{r}
+#| label: fig-l-island
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 4.8
+# Figure L.5 | 30-day death by island group with 95% confidence intervals, beside the admission rate of the same group.
+oi <- OS |> filter(dimension == "island", year == "all") |> select(group, n, mort30, mort30_lo, mort30_hi) |>
+  left_join(ip |> filter(dimension == "island") |> select(group, per100k, per100k_lo, per100k_hi), by = "group") |> wcsv("L5_outcome_island")
+q1 <- ggplot(oi, aes(mort30, reorder(group, per100k))) + geom_col(width = .65, fill = NAVY) +
+  geom_errorbar(aes(xmin = mort30_lo, xmax = mort30_hi), width = .25, orientation = "y") +
+  geom_text(aes(x = mort30_hi, label = sprintf("%s, n = %s", cit(mort30, mort30_lo, mort30_hi), fmt(n))), hjust = -.06, size = 2.7) +
+  scale_x_continuous(limits = c(0, max(oi$mort30_hi) * 1.9), expand = expansion(mult = c(0, 0))) +
+  labs(title = "Died in hospital within 30 days", x = "Per cent of first admissions", y = NULL) + th()
+q2 <- ggplot(oi, aes(per100k, reorder(group, per100k))) + geom_col(width = .65, fill = "grey60") +
+  geom_errorbar(aes(xmin = per100k_lo, xmax = per100k_hi), width = .25, orientation = "y") +
+  geom_text(aes(x = per100k_hi, label = cit(per100k, per100k_lo, per100k_hi, 0)), hjust = -.1, size = 2.7) +
+  scale_x_continuous(limits = c(0, max(oi$per100k_hi) * 1.6), expand = expansion(mult = c(0, 0))) +
+  labs(title = "First admissions per 100,000 adult members", x = "Per 100,000", y = NULL) + th()
+(q1 | q2) + plot_annotation(
+  title = wrp(n = 110, sprintf("30-day death after a first heart-failure admission ranges from %s to %s across island groups, with overlapping intervals, where admission rates range from %.0f to %.0f per 100,000, Indonesia JKN",
+                  pc1(min(oi$mort30)), pc1(max(oi$mort30)), min(oi$per100k), max(oi$per100k))),
+  caption = wrp(n = 160, oc("Note: island groups ordered by admission rate (first admissions per 100,000 adult members, 2017-2023 pooled); n = sampled patients. ", CIN, " Maluku and Papua rest on few sampled patients.")),
+  theme = th())
+```
+
+### The gap between segments over time {#sec-rq7-trend}
+
+**The age-standardised gap in the admission rate between the highest and the lowest segment is `r N$gap_2023$text` times in 2023, against `r N$gap_2017$text` in 2017, and the intervals overlap.** Admission rates were highest in the self-paying and non-worker segments every year from 2017 to 2023 (@fig-m-inc and @fig-m-gap). The crude gap ranged from `r N$gap_crude_min$text` to `r N$gap_crude_max$text` times. Estimates of death within 30 days use a few hundred patients or fewer per segment and year, so intervals are wide. The changes in the death rate are therefore not read as trends (@fig-m-mort). Admission and outcome by segment and year are summarised in @tbl-m-tab.
+
+```{r}
+#| label: fig-m-inc
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 5
+# Figure M.1 | First heart-failure admissions per 100,000 adult members by segment, 2017-2023 (crude), one panel per
+# segment, with 95% confidence bands.
+mi <- ist |> select(year, group, n, per100k, per100k_lo, per100k_hi, per100k_agestd, per100k_agestd_lo, per100k_agestd_hi) |>
+  mutate(group = factor(group, levels = c("Non-worker", "Informal self-paying", "Formal-sector employee", "Subsidised, regional", "Subsidised, central"))) |>
+  wcsv("M1_inc_segment_year")
+mlab <- mi |> filter(year %in% c(2017, 2023)) |>
+  mutate(lab = sprintf("%d: %s", year, cit(per100k, per100k_lo, per100k_hi, 0)), y = max(mi$per100k_hi) * ifelse(year == 2017, 1.32, 1.17))
+ggplot(mi, aes(year, per100k, color = group, fill = group)) +
+  annotate("rect", xmin = 2019.5, xmax = 2021.5, ymin = -Inf, ymax = Inf, fill = "grey93") +
+  geom_ribbon(aes(ymin = per100k_lo, ymax = per100k_hi), alpha = .22, color = NA) +
+  geom_line(linewidth = .9) + geom_point(size = 1.4) +
+  geom_text(data = mlab, aes(x = 2016.7, y = y, label = lab), hjust = 0, size = 2.8, color = "black") +
+  facet_wrap(~group, nrow = 1) +
+  scale_color_manual(values = SEGC, guide = "none") + scale_fill_manual(values = SEGC, guide = "none") +
+  scale_x_continuous(breaks = c(2017, 2020, 2023), labels = function(x) paste0("'", substr(x, 3, 4)), limits = c(2016.6, 2023.4)) +
+  scale_y_continuous(limits = c(0, max(mi$per100k_hi) * 1.4)) +
+  labs(title = sprintf("First heart-failure admissions per 100,000 adult members ranged from %.0f to %.0f across segments in 2023; informal self-paying and non-worker members were the two highest every year since 2017, Indonesia JKN",
+                       min(mi$per100k[mi$year == 2023]), max(mi$per100k[mi$year == 2023])),
+       subtitle = "Crude rate per 100,000 adult members with 95% confidence bands; shaded columns = 2020-2021, the pandemic years. Unit: patients over members, both weighted.",
+       x = "Year of discharge", y = "Per 100,000 adult members",
+       caption = oc("Note: denominator = active members aged 18 and over that year. Membership editions cover two years in 2017-2018 and 2019-2020, which steps the denominators of small segments. ",
+                    "95% confidence intervals: svyratio linearisation, weighted.")) +
+  th()
+```
+
+```{r}
+#| label: fig-m-gap
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure M.2 | Highest segment rate over lowest, by year, crude and age-standardised, with delta-method 95% intervals
+# (R/03_outcomes.R section 9c).
+mg <- bind_rows(ist |> distinct(year, gap_crude, gap_crude_lo, gap_crude_hi) |> transmute(year, basis = "Crude", ratio = gap_crude, lo = gap_crude_lo, hi = gap_crude_hi),
+                ist |> distinct(year, gap_agestd, gap_agestd_lo, gap_agestd_hi) |> transmute(year, basis = "Standardised for age", ratio = gap_agestd, lo = gap_agestd_lo, hi = gap_agestd_hi)) |>
+  wcsv("M2_gap_year")
+mgl <- mg |> filter(year %in% c(2017, 2023)) |> mutate(lab = cit(ratio, lo, hi), hj = ifelse(year == 2017, 1.1, -0.1))
+ggplot(mg, aes(year, ratio, color = basis, fill = basis)) +
+  geom_hline(yintercept = 1, color = "grey60") +
+  geom_ribbon(aes(ymin = lo, ymax = hi), alpha = .18, color = NA) +
+  geom_line(linewidth = 1) + geom_point(size = 2) +
+  geom_text(data = mgl, aes(label = lab, hjust = hj), size = 3, show.legend = FALSE) +
+  scale_color_manual(values = c(Crude = "grey55", `Standardised for age` = NAVY), name = NULL) +
+  scale_fill_manual(values = c(Crude = "grey55", `Standardised for age` = NAVY), name = NULL) +
+  scale_x_continuous(breaks = 2017:2023, limits = c(2015.4, 2024.6)) + scale_y_continuous(limits = c(0, max(mg$hi) * 1.05)) +
+  labs(title = sprintf("The age-standardised gap in first heart-failure admissions between segments was %s times in 2017 and %s in 2023; the intervals overlap, Indonesia JKN",
+                       cit(mg$ratio[mg$basis != "Crude" & mg$year == 2017], mg$lo[mg$basis != "Crude" & mg$year == 2017], mg$hi[mg$basis != "Crude" & mg$year == 2017]),
+                       cit(mg$ratio[mg$basis != "Crude" & mg$year == 2023], mg$lo[mg$basis != "Crude" & mg$year == 2023], mg$hi[mg$basis != "Crude" & mg$year == 2023])),
+       subtitle = "Highest segment rate divided by the lowest, each year, with 95% confidence bands; a ratio of 1 is no gap. Unit: segment rates per 100,000 adult members.",
+       x = "Year of discharge", y = "Ratio, highest to lowest",
+       caption = oc(sprintf("Note: age-standardised to adult members 2017-2023 (five bands); highest segment each year after standardisation: %s; lowest: %s. ",
+                            paste(unique(ist$gap_agestd_high), collapse = ", "), paste(unique(ist$gap_agestd_low), collapse = " or ")),
+                    "95% intervals by the delta method on the log ratio of the two segments' rates.")) +
+  th()
+```
+
+```{r}
+#| label: fig-m-mort
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 5
+# Figure M.3 | Death in hospital within 30 days by segment and year, one panel per segment, with 95% confidence bands and
+# the national line dashed (R/03_outcomes.R section 4).
+mm <- OS |> filter(dimension %in% c("segment", "all"), year != "all") |> mutate(year = as.integer(year)) |>
+  select(year, dimension, group, n, mort30, mort30_lo, mort30_hi, surv1, surv1_lo, surv1_hi) |> wcsv("M3_mort30_segment_year")
+ms_ <- mm |> filter(dimension == "segment")
+nat <- mm |> filter(dimension == "all") |> select(year, nat = mort30)
+mml <- ms_ |> filter(year %in% c(2016, 2023)) |>
+  mutate(lab = sprintf("%d: %s", year, cit(mort30, mort30_lo, mort30_hi)), y = max(ms_$mort30_hi) * ifelse(year == 2016, 1.32, 1.17))
+ggplot(ms_, aes(year, mort30, color = group, fill = group)) +
+  geom_ribbon(aes(ymin = mort30_lo, ymax = mort30_hi), alpha = .22, color = NA) +
+  geom_line(data = tidyr::crossing(nat, group = unique(ms_$group)), aes(year, nat), color = "black", linetype = 2, inherit.aes = FALSE) +
+  geom_line(linewidth = .9) + geom_point(size = 1.4) +
+  geom_text(data = mml, aes(x = 2015.7, y = y, label = lab), hjust = 0, size = 2.8, color = "black") +
+  facet_wrap(~group, nrow = 1) +
+  scale_color_manual(values = SEGC, guide = "none") + scale_fill_manual(values = SEGC, guide = "none") +
+  scale_x_continuous(breaks = c(2016, 2019, 2023), labels = function(x) paste0("'", substr(x, 3, 4)), limits = c(2015.6, 2023.4)) +
+  scale_y_continuous(limits = c(0, max(ms_$mort30_hi) * 1.42)) +
+  labs(title = sprintf("30-day death after a first heart-failure admission ranged from %s to %s across segment-years, and the bands overlap the national line (dashed) in almost every year, Indonesia JKN, 2016-2023",
+                       pc1(min(ms_$mort30)), pc1(max(ms_$mort30))),
+       subtitle = "Per cent of first admissions dying in hospital within 30 days, with 95% confidence bands; dashed: all patients.",
+       x = "Year of discharge", y = "Per cent",
+       caption = oc("Note: 2016 includes prevalent patients. Cells under 30 sampled patients are not reported. Read the pooled figures (Figure L.4) for differences between segments. ", CIN)) +
+  th()
+```
+
+## RQ8: How do the heart failure figures compare with the figures for other cardiovascular conditions? {#sec-rq8}
+
+**Heart failure is the most frequent code among the cardiovascular codes of the admission diagnosis in hospital claims, and heart failure carries the lowest survival six years after a first admission.** The sample contains `r N$ctx_hf$text` hospital claims with I50 as the admission diagnosis, against `r N$ctx_i11$text` with I11 and `r N$ctx_i25$text` with I25 (@fig-f-cardiac). Six years after a first admission, survival ranges from `r N$cond_surv_min$text` to `r N$cond_surv_max$text` across five conditions (high blood pressure, coronary heart disease, heart attack, heart failure and stroke), with survival at `r N$km6$text` for heart failure (@fig-j-km-cond). The published curves come from an earlier analysis of the same sample, with one rule applied to every condition.
+
+```{r}
+#| label: fig-f-cardiac
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 5.5
+# Figure | Heart failure in context: FKRTL claims for all chronic cardiovascular codes (I10-I52).
+# Reads A$cardiac_context (ALL members of the sample, not only the HF cohort). Unit: claims, weighted.
+# Bars in red are the report focus (I50, I11, I13); navy bars are the upstream chain.
+ic <- A$cardiac_context |>
+  filter(nchar(icd3) == 3) |>
+  mutate(lab = paste0(icd3, ": ", substr(disease, 1, 42)), lab = fct_reorder(lab, wt)) |>
+  wcsv("F0_cardiac_context")
+ggplot(ic, aes(wt, lab, fill = ifelse(icd3 %in% c("I50", "I11", "I13"), "Heart failure (focus of the paper)", "Upstream chain (HTN/IHD/arrhythmia)"))) +
+  geom_col(width = .7) +
+  geom_text(aes(label = fmt(wt)), hjust = -0.05, size = 2.8, color = NAVY2, fontface = "bold") +
+  scale_fill_manual(values = c("Heart failure (focus of the paper)" = RED, "Upstream chain (HTN/IHD/arrhythmia)" = NAVY), name = NULL) +
+  scale_x_continuous(labels = label_number(scale_cut = cut_short_scale()), expand = expansion(mult = c(0, .18))) +
+  labs(
+    title = "Chronic Cardiovascular Disease Served by JKN, by Code (I10-I52) · Unit: claims (weighted)",
+    subtitle = "Heart failure (I50) is downstream of hypertension (I10), ischaemic heart disease (I20-I25), and arrhythmia (I48); upstream volume is far greater.",
+    x = "Claims (weighted)", y = NULL, caption = CAP
+  ) +
+  th()
+```
+
+```{r}
+#| label: fig-j-km-cond
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 5
+# Figure J.2 | Survival after a first admission for five conditions: published NCD-E-20 estimates (c09), which stop
+# follow-up at a membership lapse as this report does; the heart-failure band and interval are as published.
+kmc <- P_KM |> filter(group %in% names(CND)) |> mutate(cond = CND[group], S = 100 * S, lo = 100 * lo, hi = 100 * hi) |>
+  wcsv("J2_km_conditions")
+ends <- kmc |> filter(time == max(time)) |>
+  mutate(lab = ifelse(group == "hf", sprintf("%s, %s", cond, cit(S, lo, hi)), sprintf("%s, %s", cond, pc1(S))))
+ggplot(kmc, aes(time, S, group = cond)) +
+  geom_rect(data = kmc |> filter(group == "hf"), aes(xmin = time, xmax = pmin(time + 1, 6), ymin = lo, ymax = hi),
+            fill = NAVY, alpha = .18, inherit.aes = FALSE) +
+  geom_step(aes(color = group == "hf", linewidth = group == "hf")) +
+  ggrepel::geom_text_repel(data = ends, aes(label = lab, color = group == "hf"),
+                           nudge_x = .45, hjust = 0, direction = "y", size = 3.3, segment.color = "grey60", min.segment.length = 0) +
+  scale_color_manual(values = c(`TRUE` = NAVY, `FALSE` = "grey55"), guide = "none") +
+  scale_linewidth_manual(values = c(`TRUE` = 1.3, `FALSE` = .7), guide = "none") +
+  scale_x_continuous(breaks = 0:6, limits = c(0, 9.4)) +
+  scale_y_continuous(limits = c(40, 100)) +
+  labs(
+    title = sprintf("Six years after a first admission, survival ranges from %s to %s across five conditions; heart failure is at %s, Indonesia JKN",
+                    pc1(min(ends$S)), pc1(max(ends$S)), pc1(ends$S[ends$group == "hf"])),
+    subtitle = "Per cent alive, by year since the discharge year; shaded: heart failure with its 95% confidence interval. Unit: patients (first admission for the condition), weighted.",
+    x = "Years after the discharge year", y = "Per cent alive",
+    caption = paste("Source: NCD-E-20 Cardiometabolic Care 70-70-70 District Index, published survival estimates (analysis output c09_survival), BPJS Kesehatan Sample Data 2015-2024; a published input, not recomputed here.",
+                    "Note: the published estimates stop follow-up at a membership lapse, as this report does, and equal this report's heart-failure figures at every year (Table J.8b); their interval is computed from the sampled counts and is narrower than the design-based interval of Figure J.1.")
+  ) +
+  th()
+```
+
+**Death within 30 days and readmission differ across the five conditions, and heart failure has the highest readmission within 30 days.** Death in hospital within 30 days ranges from `r N$cond_m30_min$text` to `r N$cond_m30_max$text` across the five conditions, with heart failure at `r N$m30_first$text` (@fig-j-m30). Readmission within 30 days ranges from `r N$cond_re30_min$text` to `r N$cond_re30_max$text`, with heart failure at `r N$re30_first$text` (@fig-j-readmit). Age and the mix of patients reaching a hospital bed vary by condition, so the comparison describes patients admitted under JKN rather than the clinical course of the diseases.
+
+```{r}
+#| label: fig-j-m30
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 12
+#| fig-height: 4.8
+# Figure J.3 | Death in hospital within 30 days: heart failure against four other conditions (published engine
+# output; the heart-failure bar is identical to this report's own figure, Table J.8, and carries this report's
+# 95% confidence interval), and heart failure by age band with intervals.
+m30c <- P_ENG |> filter(dimension == "all", year == "all", condition %in% names(CND)) |>
+  transmute(cond = CND[condition], hf = condition == "hf", mort30,
+            lo = ifelse(hf, OA$mort30_lo, NA), hi = ifelse(hf, OA$mort30_hi, NA)) |> arrange(mort30) |> wcsv("J3_mort30_conditions")
+m30a <- OS |> filter(dimension == "age", year == "all") |> mutate(group = factor(group, levels = rev(AGE5))) |>
+  transmute(group, n, mort30, lo = mort30_lo, hi = mort30_hi) |> wcsv("J3b_mort30_age")
+pa <- ggplot(m30c, aes(mort30, reorder(cond, mort30), fill = hf)) +
+  geom_col(width = .65) + geom_errorbar(aes(xmin = lo, xmax = hi), width = .25, orientation = "y", na.rm = TRUE) +
+  geom_text(aes(x = coalesce(hi, mort30), label = cit(mort30, lo, hi)), hjust = -.1, size = 3.1) +
+  scale_fill_manual(values = c(`TRUE` = NAVY, `FALSE` = "grey65"), guide = "none") +
+  scale_x_continuous(limits = c(0, max(m30c$mort30) * 1.45), expand = expansion(mult = c(0, 0))) +
+  labs(title = "By condition", x = "Per cent of first admissions", y = NULL) + th()
+pb <- ggplot(m30a, aes(mort30, group)) +
+  geom_col(width = .65, fill = NAVY) + geom_errorbar(aes(xmin = lo, xmax = hi), width = .25, orientation = "y") +
+  geom_text(aes(x = hi, label = cit(mort30, lo, hi)), hjust = -.1, size = 3.1) +
+  scale_x_continuous(limits = c(0, max(m30a$hi) * 1.7), expand = expansion(mult = c(0, 0))) +
+  labs(title = "Heart failure, by age at admission", x = "Per cent of first admissions", y = NULL) + th()
+(pa | pb) + plot_annotation(
+  title = wrp(n = 110, sprintf("Death in hospital within 30 days of a first admission ranges from %s to %s across five conditions; for heart failure it rises from %s to %s with age, Indonesia JKN, 2016-2023",
+                  pc1(min(m30c$mort30)), pc1(max(m30c$mort30)), pc1(min(m30a$mort30)), pc1(max(m30a$mort30)))),
+  caption = wrp(n = 160, paste("Source: left, cardiovascular outcome engine (c11_cv_outcomes_equity.py), a published input for the comparison; right, this report (R/03_outcomes.R). BPJS Kesehatan Sample Data 2015-2024, weighted by PSTV15.",
+                   "Note: unit = patients with a first admission for the condition; deaths recorded in hospital (FKL14 = 3) with a stay of 30 days or less, a floor on 30-day mortality; not age-standardised.",
+                   "Bars for heart failure carry 95% confidence intervals from the survey design, weighted; the published analysis gives no interval for the other conditions.")),
+  theme = th())
+```
+
+```{r}
+#| label: fig-j-readmit
+#| fig-cap: !expr cap_fig()
+#| eval.after: fig.cap
+#| fig-width: 11
+#| fig-height: 4.6
+# Figure J.4 | Readmission after a live discharge, five conditions (published engine output; heart failure identical
+# to this report's own figure, Table J.8, with this report's 95% confidence interval).
+rc <- P_ENG |> filter(dimension == "all", year == "all", condition %in% names(CND)) |>
+  transmute(cond = CND[condition], hf = condition == "hf", `Any cause, 30 days` = re30, `Same condition, 90 days` = re90_same) |>
+  pivot_longer(3:4, names_to = "measure", values_to = "pct") |>
+  mutate(lo = ifelse(hf, ifelse(measure == "Any cause, 30 days", OA$re30_lo, OA$re90_same_lo), NA),
+         hi = ifelse(hf, ifelse(measure == "Any cause, 30 days", OA$re30_hi, OA$re90_same_hi), NA)) |> wcsv("J4_readmit_conditions")
+ggplot(rc, aes(pct, reorder(cond, pct), fill = measure)) +
+  geom_col(position = position_dodge(.75), width = .7) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), position = position_dodge(.75), width = .3, orientation = "y", na.rm = TRUE) +
+  geom_text(aes(x = coalesce(hi, pct), label = cit(pct, lo, hi)), position = position_dodge(.75), hjust = -.12, size = 3.0) +
+  scale_fill_manual(values = c(`Any cause, 30 days` = NAVY, `Same condition, 90 days` = AMBER), name = NULL) +
+  scale_x_continuous(limits = c(0, max(rc$pct) * 1.45), expand = expansion(mult = c(0, 0))) +
+  labs(title = sprintf("Readmission within 30 days ranges from %s to %s across five conditions; heart failure is at %s, Indonesia JKN, 2016-2023",
+                       pc1(min(rc$pct[rc$measure == "Any cause, 30 days"])), pc1(max(rc$pct[rc$measure == "Any cause, 30 days"])), pc1(OA$re30)),
+       subtitle = "Per cent of patients discharged alive from a first admission for the condition; heart failure with its 95% confidence interval. Unit: patients, weighted.",
+       x = "Per cent of patients discharged alive", y = NULL,
+       caption = paste("Source: cardiovascular outcome engine (c11_cv_outcomes_equity.py), a published input; BPJS Kesehatan Sample Data 2015-2024, weighted by PSTV15.",
+                       "Note: a readmission is any later inpatient episode starting within the window; the same-condition measure requires the same diagnosis group. Patients who die in hospital are outside the denominator.",
+                       "Heart failure: 95% confidence intervals from the survey design, weighted; none is published for the other conditions.")) +
+  th()
+```

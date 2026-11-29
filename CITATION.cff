@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Heart Failure in Indonesia’s National Health Insurance (JKN), 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/17/"
+repository-code: "https://github.com/arc-idn/wp-017-heart-failure"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Non-Communicable Diseases"
+abstract: "Heart failure is a chronic condition with frequent hospital admissions and early death. Drug therapy, dose titration and regular monitoring aim to prevent another admission (McDonagh et al., 2021). The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), is the world’s largest single-payer scheme (Agustina et al., 2019). Little is known from JKN claims about the number of people served for heart failure, patterns of outpatient and hospital care, outcomes after admission, claims costs or equality of care. The analysis described heart failure in JKN claims from 2015 to 2024. Eight questions covered how many patients JKN served and how the number changed, who the patients were, how patients reached hospital, what care patients received, what happened after a first admission, spending, equality and comparison with other cardiovascular conditions."
+keywords:
+  - "JKN Services"
+  - "heart failure"
+  - "readmission"
+  - "cardiology"
+  - "JKN"
+  - "cost"
+  - "survival"
+  - "equity"
+preferred-citation:
+  type: report
+  title: "Heart Failure in Indonesia’s National Health Insurance (JKN), 2015-2024"
+  authors:
+    - name: "ARC Research Center, Non-Communicable Diseases"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "17"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/17/"
+  license: CC-BY-4.0

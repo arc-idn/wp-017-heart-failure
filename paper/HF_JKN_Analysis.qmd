@@ -1,0 +1,128 @@
+---
+title: "Heart Failure in Indonesia's National Health Insurance (JKN), 2015-2024"
+subtitle: "How many people JKN serves for heart failure, how patients use outpatient and hospital care, what happens after an admission, what the claims cost and whether care is equal"
+author: "ARC Research Center, Non-Communicable Diseases"
+date: "2026-11-26"
+date-format: "[Edition 10,] D MMMM YYYY"
+pagetitle: "Heart failure in Indonesia's National Health Insurance (JKN), 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Heart failure in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open "NCD-E-06.Rproj" (in the parent folder) in RStudio.
+  2. Open this file, analysis/HF_JKN_Analysis.qmd, and press Render (or run quarto render HF_JKN_Analysis.qmd in the analysis folder).
+     Output: analysis/HF_JKN_Analysis.html. The numbers behind every exhibit go to analysis/outputs/tables/, one workbook of them to
+     analysis/outputs/HF_JKN_tables.xlsx, and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render takes about five minutes and needs no database and no password.
+  The paper reads the raw rows that were copied once from the BPJS Kesehatan sample into analysis/data/ (R/00_extract.R and R/00b_extract_outcomes.R,
+  optional, need database read access and are run by an authorised person). Cleaning and every table are computed in R at each render.
+
+FLOW
+  data/fkrtl_hf_candidates.rds, fkrtl_cohort_dx.rds, fkrtl_icd3.rds, fktp_icd3.rds, member_cohort.rds, pop_latest*.rds, member_faskes_geo.rds   raw rows and
+                                               reference counts of the sample (candidate claims, diagnoses of the candidate patients, membership)
+  data/fkrtl_cohort_claims.rds, fktp_cohort_visits.rds, member_cohort_status.rds, members_by_year.rds   rows for the outcome chapters (R/00b_extract_outcomes.R)
+  data/published_inputs/                       published tables of the national cardiovascular analyses, read as comparison
+  R/01_clean.R, 02_tables.R                    case definition, cleaning, demographics; tables of the chapters on burden, care and spending (list A)
+  R/03_outcomes.R, 11_pathway.R, 12_followup.R outcomes after a first admission, route into care, primary care before the admission, follow-up (lists O, P, FU)
+  R/20_setup.R                                 packages, options, ARC style (R/arc_style.R)
+  R/21_load.R, 22_house.R                      lists A, O, P, FU, chart colours and number formats; charts without a title of their own, English labels
+  R/23_outcome_helpers.R, 24_prep.R            helpers of the outcome chapters and objects that several exhibits share
+  R/25_text_helpers.R, 26_numbers.R            number register of the text, table helper; every number quoted in the text, registered once
+  R/27_framework.R, 28_workbook.R, 29_revisions.R   the conceptual diagram; the companion workbook; rows of the revision history
+  sections/*.qmd                               the chapters of the paper
+  references.bib, R/apa.csl                    the sources and their style
+  outputs/                                     everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the document), then runs
+# the steps of the paper in order. Reads data/ and R/; writes outputs/.
+stopifnot(file.exists("HF_JKN_Analysis.qmd"))
+source(file.path("R", "20_setup.R"))             # step 20: packages, options, ARC style
+source(file.path("R", "21_load.R"))              # step 21: lists A, O, P and FU, companion-table writer, colours
+source(file.path("R", "22_house.R"))             # step 22: charts without a title of their own, English labels, captions
+source(file.path("R", "23_outcome_helpers.R"))   # step 23: helpers of the outcome chapters
+source(file.path("R", "24_prep.R"))              # step 24: objects that several exhibits share
+source(file.path("R", "25_text_helpers.R"))      # step 25: number register, table helper, run information
+source(file.path("R", "26_numbers.R"))           # step 26: every number quoted in the text, registered once
+source(file.path("R", "27_framework.R"))         # step 27: the conceptual diagram
+source(file.path("R", "28_workbook.R"))          # step 28: companion workbook
+.bib <- sub("^@[a-z]+\\{(.*),$", "\\1", grep("^@[a-z]+\\{", readLines("references.bib", warn = FALSE), value = TRUE))     # sources cited in the text
+.txt <- paste(unlist(lapply(c("HF_JKN_Analysis.qmd", list.files("sections", full.names = TRUE)), readLines, warn = FALSE)), collapse = " ")
+N_REFS <- sum(vapply(.bib, function(k) grepl(paste0("@", k, "\\b"), .txt), logical(1)))
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 10, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Non-Communicable Diseases.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Heart failure is a chronic condition with frequent hospital admissions and early death. Drug therapy, dose titration and regular monitoring aim to prevent another admission [@mcdonagh2021]. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), is the world's largest single-payer scheme [@agustina2019]. Little is known from JKN claims about the number of people served for heart failure, patterns of outpatient and hospital care, outcomes after admission, claims costs or equality of care. The analysis described heart failure in JKN claims from 2015 to 2024. Eight questions covered how many patients JKN served and how the number changed, who the patients were, how patients reached hospital, what care patients received, what happened after a first admission, spending, equality and comparison with other cardiovascular conditions.
+
+**Methods.** The analysis used the regular sample of BPJS Kesehatan Sample Data, a one per cent sample of households. The sample included `r N$n_pts$text` patients with `r N$n_claims$text` hospital claims coded I50 or hypertensive heart disease with heart failure (ICD-10), weighted to the national projection. Outcomes after a first admission, the route into care and admission rates came from raw claims and membership rows in the sample. The 95% confidence intervals account for the survey design. Spending was the verified amount of hospital claims. The descriptive analysis compares the exhibits with seven hypotheses.
+
+**Findings.** The weighted number of patients served rose from `r N$y2017$text` in 2017 to `r N$y2024$text` in 2024 after a fall of `r N$fall_2020$text` in 2020, and the served rate rose from `r N$rate2017$text` to `r N$rate2024$text` per 100,000 members. Of the patients, `r N$age_55_74$text` are aged 55 to 74, and `r N$cov_out$text` appear in hospital outpatient care only. Death in hospital ends `r N$cfr_all$text` of the inpatient episodes, `r N$km1$text` of the adults with a first admission were alive one year after the discharge year and `r N$km6$text` six years after, and `r N$re30$text` were readmitted within 30 days and `r N$re365$text` within one year. Of the patients discharged alive, `r N$fu_any$text` had an outpatient visit within 30 days, `r N$fu_fktp_only$text` in primary care alone. The verified amount of hospital claims reached IDR `r N$cost24$text` trillion in 2024, with `r N$cost_inp_share$text` for inpatient claims and the highest 5% of patients accounting for `r N$par5$text` of the amount. The served rate is `r N$seg_nonworker$text` per 100,000 members in the non-worker segment and `r N$seg_apbd$text` in the regionally subsidised segment.
+
+**Interpretation.** **JKN serves a fast-growing number of patients for heart failure, mostly in hospital outpatient care. Patients admitted to hospital often die or return to hospital, while a quarter of first admissions follow a year with no primary care.** The number served is a lower bound on the burden because people managed in primary care or never diagnosed leave no hospital claim. Death in hospital is a lower bound on death after a diagnosis. Claims lack ejection fraction, drug dose and date of death. Recorded survival is an upper bound because the death record is incomplete in the early years. The admission diagnosis is empty in the claims of 2015 and 2016, so the early counts are lower bounds. Four indicators would show whether care improves: readmission within 30 days and one year by segment and island group, the share of discharged patients seen within 30 days, the share of first admissions that follow a year with no primary care, and death in hospital within 30 days by age and severity.
+
+**Keywords:** heart failure; national health insurance; claims data; readmission; survival; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p07_results_b.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.6 Revision history {#sec-appendix-revisions .unnumbered}
+
+**The paper is revised in numbered editions, and the table lists what changed in each edition.** The numbers of figures and tables in the rows of the earlier editions are the numbers of those editions (Appendix A.4).
+
+```{r}
+#| label: revision-history
+#| results: asis
+#| echo: false
+# Revision history table. Editions 1 to 7 are as published; the rows of editions 8 and 9 list the changes of the text. Reads R/29_revisions.R; writes nothing.
+source(file.path("R", "29_revisions.R"))
+cat(paste(c("| Edition | Date | What changed |", "|---|---|---|", ROWS_OLD, row8, row9, row10), collapse = "\n"), "\n")
+```
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook (outputs/HF_JKN_tables.xlsx).
+write_numbers()
+write_workbook()
+```

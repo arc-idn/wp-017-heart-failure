@@ -1,0 +1,49 @@
+# Discussion {#sec-discussion}
+
+## Principal findings {#sec-principal}
+
+**JKN serves a fast-growing number of patients for heart failure, mostly in hospital outpatient care, and admitted patients often die or return to hospital.** The weighted number of patients rose `r N$fold_24_17$text`-fold from 2017 to 2024 after falling in 2020 and 2021. The rate per 100,000 members rose from `r N$rate2017$text` to `r N$rate2024$text`. Outpatient claims account for `r N$rj_share$text` of the claims, and `r N$cov_out$text` of the patients appear only in outpatient care. Among adults with a first admission, recorded survival was `r N$km1$text` one year after the discharge year and `r N$km6$text` six years after. Of the patients discharged alive, `r N$re365$text` were readmitted within a year. The verified amount reached IDR `r N$cost24$text` trillion in 2024, with inpatient claims accounting for `r N$cost_inp_share$text` of the amount. The served rate per 100,000 members is `r N$seg_nonworker$text` in the non-worker segment and `r N$seg_apbd$text` in the regionally subsidised segment.
+
+## Reading the hypotheses {#sec-hypotheses-read}
+
+**The data agree with all seven hypotheses, while the exceptions mark where the claims are weakest.** @tbl-hypotheses-read compares each hypothesis with the evidence.
+
+```{r}
+#| label: tbl-hypotheses-read
+#| tbl-cap: "The hypotheses read against the evidence of the paper"
+# Table of the hypotheses read against the findings. Reads the register of numbers (R/26_numbers.R).
+tab(data.frame(
+  Hypothesis = c("H1. Number served moves with access and disruption", "H2. Outpatient care dominates; primary care records few cases",
+                 "H3. Short stays; death rises with age and severity; readmission and death after discharge are frequent",
+                 "H4. The first month after discharge shows whether patients return", "H5. Spending concentrates in inpatient care and in few patients",
+                 "H6. Care is unequal by segment and place", "H7. Patients carry the conditions that lead to heart failure"),
+  `What the evidence shows` = c(
+    paste0("Patients rose ", N$fold_24_17$text, "-fold against ", N$mem_fold$text, "-fold for membership; falls of ", N$fall_2020$text, " in 2020 and ", N$fall_2021$text, " in 2021"),
+    paste0("Outpatient claims ", N$rj_share$text, " of claims; ", N$cov_out$text, " of patients outpatient only; ", N$n_fktp_hf$text, " primary-care contacts against ", N$n_fktp_card$text, " for the wider group"),
+    paste0("Median stay ", N$los_med$text, " days; death in hospital ", N$cfr_all$text, ", ", N$cfr_4054$text, " at 40 to 54 and ", N$cfr_75$text, " at 75 and older; readmission ", N$re30$text, " within 30 days and ", N$re365$text, " within one year; ", N$km6$text, " alive six years on"),
+    paste0(N$fu_any$text, " seen as outpatients within 30 days; ", N$fu_hosp_only$text, " at the hospital clinic only and ", N$fu_fktp_only$text, " in primary care only"),
+    paste0(N$cost_inp_share$text, " of the amount in inpatient care; the highest 5% of patients carry ", N$par5$text),
+    paste0("Served rate ", N$seg_nonworker$text, " against ", N$seg_apbd$text, " per 100,000 by segment; ", N$is_java$text, " against ", N$is_mp$text, " by island group"),
+    paste0("Hypertension ", N$co_ht$text, ", ischaemic heart disease ", N$co_ihd$text, ", three or more chain conditions ", N$cc_3plus$text)),
+  `Reading` = c("Agrees", "Agrees", "Agrees; death and survival are lower and upper bounds", "Agrees; the claims show the visit and not what happened in it",
+                "Agrees", "Agrees for the subsidised segments and the islands; need and access cannot be separated", "Agrees; conditions are read from all claims and are lower bounds"),
+  check.names = FALSE))
+```
+
+*Note.* Each reading describes an association in claims. *Source:* this study.
+
+## Comparison with other studies {#sec-comparison}
+
+**The readmission and survival figures use different bases from figures in studies abroad, so the paper does not rank Indonesia against those studies.** Among adults discharged alive after a first admission in JKN, readmission within 30 days was `r N$re30$text`, compared with `r N$dh_readm$text` in a study of United States Medicare fee-for-service claims [@dharmarajan2013]. The Medicare figure counts every hospitalisation of beneficiaries aged 65 and older; the JKN figure counts admissions paid by JKN after a first admission. Recorded survival one year after the discharge year was `r N$km1$text`. The registry of secondary-care centres in Asia reported one-year death of `r N$asian_sea$text` in Southeast Asia [@macdonald2020]. The registry recruited patients with symptomatic heart failure in clinics and wards. The JKN cohort includes every adult at a first admission, including adults who die in hospital. The fall in the number of patients in 2020 and 2021 agrees in direction with declines in acute cardiovascular hospitalisations in the United States and cardiovascular claims in Indonesia [@bhatt2020; @nugraheni2023].
+
+**The number of patients rose more from 2022 to 2024 than membership did, and the claims cannot explain the rise.** The weighted number of patients rose from `r N$y2021$text` in 2021 to `r N$y2024$text` in 2024, reaching `r N$fold_24_21$text` times the earlier count. Membership rose by a much smaller factor. The rise may reflect more patients reaching hospital, more complete diagnosis coding, or a change in the claims entering the sample. No variable in the data distinguishes among the explanations.
+
+## Limitations {#sec-held}
+
+**The main limits are the case definition, the completeness of the death record, and the use of package descriptions to identify intensive care and devices.** A case is a hospital claim with a heart failure code. The code has not been checked against the hospital record in the sample [@saczynski2012]. The death record in the membership file is incomplete in the early years, so recorded survival is an upper bound and early cohorts are overstated. The analysis identifies intensive care, catheterisation and devices from payment package descriptions, so the estimates are lower bounds. The admission diagnosis is empty in the claims of 2015 and 2016 and in part of the claims of 2017 and 2018. Therefore, the counts of 2015 and 2016 are lower bounds, while the counts of 2017 and 2018 may be lower bounds. Missing diagnoses may overstate growth from 2017. Patients on the affected claims appear in the membership file, and the limit is the empty admission diagnosis (Appendix A.2).
+
+**The rates by province, segment and island group are cumulative proportions over ten years, and the weighted members of the sample exceed the DJSN total.** Annual rates use the DJSN total as the denominator, while group rates use weighted members of the sample. The denominators are not comparable, so the rates remain separate. Readmission per inpatient episode under the case definition and readmission per patient after a first admission answer different questions, so the paper names the measure used.
+
+## Implications for JKN and for monitoring {#sec-implications}
+
+**The claims support four measures for monitoring heart failure care in JKN.** The first measure tracks readmission within 30 days and within one year after a first admission, by membership segment and island group. The second measures the share of discharged patients seen within 30 days at a hospital clinic or in primary care, alongside readmission. The third is the share of first admissions preceded by a year with no primary care; that share is a quarter of the admissions at present. The fourth is death in hospital within 30 days by age group and package severity, with an explicit case rule. In randomised trials, transitional care services such as nurse home visits and disease management clinics lowered readmission and death [@vanspall2017]. Primary care alone sees `r N$fu_fktp_only$text` of patients in the first month after discharge, so the second measure would show whether a change in follow-up reaches patients. Interpreting each measure as an indicator of quality of care requires the clinical and dispensing data in @sec-data-required.

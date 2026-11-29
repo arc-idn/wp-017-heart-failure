@@ -1,0 +1,73 @@
+# Methods {#sec-methods}
+
+## Weights, rates and denominators {#sec-units}
+
+**Population figures are weighted national projections, shown alongside sample counts.** The analysis applies the sample membership weight (PSTV15) to each patient. PSTV15 projects the one per cent sample to the national membership. Weighted sample membership exceeds the DJSN national total, so projected counts are indicative. Annual rates divide weighted patients by DJSN national membership. Rates by province, segment and island group divide weighted patients by weighted members of the same group in the sample. The group rates are cumulative proportions over the ten years of the series, not annual rates.
+
+**The chapters on admissions by segment use active adult members as the denominator.** The annual admission rate counts first admissions per 100,000 active adult members. The paper shows the rate pooled over 2017 to 2023 or by year. Both the crude rate and the rate directly standardised to the age structure of all adult member-years across five age bands are shown.
+
+## Outcomes {#sec-outcomes}
+
+**The outcomes follow the eight questions.** Patients served and the rate per 100,000 members answer the first question. The second uses age, sex, membership segment, ward class and province. The share of patients and the representation index compare each group's representation among patients and among all members. The third question uses primary-care contacts, the referral field, the route into the first admission and primary care in the year before admission. The fourth uses care level, package severity (field FKL23), length of stay, hospital class, other diagnoses, outpatient intensity and intensive care recorded in the package description. The fifth uses death in hospital, death within 30 days of the stay, survival after the discharge year, readmission and the first contact after discharge. The sixth, seventh and eighth questions use spending, equity measures and the published figures for the other conditions, respectively.
+
+**The paper reports two separate measures of death in hospital.** The case fatality rate is the share of inpatient episodes with death as the discharge status (FKL14 equal to 3). Death within 30 days counts deaths with the same discharge status in stays of 30 days or less. Both measures count only deaths in hospital, so both are lower bounds on death after a diagnosis. Survival after a first admission uses the year of death in the membership file, making recorded survival an upper bound. The Kaplan-Meier estimate counts time in calendar years after the discharge year.
+
+**The paper measures readmission per episode and per patient.** The burden chapters count a new admission for the same patient within 30 or 90 days after discharge when both the inpatient episode and the new admission meet the case definition. For the chapters on first admissions, readmission counts any later inpatient stay within 30 days or one year after a live discharge from a first admission. Both measures count admissions paid by JKN only.
+
+**The analysis identifies intensive care, catheterisation and devices from the payment package description.** The description identifies intensive care by name. The same rule applies to cardiac catheterisation, a pacemaker, a resynchronisation device or a defibrillator. The method counts only episodes whose package names the procedure, so the counts are lower bounds. The paper reports the small counts of intensive care, catheterisation and devices without interpretation.
+
+## Spending {#sec-spending-methods}
+
+**Spending is the verified amount of the hospital claim (field FKL48), multiplied by the patient weight and expressed in billions of rupiah.** The calculation excludes claims with a missing or zero amount. Capitation pays for primary care, and primary care has no claim amount, so the spending measure excludes primary care.
+
+## Equity measures {#sec-equity-methods}
+
+**The paper assesses equity with five measures.** The served rate by segment, island group and province divides weighted patients by weighted members of the same group. The representation index divides a group's share among patients by the group's share among all members. The gradient test uses the chi-square statistic for segment and whether patients were ever admitted, with Cramer's V. The concentration index ranks the segments from poorest to richest in a fixed order [@wagstaff1991]. The inverse care law compares the served rate of the self-paying segment with the mean rate of the two subsidised segments [@hart1971]. The membership segment is the nearest measure of socioeconomic position in the claims. Wealth is not recorded.
+
+## Inference and assumptions {#sec-inference}
+
+**The chapters on the period after a first admission and on admission rates report 95% confidence intervals from the survey design.** The analysis treats the sample as a one-stage design with the membership weight. The intervals follow methods for complex survey samples [@lumley2004]. Shares use logit intervals, and rates use ratio linearisation of weighted patients over weighted members. Survival uses the weighted Kaplan-Meier estimate with log-log intervals. The earlier chapters report counts and rates without intervals because the analysis did not compute intervals for the exhibits.
+
+@tbl-assumptions lists the assumptions and explains how each affects interpretation of the results.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions of the analysis and their consequence for reading the results"
+# Table of the assumptions of the analysis. Reads nothing from the data.
+tab(data.frame(
+  Assumption = c("A hospital claim with a code for heart failure stands for a patient with heart failure",
+                 "The weight PSTV15 projects the sample to the national level",
+                 "Spending is the verified amount of hospital claims",
+                 "Death in hospital stands for death of a patient with heart failure",
+                 "Recorded survival stands for survival",
+                 "The membership segment stands for socioeconomic position",
+                 "A rate per member stands for access to care",
+                 "Package descriptions stand for procedures and intensive care"),
+  `Reason and limit` = c(
+    "The code appears on the claim of the stay or the visit; a wrong or missing code makes the count a lower bound or an over-count in unknown directions, and no validation against the hospital record exists for the sample",
+    "Weighted members exceed the DJSN total of members, so projected counts are indicative and the annual rates use the DJSN total",
+    "Primary care has no claim amount and medicines under capitation are not visible, so spending is a lower bound on the cost of care",
+    "Deaths before arrival and after discharge are not in the claims, so the measure is a lower bound",
+    "A death reaches the membership file in part, so survival is an upper bound, and the record is less complete for some segments",
+    "Segment is the patient type of the scheme and the nearest measure in the claims; wealth is not recorded",
+    "A lower rate may reflect lower need, later arrival or fewer hospitals within reach, and claims cannot separate these",
+    "Only packages that name the procedure are counted, so the counts are lower bounds"),
+  `Consequence for reading` = c(
+    "Counts describe patients served, not all people with heart failure",
+    "Rates by province and segment are shares within the sample",
+    "Spending describes hospital claims only",
+    "Death within 30 days is reported as a lower bound",
+    "Survival gaps between segments are read together with the completeness of the death record",
+    "Gaps between segments are not read as gaps in wealth",
+    "A lower rate is described as lower use, not as an access failure",
+    "Intensive care, catheterisation and devices are lower bounds and are not interpreted"),
+  check.names = FALSE))
+```
+
+*Note.* The chapters on outcomes and admission rates use intervals from the survey design. *Source:* this study.
+
+## Case definition: a check on the choice {#sec-case-check}
+
+**The case definition adds claims whose only code for heart failure is a secondary diagnosis, and those claims carry a different death rate.** For each group defined by where the code appears, @tbl-s-path counts claims and inpatient episodes and reports the death rate. Among inpatient episodes, the death rate is `r N$cfr_prim$text` for heart failure as the main diagnosis (`r N$n_prim$text` episodes) and `r N$cfr_sdx$text` for the code in a secondary diagnosis only (`r N$n_sdx$text` episodes). The combined rate of the first chapters (`r N$cfr_all$text`) therefore mixes two groups. The paper reports both rates when discussing the death rate.
+
+**The paper retains the case definition and quantifies the main gap in the appendix.** The admission diagnosis is empty in every claim of 2015 and 2016 and in `r N$emp_2017$text` of the claims of 2017 and `r N$emp_2018$text` of 2018, so the definition identifies only claims with the code in a secondary diagnosis in those years. Appendix A.2 reports the count of patients under a rule that reads the next filled diagnosis field when the admission diagnosis is empty. The paper retains the case definition because the institute's other analyses use the same cohort.

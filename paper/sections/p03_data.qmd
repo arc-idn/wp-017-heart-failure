@@ -1,0 +1,141 @@
+# Data {#sec-data}
+
+## Sources {#sec-sources}
+
+The paper uses data on patients, claims, membership and weights from the regular sample of the BPJS Kesehatan Sample Data (@tbl-sources). The regular sample is a one per cent sample of households drawn from all JKN members. The same households appear each year, so the sample can describe trends over time and rates per member. Published tables from two earlier analyses of the same sample compare heart failure with other cardiovascular conditions.
+
+```{r}
+#| label: tbl-sources
+#| tbl-cap: "Data sources"
+# Table of the data sources, what each holds and how the paper uses it. Reads the register of numbers (R/26_numbers.R).
+tab(data.frame(
+  Source = c("Hospital (FKRTL) claims of candidate patients", "Diagnoses of the candidate patients", "Primary-care (FKTP) claims", "Membership of JKN, regular sample",
+             "National JKN membership 2015-2024 (DJSN)", "Published tables of the national cardiovascular analyses"),
+  `Content` = c(paste0(N$n_cand$text, " hospital claims, 2015-2024, with a code for heart failure or hypertensive heart disease in a diagnosis field, with the claimed and the verified amount"),
+                paste0(N$n_dxrows$text, " diagnosis rows of the claims of the patients, for the other conditions"),
+                "Counts of primary-care claims by diagnosis code, and the dates of the primary-care visits of the patients",
+                paste0(N$n_member_rows$text, " membership rows, with year of birth, sex, segment, province and the year of death"),
+                "One total of members for each year",
+                "Survival, death, readmission and patient flow for five cardiovascular conditions"),
+  `How it is used` = c("Patients and claims per year, groups, geography, hospital care, spending, outcomes after a first admission, route into care",
+                       "Other conditions of the patients",
+                       "Primary-care contacts coded as heart failure and primary care before the admission",
+                       "Demographics of patients, the comparison population and the denominators of rates",
+                       "Denominator of the rate per 100,000 members",
+                       "Comparison conditions in the outcome figures"),
+  check.names = FALSE))
+```
+
+*Note.* Rows are sample records and are not weighted. The rows are raw claims and membership records from the sample, and every result in the paper is computed from those records. *Source:* this study.
+
+## Cohort and case definition {#sec-cohort}
+
+**A heart failure patient is a member of the regular sample with at least one hospital claim recording heart failure.** The tenth revision of the International Classification of Diseases specifies I50 for heart failure and I11.0, I13.0 and I13.2 for hypertensive heart diseases with heart failure. A claim qualifies if the admission diagnosis (field FKL15A) starts with I50, if the secondary diagnoses (field SDX) include I50, I11.0, I13.0 or I13.2, or if the admission diagnosis is I11 or I13 and the secondary diagnoses include I50. The admission diagnosis contains three characters, so I11.0 and I13 can be recognised only in the secondary diagnoses. The definition excludes claims linked to heart failure only through a follow-up contact (code Z09). The analysis assigns one subtype per patient in the order systolic (I50.0), diastolic (I50.1), hypertensive (I11 or I13) and unspecified (I50.9). Without ejection fraction in the three-character code, the subtypes are approximate. The wider group of cardiovascular codes from I10 to I52 serves only as context (@fig-f-cardiac).
+
+**The cohort of patients includes `r N$n_pts$text` members with `r N$n_claims$text` claims between 2015 and 2024.** @tbl-f-cohort shows the steps from claims to the cohort of patients and the weighted national projection. In the extract, the admission diagnosis is empty in every claim from 2015 and 2016, in `r N$emp_2017$text` of claims from 2017 and in `r N$emp_2018$text` of claims from 2018, so any claim with an empty admission diagnosis qualifies only through the secondary diagnoses. The counts for 2015 and 2016 are therefore lower bounds, and the counts for 2017 and 2018 may be lower bounds. The paper interprets trends from 2017 with the same limitation (@sec-case-check).
+
+```{r}
+#| label: tbl-f-cohort
+#| tbl-cap: !expr 'cap_tbl("**Table F.0: Construction of the JKN-Served Heart Failure Cohort** · _Unit: Patients/claims_", "_BPJS regular sample 2015-2024, FKRTL_")'
+# Table F.0 | How the cohort was built: claims -> unique patients -> weighted national projection.
+# Reads A$cohort (one row, made in 02_tables.R). Writes outputs/tables/F0_cohort.csv.
+co <- A$cohort
+flow <- data.frame(
+  Indicator = c(
+    "FKRTL heart failure claims (I50/I11.0/I13 in FKL15A or SDX)", "Unique patients (sample)",
+    "Unique patients (weighted, national projection)", "Patients ever hospitalised / decompensated (%)",
+    "Patients with systolic HF / I50.0 (%)", "Patients with hypertensive HF / I11-I13 (%)"
+  ),
+  Value = c(fmt(co$rows), fmt(co$raw_pt), fmt(co$wt_pt), pc1(co$pct_ever_inpatient), pc1(co$pct_systolic), pc1(co$pct_htnhd))
+) |> wcsv("F0_cohort")
+gt_en(flow) |>
+  tab_source_note(gt::md(CAP)) |>
+  gfmt()
+```
+
+**The paper counts three distinct units, and each exhibit names the unit used.** For burden, demographics, geography and equity, the paper counts patients as unique persons, once each. For volume of use, spending and diagnoses, the paper counts claims per service, so one patient may contribute many claims. Each inpatient episode comprises the claims for one hospital stay and is the unit for length of stay, severity, death in hospital and readmission.
+
+**The chapters on outcomes use a narrower cohort of first admissions.** The outcome cohort comprises adults aged 18 years and over whose first inpatient episode since 2015 had heart failure as the admission diagnosis (FKL15A or FKL16). Discharges occurred from 2016 to 2023, and follow-up continued to 2024. The cohort includes `r N$n_k_cohort$text` patients, representing `r N$n_k_wt$text` members after weighting. Requiring heart failure as the reason for admission makes the outcome cohort narrower than the cohort of patients served. Each exhibit names the outcome cohort (@tbl-j-def).
+
+## What the data checks found {#sec-data-checks}
+
+**The sample reproduces the figures of the earlier national cardiovascular analyses.** The first-admission cohort matches every shared cell in the national cardiovascular outcome analysis and the Cardiometabolic Care analysis, except for two rules named in @tbl-j-xcheck.
+
+```{r}
+#| label: tbl-j-xcheck
+#| tbl-cap: !expr 'cap_tbl("**Table J.8: Heart-failure figures in this report and in the shared analyses**", NULL)'
+# Tables J.8 and J.8b | This report against the published figures for the same quantities (R/03_outcomes.R section 9h).
+gt_en(O$xcheck |> transmute(Measure = measure, `This report` = this_report, Published = published, Difference = difference,
+                             Source = source, Explanation = explanation) |> wcsv("J8_reconciliation")) |>
+  gt::fmt_number(columns = 2:4, decimals = 2) |>
+  gt::cols_align("right", columns = 2:4) |>
+  tab_source_note(gt::md("Published figures from the earlier national cardiovascular analyses (cardiovascular outcome engine; NCD-E-20 c09, c10, c07b). Same claims extract, same cohort rule.")) |>
+  gfmt()
+gt_en(O$xcheck_cells |> transmute(Check = check, `Cells compared` = cells, `Largest absolute difference` = max_abs_diff) |> wcsv("J8b_reconciliation_cells")) |>
+  gt::tab_header(title = gt::md("**Table J.8b: Every shared cell compared**")) |>
+  gt::fmt_scientific(columns = 3, decimals = 1) |>
+  gt::cols_align("right", columns = 2:3) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-q-validator
+#| tbl-cap: !expr 'cap_tbl("**Table Q.2: Numeric Consistency Checks** · _Unit: checks_", NULL)'
+# Table Q.2 | Automatic consistency checks on the numbers above. Each row compares an observed value
+# with what it must be; any FLAG means a table disagrees with the cohort and must be investigated.
+# Recount patients by age x sex to check that the strata add up to the cohort size.
+.strata <- PT |>
+  group_by(ageband, sex_lab) |>
+  summarise(raw = n(), wt = sum(w), .groups = "drop")
+.casc <- A$cascade |> arrange(desc(n_pts))
+validator <- data.frame(
+  check = c(
+    "Age-sex groups add up to the number of patients",
+    "Weighted count is at least the sample count in every age-sex group",
+    "Subtypes add up to the number of patients",
+    "Death in hospital is between 0 and 100 per cent",
+    "Readmission within 30 days is between 0 and 100 per cent",
+    "No step of the management cascade is larger than the step before",
+    "Patients in the cohort table equal the number of patient records"
+  ),
+  observed = c(
+    sum(.strata$raw),
+    as.integer(all(.strata$wt >= .strata$raw)),
+    sum(A$subtype_split$raw),
+    A$cfr_overall$cfr_pct,
+    A$readmit$readmit30_pct,
+    as.integer(all(diff(.casc$n_pts) <= 0)),
+    nrow(PT)
+  ),
+  expected = c(A$cohort$raw_pt, 1, A$cohort$raw_pt, 100, 100, 1, A$cohort$raw_pt)
+)
+# Show whole numbers without decimals and fractions with 2 decimals.
+.intfmt <- function(x) ifelse(abs(x - round(x)) < 1e-9, formatC(x, format = "d"), formatC(x, format = "f", digits = 2))
+validator$status <- ifelse(
+  c(
+    validator$observed[1] == validator$expected[1],
+    validator$observed[2] == 1,
+    validator$observed[3] == validator$expected[3],
+    validator$observed[4] >= 0 & validator$observed[4] <= 100,
+    validator$observed[5] >= 0 & validator$observed[5] <= 100,
+    validator$observed[6] == 1,
+    validator$observed[7] == validator$expected[7]
+  ), "OK", "FLAG"
+)
+validator <- validator |>
+  wcsv("Q_validator") |>
+  mutate(observed = .intfmt(observed), expected = .intfmt(expected))
+gt_en(validator |> select(check, observed, expected, status)) |>
+  gt::cols_label(check = "Check", observed = "Observed", expected = "Expected", status = "Status") |>
+  gt::data_color(columns = status, colors = function(x) ifelse(x == "OK", "#dcfce7", "#fee2e2")) |>
+  tab_source_note(gt::md(paste(CAP, "| automatic check; FLAG = needs review"))) |>
+  gfmt()
+```
+
+**The tables pass the automatic checks.** Of the `r nrow(validator)` automatic checks, `r sum(validator$status == "OK")` pass (@tbl-q-validator).
+
+**The death record in the membership file is incomplete in the early years.** For deaths, the membership file records only the year. Among in-hospital deaths at a first admission, the share with a death year on file was `r N$dr_2016$text` in 2016 and `r N$dr_2017$text` in 2017, compared with `r N$dr_2020$text` in 2020 and `r N$dr_2023$text` in 2023 (@fig-j-km-year). The decline in recorded survival from early to later cohorts therefore partly reflects better recording of deaths.
+
+**The record of referrals from primary care is nearly empty for inpatient care.** The referral field is filled for `r N$link_2018$text` of the hospital claims in 2018 and `r N$link_2024$text` in 2024. The field names a primary-care facility for `r N$via_fktp$text` of the first admissions (@fig-d-reftrend). The field therefore measures recording, not referral practice.
+
+**Primary-care claims are sparse in 2015 and 2016.** The sample contains `r N$fktp_2015$text` primary-care contacts coded I50 in 2015 and `r N$fktp_2024$text` in 2024 (@fig-b-fktp), so the analysis assesses primary care before the admission from 2017.
